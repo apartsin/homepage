@@ -847,3 +847,11 @@ body.apartsin-shell-active .apartsin-shell__content {
     line-height: 1.3;
   }
 }
+
+/* Hebrew (RTL) pages keep the English site menu in its normal left-to-right layout */
+html[dir="rtl"] .apartsin-shell {
+  direction: ltr;
+}
+html[dir="rtl"] .apartsin-shell__main {
+  direction: rtl;
+}

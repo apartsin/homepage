@@ -224,6 +224,7 @@
           /\/teaching\/hands-on-ai-science-courses-courses\.html$/i,
           /\/teaching\/hands-on-ai-science-courses-past-offerings\.html$/i,
           /\/teaching\/hands-on-ai-science-courses-student-projects\.html$/i,
+          /\/teaching\/hands-on-ai-science-courses-student-projects-he\.html$/i,
           /\/teaching\/innovation-first-learning\.html$/i,
           /\/teaching\/ai-engineering-projects-open-for-students\.html$/i,
           /\/teaching\/course-bots\.html$/i,
