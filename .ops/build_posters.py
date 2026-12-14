@@ -4,6 +4,7 @@ Writes teaching/posters/<slug>.html. Copy lives in POSTERS below (one dict per p
 Run: /c/Python314/python .ops/build_posters.py
 """
 import html
+import re
 import json
 import os
 
@@ -1718,7 +1719,8 @@ def facets(p):
     inst, term = [x.strip() for x in p["where"].split(",")]
     area += AREA_EXTRA.get(p["slug"], [])
     assert area, ("poster without an area", p["slug"])
-    return {"course": [p["course"]], "inst": [inst], "term": [term],
+    years = sorted(set(re.findall(r"20\d\d", term)) | ({"20" + term[-2:]} if "/" in term else set()))
+    return {"course": [p["course"]], "inst": [inst], "term": [term], "year": years,
             "tech": sorted(set(tech)), "area": sorted(set(area))}
 
 
@@ -1782,7 +1784,7 @@ INDEX = """<!DOCTYPE html>
 </div>
 <script>
 (function () {{
-  var GROUPS = [["tech", "טכנולוגיה"], ["area", "תחום"], ["course", "קורס"]];
+  var GROUPS = [["tech", "טכנולוגיה"], ["area", "תחום"], ["course", "קורס"], ["year", "שנה"]];
   var tiles = Array.prototype.slice.call(document.querySelectorAll(".tile"));
   var data = tiles.map(function (t) {{ return JSON.parse(t.getAttribute("data-f")); }});
   var sel = {{}};
