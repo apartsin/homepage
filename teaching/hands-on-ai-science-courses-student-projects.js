@@ -18,6 +18,7 @@
     'Tel Aviv University': 'אוניברסיטת תל אביב',
     'The Academic College of Tel Aviv-Yafo': 'המכללה האקדמית תל אביב-יפו',
     'Images and Vision': 'ראייה ממוחשבת',
+    'Computer Vision': 'ראייה ממוחשבת',
     'Workshop in Computer Vision': 'סדנה בראייה ממוחשבת',
     'Workshop in Generative Vision Models': 'סדנה במודלי ראייה גנרטיביים',
     'Deep Generative Models': 'מודלים גנרטיביים עמוקים',
@@ -209,6 +210,7 @@
       'Workshop: LLM Applications': 'Workshop in Applied LLM Systems',
       'Workshop: GenAI Applications': 'Workshop in Generative Vision Models',
       'Workshop: Computer Vision': 'Workshop in Computer Vision',
+      'Images and Vision': 'Computer Vision',
     };
     return canonical[text] || text.replace(/\s*&\s*/g, ' and ');
   }

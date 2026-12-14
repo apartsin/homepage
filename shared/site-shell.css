@@ -768,7 +768,7 @@ body.apartsin-shell-active .apartsin-shell__content {
 
   .site-shell-enhanced.apartsin-nav-collapsible.apartsin-nav-open .apartsin-shell__subnav {
     display: flex;
-    max-height: 300px;
+    max-height: 1200px;
     opacity: 1;
     pointer-events: auto;
   }
@@ -855,3 +855,15 @@ html[dir="rtl"] .apartsin-shell {
 html[dir="rtl"] .apartsin-shell__main {
   direction: rtl;
 }
+
+/* Phone menu: groups with their own pages (e.g. Hands-On AI Science) expand with a toggle */
+.apartsin-shell__subnav-group { flex-basis: 100%; display: grid; gap: 4px; }
+.apartsin-shell__subnav-grouphead { display: flex; align-items: center; gap: 4px; }
+.apartsin-shell__subnav-toggle {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(139, 107, 61, 0.35);
+  background: #fff; color: var(--apartsin-shell-accent); font-size: 0.9rem; line-height: 1; cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.apartsin-shell__subnav-group.is-open .apartsin-shell__subnav-toggle { transform: rotate(180deg); }
+.apartsin-shell__subnav-nested { display: none; flex-wrap: wrap; gap: 4px; margin: 0 0 4px 14px; padding-left: 8px; border-left: 2px solid rgba(139, 107, 61, 0.22); }
+.apartsin-shell__subnav-group.is-open .apartsin-shell__subnav-nested { display: flex; }

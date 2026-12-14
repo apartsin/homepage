@@ -697,7 +697,49 @@
       if (linkMatchesCurrent(entry.path)) {
         anchor.setAttribute('aria-current', 'page');
       }
-      nav.appendChild(anchor);
+      const nested = Array.isArray(entry.secondary) ? entry.secondary : [];
+      if (nested.length === 0) {
+        nav.appendChild(anchor);
+        return;
+      }
+      // Group with its own links (e.g. Hands-On AI Science): a toggle reveals them, since hover menus do not exist on phones.
+      const group = document.createElement('div');
+      group.className = 'apartsin-shell__subnav-group';
+      const head = document.createElement('div');
+      head.className = 'apartsin-shell__subnav-grouphead';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'apartsin-shell__subnav-toggle';
+      btn.setAttribute('aria-label', `Show ${entry.label} pages`);
+      btn.textContent = '\u25BE';
+      const list = document.createElement('div');
+      list.className = 'apartsin-shell__subnav-nested';
+      let open = false;
+      nested.forEach((child) => {
+        const a = document.createElement('a');
+        a.href = sitePath(child.path);
+        a.textContent = child.label;
+        if (linkMatchesCurrent(child.path)) {
+          a.setAttribute('aria-current', 'page');
+          open = true;
+        }
+        list.appendChild(a);
+      });
+      const setOpen = (value) => {
+        group.classList.toggle('is-open', value);
+        btn.setAttribute('aria-expanded', value ? 'true' : 'false');
+      };
+      setOpen(open);
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(!group.classList.contains('is-open'));
+      });
+      head.appendChild(anchor);
+      head.appendChild(btn);
+      group.appendChild(head);
+      group.appendChild(list);
+      nav.appendChild(group);
     });
 
     if (!existing) {
