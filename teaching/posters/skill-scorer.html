@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כמה טובים אתם באמת בכישור הזה?</title>
+<meta name="description" content="בקורות החיים כתוב שאתם יודעים Python, אבל באיזו רמה?">
+<meta property="og:title" content="כמה טובים אתם באמת בכישור הזה?">
+<meta property="og:description" content="בקורות החיים כתוב שאתם יודעים Python, אבל באיזו רמה?">
+<meta property="og:image" content="../../assets/courses/hit-cs/llmhit-cs-2026s/skill_scorer.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #3b3fb6; --soft: #ecedfb; --deep: #26297a; --ink: #17202b; --muted: #4d5763; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center;
+    padding: 16px;
+    background: radial-gradient(120% 80% at 100% 0%, var(--soft), #f6f5f1 60%);
+    color: var(--ink);
+    font-family: "Assistant", "Segoe UI", Arial, sans-serif;
+  }
+  .poster {
+    width: 100%; max-width: 460px;
+    min-height: min(760px, calc(100dvh - 32px));
+    display: flex; flex-direction: column;
+    background: #fff; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 50px rgba(23, 32, 43, 0.14);
+  }
+  .poster__media { margin: 0; aspect-ratio: 16 / 10; background: var(--soft); flex: none; min-height: 0; overflow: hidden; }
+  .poster__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .poster__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .poster__body > * { margin: 0; }
+  .poster__credit { margin-top: auto !important; }
+  .poster__name {
+    align-self: flex-start; direction: ltr;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--soft); color: var(--deep);
+    font: 700 0.8rem/1 "Assistant", sans-serif; letter-spacing: 0.02em;
+  }
+  h1 {
+    margin: 0; font: 800 clamp(1.55rem, 6.6vw, 2rem)/1.15 "Heebo", "Assistant", sans-serif;
+    color: var(--ink);
+  }
+  .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
+  .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+  .poster__built strong { color: var(--deep); }
+  .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .poster__tags li {
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--deep); font-weight: 700; font-size: 0.88rem;
+  }
+  .poster__credit { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); border-top: 1px solid #ececea; padding-top: 10px; }
+  .poster__credit b { color: var(--ink); font-weight: 700; }
+  .poster__cta {
+    display: block; text-align: center; text-decoration: none;
+    padding: 13px 16px; border-radius: 14px;
+    background: var(--accent); color: #fff;
+    font: 800 1.02rem/1.25 "Heebo", "Assistant", sans-serif;
+  }
+  .poster__cta:hover, .poster__cta:focus-visible { background: var(--deep); }
+  .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
+  .poster__foot a { color: inherit; }
+  .poster__repo { color: var(--deep); font-weight: 700; }
+</style>
+</head>
+<body>
+  <article class="poster">
+    <figure class="poster__media"><img src="../../assets/courses/hit-cs/llmhit-cs-2026s/skill_scorer.png" alt="דף קורות חיים עם מד ודירוג"></figure>
+    <div class="poster__body">
+      <span class="poster__name">Skill Scorer</span>
+      <h1>כמה טובים אתם באמת בכישור הזה?</h1>
+      <p class="poster__hook">בקורות החיים כתוב שאתם יודעים Python, אבל באיזו רמה?</p>
+      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמדרגת מ-1 עד 5 את הרמה של מועמד בכישור מסוים, מתוך קורות החיים, תיאורי פרויקטים ומסמכים מקצועיים נוספים.</p>
+      <ul class="poster__tags"><li>מודלי שפה</li><li>קריירה</li><li>גיוס עובדים</li></ul>
+      <p class="poster__credit">בנו את הפרויקט: <b>מאיר שמיר, אופיר אוחנה</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/OfirOhan/skill-scoring-nlp-model" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
+      <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
+    </div>
+  </article>
+</body>
+</html>
