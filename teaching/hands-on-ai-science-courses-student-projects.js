@@ -17,7 +17,7 @@
     'Bar-Ilan University': 'אוניברסיטת בר-אילן',
     'Tel Aviv University': 'אוניברסיטת תל אביב',
     'The Academic College of Tel Aviv-Yafo': 'המכללה האקדמית תל אביב-יפו',
-    'Images and Vision': 'תמונות וראייה',
+    'Images and Vision': 'ראייה ממוחשבת',
     'Workshop in Computer Vision': 'סדנה בראייה ממוחשבת',
     'Workshop in Generative Vision Models': 'סדנה במודלי ראייה גנרטיביים',
     'Deep Generative Models': 'מודלים גנרטיביים עמוקים',
