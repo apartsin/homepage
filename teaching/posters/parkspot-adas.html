@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">ParkSpot ADAS</span>
       <h1>AI שמוצא לכם חניה</h1>
       <div class="poster__story"><p>כל נהג מכיר את זה: מסתובבים שוב ושוב באותו רחוב, מחפשים חניה ומאבדים זמן וסבלנות. מקום פנוי יכול להיות ממש מול העיניים, אבל קשה לזהות אותו תוך כדי נהיגה.</p><p>הצוות בנה מערכת שמנתחת את התמונה ממצלמת הרכב ומסמנת כל מקום חניה ברחוב כפנוי או כתפוס. כדי ללמד אותה היו דרושות הרבה תמונות של מקומות פנויים, והן חסרות במאגרים הקיימים. הפתרון היה בינה מלאכותית יוצרת שמחקה מכוניות מתוך תמונות רחוב אמיתיות, והשאירה במקומן חניה ריקה שנראית טבעית.</p><p>כדי להימנע מטעויות, המערכת לא מסתפקת בזיהוי של מקום פנוי. היא מזהה גם את המכוניות שמסביב ומצליבה בין שני המקורות. הזיהוי מהיר מספיק כדי לעבוד בזמן אמת, תוך כדי נסיעה.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/parkspot-adas.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>פלט אמיתי של המערכת על תמונת רחוב ממצלמת רכב: המודל מסמן מקום חניה תפוס (occupied, בטורקיז) ומקום חניה פנוי (available, בכחול).</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>רכב חכם</li><li>עיר חכמה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>ליאור ינבו, קיריל ליטווין, סטס שובייב</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Lioryanwo/ParkScope" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

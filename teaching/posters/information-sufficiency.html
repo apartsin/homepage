@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">Information Sufficiency</span>
       <h1>ה-AI יודע לומר: אין לי מספיק מידע</h1>
       <div class="poster__story"><p>בארגונים רבים יש מסדי נתונים שאיש כבר לא זוכר איך נבנו. חסרות עמודות, יש קודים בלי הסבר, ומי שבנה אותם עזב מזמן. כלי AI שכותבים שאילתות עונים כמעט תמיד, גם כשהמידע לא קיים, ומספר שגוי שנראה אמין גרוע יותר מתשובה כנה של &quot;אי אפשר לדעת&quot;.</p><p>הצוות אימן מודל שפה קטן, שרץ על כרטיס גרפי ביתי, לקרוא תיאור של מסד נתונים שלא ראה מעולם ושאלה עסקית. המודל מחזיר אחת משלוש תשובות: אפשר לענות, השאלה דו משמעית וצריך לבחור פירוש, או שחסר מידע, ואז הוא מציין בדיוק מה חסר.</p><p>כדי ליצור נתוני אימון, הצוות לקח מסדי נתונים מלאים והסיר מהם בכוונה עמודה או הסבר. לכל הסרה צורפה שאלת ביקורת שאינה זקוקה לחלק שהוסר, כך שמודל שלמד פשוט לסרב לכל שאלה נכשל. בבדיקה על מסד נתונים אמיתי המודל המאומן גבר בבירור על אותו מודל בלי אימון.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">Database: parcel_courier (depots, drivers, customers, parcels, delivery_attempts). Question: How many parcels <mark>came from Jerusalem</mark>?</p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> דו משמעי: שולח מירושלים, או חבילה שמוינה במחסן בירושלים?</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>דוגמה מהפרויקט: תיאור של מסד נתונים של חברת שליחויות ושאלה עסקית. המודל לא ממציא מספר, אלא מזהה שלשאלה יש שתי קריאות שנותנות תוצאות שונות, ושואל לאיזו מהן התכוונו.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>תמיכה בהחלטות</li><li>נתונים סינתטיים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>גלעד קוגן, אופיר בוכשטב</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ofirbuch-minervaxr/information-sufficiency-unfamiliar-databases" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

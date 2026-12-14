@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">BioChem CropShield</span>
       <h1>מה פגע בצמח? ה-AI יודע להבחין</h1>
       <div class="poster__story"><p>כשעלה של צמח מצהיב או משחים, החקלאי צריך לדעת מה גרם לכך. מחלה של פטריות או חיידקים דורשת טיפול אחד, ונזק מחומרי ריסוס או מדשן עודף דורש טיפול אחר לגמרי. טעות באבחון פירושה טיפול מיותר ויבול שנפגע.</p><p>הצוות בנה מערכת שמסתכלת על תמונה של עלה ומבחינה בין נזק כימי לבין מחלה. הקושי: כמעט אין תמונות של נזק כימי שאפשר ללמוד מהן. לכן הצוות השתמש בבינה מלאכותית יוצרת. הוא לקח תמונות של עלי עגבנייה בריאים ו&quot;צייר&quot; עליהם סימני כוויה והצהבה, בלי לשנות את צורת העלה.</p><p>את המודל בחן הצוות על תמונות אמיתיות מהשדה בלבד, ולא על תמונות מיוצרות. בנוסף, המערכת מציגה על כל תמונה באילו אזורים בעלה המודל התמקד, כדי לוודא שהוא מסתכל על סימני הנזק ולא על הרקע.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/biochem-cropshield.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>תמונה אמיתית מהפרויקט: משמאל עלה עגבנייה בריא, ומימין אותו עלה אחרי שהבינה המלאכותית היוצרת &quot;ציירה&quot; עליו סימני כוויה כימית. צורת העלה והעורקים נשארו כמו שהיו.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>חקלאות חכמה</li><li>אבחון צמחים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אדיר בוקרה, אהרוני כהן, עדן צ&#x27;רקצ&#x27;י</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/adirboccara/Plant-AI-Doctor" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

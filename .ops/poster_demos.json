@@ -1,0 +1,911 @@
+{
+ "solarscout": {
+  "kind": "img",
+  "src": "solarscout.jpg",
+  "source": "project",
+  "origin": "Visuals/io_example.png (panels 2-3)",
+  "caption": "פלט אמיתי של המערכת על תצלום אוויר: משמאל הגג אחרי שהפאנלים נמחקו, ומימין המיקום שהמודל מציע לפאנלים (באדום)."
+ },
+ "proheadshot-iq": {
+  "kind": "img",
+  "src": "proheadshot-iq.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 image of a laptop on a clean office desk; the laptop screen shows a professional corporate headshot of a fictional middle-aged person in a navy blazer against a plain light-grey studio background, soft even frontal lighting. On top of the photo on screen, thin green rectangular framing guides mark the face centered in the frame, and a small column of six green round indicator dots runs along the right edge of the photo, one of them amber. Shallow depth of field, natural daylight, realistic product photography. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: המערכת מקבלת תמונת פרופיל ובודקת בה שש תכונות, כמו פנים במרכז, תאורה ורקע, ומחזירה לכל אחת תקין או לא."
+ },
+ "accessscan": {
+  "kind": "img",
+  "src": "accessscan.jpg",
+  "source": "project",
+  "origin": "presentations/AccessScan_Final.pptx, ppt/media/image9.png",
+  "caption": "תמונת קלט מהמאגר שיצר הצוות: כניסה לבניין עם רמפה שחסומה במחסום וקונוסים. המערכת עונה על שלוש שאלות: יש רמפה? יש חניית נכים? משהו חוסם את הגישה?"
+ },
+ "contradiction-aware-legal-graph-rag": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Did the defendant knowingly misuse customer funds? PROSECUTION: the defendant [[deliberately concealed material risks]] and diverted investor funds for personal enrichment... DEFENSE: the defendant [[acted in good faith]]... any inaccuracies in financial projections were [[honest mistakes]] rather than intentional fraud...",
+  "label": "סתירה: טענת התביעה מול טענת ההגנה",
+  "tone": "good",
+  "origin": "README.md, Example output (qa.ask on the question shown)",
+  "caption": "פלט אמיתי מתוך המאגר: על שאלה בתיק, המערכת מביאה את טענת התביעה ואת טענת ההגנה שסותרת אותה, ואחריהן את הכרעת בית המשפט."
+ },
+ "stormsight-dronevision": {
+  "kind": "img",
+  "src": "stormsight-dronevision.jpg",
+  "source": "project",
+  "origin": "results/pred_fire_264_FPV_Person_summer_forest-0082.jpg",
+  "caption": "פלט אמיתי של המודל על תמונה של יער בוער: שלושה אנשים מסומנים בירוק, ומוקדי האש מסומנים באדום."
+ },
+ "vibewatch": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "always [[restless every night]] even though dont know [[whats wrong]] strange",
+  "label": "חרדה",
+  "tone": "bad",
+  "origin": "Data/cleaned_data_readyy.csv (row labeled Anxiety; text after the team's cleaning)",
+  "caption": "משפט אמיתי מהמאגר אחרי הניקוי שעשה הצוות. המערכת קוראת אותו ומשייכת אותו לאחד משבעה מצבים, כאן חרדה."
+ },
+ "anysys-triage": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "I'm having a really hard time getting my [[images and videos]] to [[show up]] consistently in the system. It's making it [[nearly impossible]] to keep up with creating and publishing all the content we need for the retail channels!",
+  "label": "רכיב: מערכת ניהול הנכסים הדיגיטליים · חומרה: גבוהה",
+  "tone": "bad",
+  "origin": "Data sets/DataSets/test_easy.json, example_id 2",
+  "caption": "קריאת שירות מתוך מאגר המבחן. המודל צריך לקבוע איזה רכיב במערכת אשם ומה חומרת התקלה."
+ },
+ "codereview-ai": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "int process(int x) { [DEL] Helper helper(\"process\", locals); [ADD] if ([[isDynamic()]]) { [ADD] auto out = [[Dropout::run]](x, ...); [ADD] return out; [ADD] } [ADD] Helper helper(\"process\", locals); return x; }",
+  "tone": "good",
+  "origin": "FinalPPT/FinalPPT.pdf, page 7 (C++ Code Diff Example)",
+  "caption": "דוגמת קלט מהמאגר: קוד C++ עם השורות שנמחקו (DEL) ושנוספו (ADD). המודל מחליט אם השינוי איכותי או שצריך לבדוק אותו שוב."
+ },
+ "skill-scorer": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "She [[owns the Kubernetes cluster]] managing 5k+ containers, ensuring 99.95% uptime during peak loads. When a critical service degraded, she [[rapidly triaged the issue]], rerouted traffic, and [[restored stability in 15 minutes]].",
+  "label": "Kubernetes: רמה 4 מתוך 5",
+  "tone": "good",
+  "origin": "data/checkpoints/documents/d_p_002_02.json (recommendation) + allocations/p_002_alloc.json (Kubernetes max level 4)",
+  "caption": "קטע ממכתב המלצה של מועמד בדוי מהמאגר. המילה מומחה לא מופיעה, והרמה נלמדת מהאופן שבו הכישור מתואר בעבודה."
+ },
+ "hebrew-ptsd-symptom-detection": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "יש רחובות וצמתים ספציפיים בארץ שאני פשוט [[שומר מהם מרחק כמו מאש]] כי הם ישר [[מציפים לי את כל הסרטים לראש]].",
+  "label": "הימנעות · זיכרונות חודרניים",
+  "tone": "bad",
+  "origin": "Combat Trauma NLP/ptsd_pipeline/data/golden_dataset.json (labels: avoidance, intrusive_memories)",
+  "caption": "משפט מתוך מאגר הבדיקה המתויג ידנית. המערכת מזהה בו שני תסמינים: הימנעות וזיכרונות חודרניים."
+ },
+ "magiali": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "הוצאתי אשראי לשלם על פלאפל ב-49 שקל, והמוכר [[פשוט סירב לקחת אותו]] כי הם [[מקבלים אשראי רק ממינימום של 100 שקל]], כאילו באתי לקנות חצי סניף. מותר להם בכלל לא לקבל את הכרטיס, או שכדאי לי להתלונן על זה איפשהו?",
+  "label": "העסק הפר את החוק (חוק הגנת הצרכן, ס' 12א)",
+  "tone": "bad",
+  "origin": "data/processed/test.jsonl, scenario CARD_M-38a7eac1 (verdict BUSINESS_VIOLATED)",
+  "caption": "סיפור מתוך מאגר המבחן, עם ההכרעה שקבע מנוע החוקים: עסק שמקבל אשראי אסור לו לדרוש סכום מינימום."
+ },
+ "finshield-ai": {
+  "kind": "img",
+  "src": "finshield-ai.jpg",
+  "source": "project",
+  "origin": "slides/midterm.pdf, page 8 (embedded images: AnyText edit and model B heatmap)",
+  "caption": "פלט אמיתי על קבלה: למעלה הסכום ששונה מ-18.000 ל-68.000, ולמטה המודל צובע באדום את האזור החשוד, בדיוק בתוך השדה שנערך (במסגרת ירוקה), ומסמן את הקבלה לבדיקה."
+ },
+ "solarvision": {
+  "kind": "img",
+  "src": "solarvision.jpg",
+  "source": "project",
+  "origin": "midterm/figures/fig4_real_test_misclassifications.png (photo areas only)",
+  "caption": "תמונות אמיתיות מסט הבדיקה, כמו שהמודל מקבל אותן: לשלשת ציפורים במבט מרחוק, זכוכית מנופצת, לשלשת ציפורים מקרוב ושלג. המודל משייך כל תמונה לאחד משישה מצבים."
+ },
+ "plaqueguard": {
+  "kind": "img",
+  "src": "plaqueguard.jpg",
+  "source": "project",
+  "origin": "slides/GenAI_proposal_slides.pptx, slide 3 (ppt/media/image-3-1.jpeg, image-3-4.jpeg)",
+  "caption": "שתי פיסות רקמה אמיתיות מהמאגר: משמאל רובד בעל ליבה, שאותו המסווג צריך לזהות, ומימין כתם חום שמומחה דחה, מהסוג שמבלבל את המסווג."
+ },
+ "biochem-cropshield": {
+  "kind": "img",
+  "src": "biochem-cropshield.jpg",
+  "source": "project",
+  "origin": "Presentations/Plant AI Doctor - Final Presentation  (2).pptx, slide 4 (media image17: Original Healthy / Synthetic Result v5.1; mask panel removed)",
+  "caption": "תמונה אמיתית מהפרויקט: משמאל עלה עגבנייה בריא, ומימין אותו עלה אחרי שהבינה המלאכותית היוצרת \"ציירה\" עליו סימני כוויה כימית. צורת העלה והעורקים נשארו כמו שהיו."
+ },
+ "dermavision-ai": {
+  "kind": "img",
+  "src": "dermavision-ai.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 close-up macro photograph of a patch of human cheek skin only (no eyes, no mouth, no recognizable face), natural soft daylight, fine pores visible. Several small red inflamed pimples are scattered across the skin, and one irregular patch of diffuse redness sits beside them. The system's output is drawn on top: thin clean circular outlines in bright yellow around each pimple, and a soft translucent red tint with a thin dashed contour outlining the redness patch. Clinical, neutral, dermatology-photo look, shallow depth of field. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: על תמונת עור הלחי המערכת מסמנת פצעונים (בעיגולים צהובים) ואזור של אדמומיות (בגוון אדום), ומסווגת את מצב העור לפי סוג הבעיה."
+ },
+ "home-fall-hazard-classification": {
+  "kind": "img",
+  "src": "home-fall-hazard-classification.jpg",
+  "source": "project",
+  "origin": "visuals/sample_grid.png (6 of 20 tiles, class names re-drawn as tags)",
+  "caption": "תמונות מתוך המאגר הסינתטי שיצר הצוות: חדר בטוח לצד ארבע סכנות הנפילה, שטיח רופף, חפצים על הרצפה, כבלים ורצפה רטובה. אלה המצבים שהמודל לומד לזהות מתמונה אחת."
+ },
+ "sbar-handover-completeness": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "This elderly female patient was admitted with pneumonia and is on oxygen. [[Antibiotics were started a couple of days ago]]. She has a catheter and is being monitored. [[Vitals show some abnormalities but nothing too alarming]]. ... We should [[keep an eye on her condition]] and reassess soon.",
+  "label": "שלמות נמוכה: חסרים אלרגיות והוראות החייאה",
+  "tone": "bad",
+  "origin": "sbar_handover_completeness/final_submission_package/data/fewshot_exemplars_full_5k_clean.csv, note_0143_05 (completeness_class=low; missing code_status, allergies; under-specified vitals, medication change)",
+  "caption": "סיכום מסירה מדומה מתוך מאגר הפרויקט. המשפטים המסומנים מעורפלים מדי, והמערכת מדרגת את הסיכום כחסר: לא מופיעים בו אלרגיות והוראות החייאה."
+ },
+ "deramasense": {
+  "kind": "img",
+  "src": "deramasense.jpg",
+  "source": "project",
+  "origin": "DermaSense-Interim.pdf, slide 4 (Image 1 / Mask / Image 2 figure; mask panel removed)",
+  "caption": "תמונה אמיתית מהפרויקט: משמאל שומה מקורית על עור בהיר, ומימין אותה שומה אחרי שהמערכת הפרידה אותה מהרקע ושילבה אותה במרקם של עור כהה. השומה עצמה לא השתנתה."
+ },
+ "autoimpress": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "There is [[mild cardiomegaly]]. Aorta is heavily calcified and tortuous, consistent with atherosclerotic disease. There are [[diffuse increased interstitial opacities]] identified. This may be secondary to [[edema, or alternatively atypical infection]]. No large effusion or visualized pneumothorax.",
+  "label": "סיכום המודל: לב מוגדל קלות ועכירויות מפושטות, אולי בצקת או זיהום",
+  "tone": "good",
+  "origin": "data/cleaned/indiana_reports_cleaned.csv uid 2688 (findings) + outputs/gpt_deepseek/gpt41_judged_results.csv uid 2688 (GPT-4.1 summary, judged equivalent: Yes)",
+  "caption": "ממצאים אמיתיים מדוח צילום חזה במאגר הפתוח. מודל השפה כתב מהם שורה תחתונה, והמודל השופט קבע שהיא שקולה רפואית לסיכום של הרופא."
+ },
+ "regul-ai-tion": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Is it acceptable to implement credit policies without a [[written policy statement]]?",
+  "label": "תשובה: לא. מקור: חוזר 311, עמוד 11",
+  "tone": "good",
+  "origin": "Resources/Images/Q&A_example.png (interactive QA run: Verdict No, Source 311_et.pdf page 11)",
+  "caption": "שאלה אמיתית שנשאלה במערכת. היא ענתה \"לא\", ציטטה את הסעיף מהחוזר של בנק ישראל וציינה את שם החוזר ומספר העמוד."
+ },
+ "lyric-vibes": {
+  "kind": "text",
+  "source": "illustration",
+  "dir": "ltr",
+  "input": "Genre: rock | Lyrics: The walls are closing in tonight, [[I can't breathe]] inside this room, I'm [[screaming at the sky]], gonna [[tear it all down]]...",
+  "label": "רגש מוביל: כעס, ואחריו פחד",
+  "tone": "good",
+  "origin": "illustrative lines written for the poster; input format (Title | Genre | Artist | Lyrics) and the six emotions from Docs/Emotion Beat.pdf",
+  "caption": "דוגמה להמחשה: המערכת קוראת את הז'אנר ואת מילות השיר ונותנת ציון לכל אחד משישה רגשות. בשורות כאלה בולטים כעס ופחד."
+ },
+ "logtriage": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "payment-service WARN provider=PayBox attempt=1 timeout_after_ms=2000 | payment-service ERROR \"[[external payment gateway timeout]] after 3 retries\" | checkout-service ERROR [[payment authorization failed]] | gateway-service ERROR [[status=503]] route=/checkout",
+  "label": "סיבה: פסק זמן בשער התשלומים, חומרה בינונית",
+  "tone": "bad",
+  "origin": "data/sample_examples.json, sess_03339 (lines 4 to 7; labels: payment_gateway_timeout, payment-service, medium, check_payment_gateway_and_retry, evidence lines 4,5,6,7)",
+  "caption": "קטע לוג מתוך מאגר הפרויקט, בזמן תשלום שנכשל. התשובה: סיבת התקלה, השירות שנפגע ורמת החומרה, והשורות המסומנות הן הראיות שעליהן היא מבוססת."
+ },
+ "tactical-casualty-documentation": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "קשר מפקד, יש לנו פצוע קשה, [[קטיעה]]! יד ימין - קטיעה מוחלטת. דחוף, תוציאו פינוי, פינוי דחוף! [רעש סטטי] הלב - [[דופק חלש]], חיובי דופק חלש... [[קבעו את הקאט ב-15:12]], מטפלים עכשיו.",
+  "label": "טופס: קטיעה ביד ימין, פינוי מיידי, חסם עורקים ב-15:12",
+  "tone": "bad",
+  "origin": "data/test_dataset.jsonl, example 4ded98a2 (ground truth: amputation, right_arm, immediate, weak_pulse, CAT 15:12)",
+  "caption": "תמלול קשר מדומה ורועש מתוך מאגר הפרויקט. המערכת ממלאת ממנו את שדות טופס הנפגע: סוג הפגיעה, מיקומה, דחיפות הפינוי ושעת החסם."
+ },
+ "find-car": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "אני רוצה [[סוזוקי אדומה]], [[משנת 2000 עד 2010]], [[עד 30,000 ₪]]. צריך רכב לנסיעות עם ילדים",
+  "label": "פרופיל: סוזוקי, אדום, 2000 עד 2010, עד 30,000 ₪",
+  "tone": "good",
+  "origin": "slides/find-car-proposal.pdf, slide 5 (customer request and extracted profile; notes: needs a car for driving with kids)",
+  "caption": "בקשה של קונה מתוך מצגת הצוות. מודל השפה הופך אותה לפרופיל עם שדות מסודרים, ואת מה שאין לו שדה, נסיעות עם ילדים, שומר בהערות."
+ },
+ "packagecheck": {
+  "kind": "img",
+  "src": "packagecheck.jpg",
+  "source": "project",
+  "origin": "slides/Package_GenAI_Midterm.pptx, slide 8 'From a real photo to a prediction' (media image2 + image4; scores re-drawn as tags)",
+  "caption": "פלט אמיתי של המסווג על שתי תמונות: משמאל קופסה קרועה, שסומנה כחבילה עם קרע, ומימין קופסה שלמה עם סרט הדבקה מודפס, שסומנה כתקינה. שתי ההחלטות נכונות."
+ },
+ "rotspot": {
+  "kind": "img",
+  "src": "rotspot.jpg",
+  "source": "project",
+  "origin": "results/Midterm_Extras/cases/01_correct_fresh_freshApple-439 and 03_correct_rotten_rottenApple-104 (prediction halves)",
+  "caption": "פלט אמיתי של המודל: משמאל מגש תפוחים שכל אחד מהם מוקף במסגרת ירוקה וסומן טרי, ומימין תפוח שסומן רקוב במסגרת אדומה."
+ },
+ "plantcare-ai": {
+  "kind": "img",
+  "src": "plantcare-ai.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 smartphone-style photo of a single tomato plant leaf held between two fingers in a sunny home garden, background softly blurred green foliage. The leaf shows real-looking disease symptoms: several brown concentric-ring lesions with yellow halos and a yellowing area near the edge. The system's output is drawn on top: a soft translucent amber tint over the affected regions and thin rounded bright-cyan outline boxes around the three largest lesions, while the healthy green part of the leaf stays untouched. Natural colors, sharp focus on the leaf. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: על תמונה של עלה המערכת מסמנת את אזורי הנזק, ומחזירה את סוג הבעיה, בריא, מחלה או עקה, יחד עם רמת ביטחון."
+ },
+ "helmetguard": {
+  "kind": "img",
+  "src": "helmetguard.jpg",
+  "source": "project",
+  "origin": "deliverables/slides/HelmetGuard_Final_Presentation.pptx, slide 6 (ppt/media/image4.png, image5.png)",
+  "caption": "שתי תמונות מאתר בנייה שהצוות יצר בבינה מלאכותית יוצרת: משמאל כל העובדים חובשים קסדה (בטוח), ומימין עובדים בלי קסדה (לא בטוח). על תמונות כאלה למד המודל להבחין בין המצבים."
+ },
+ "poseai-trainer": {
+  "kind": "img",
+  "src": "poseai-trainer.jpg",
+  "source": "project",
+  "origin": "README.md, Input/Output Examples table (two GitHub user-attachment images)",
+  "caption": "פלט אמיתי של המאמן הדיגיטלי: משמאל סקוואט שסווג כתקין (ביטחון 0.86), ומימין סקוואט שסווג כשגוי (ביטחון 0.98). לצד ההחלטה מודל השפה כותב מה לשמר ומה לשפר, למשל להפחית את הטיית הגו קדימה."
+ },
+ "drone-identification": {
+  "kind": "img",
+  "src": "drone-identification.jpg",
+  "source": "project",
+  "origin": "visuals/example_predictions/test_drone_positive_grounding_dino_prediction_qa.png (panel 3) + test_mixed_grounding_dino_prediction_qa.png (panel 5)",
+  "caption": "פלט אמיתי של אחד המודלים על תמונות מהמבחן: בירוק המיקום האמיתי של הרחפן, בכתום מה שהמודל סימן. משמאל הרחפן זוהה, ומימין המודל סימן ציפור ומכונית כרחפן ופספס את הרחפן הקטן."
+ },
+ "artifactsense": {
+  "kind": "img",
+  "src": "artifactsense.jpg",
+  "source": "project",
+  "origin": "models/HeatmapThresholdNms.ipynb, saved output of cell 10 ('Defects Detected from JSON Patches'), cropped",
+  "caption": "פלט אמיתי של המערכת על תמונה של לוח בדיקה למצלמות: כל נקודה צבעונית מסמנת חלק קטן בתמונה שבו המערכת חשדה בפגם, והצבע מציין את סוג הפגם."
+ },
+ "sentinelcam": {
+  "kind": "img",
+  "src": "sentinelcam.jpg",
+  "source": "project",
+  "origin": "Slides/WEAPONS DETECTION FROM BODYCAM- FINAL PRESENTATION.pdf, page 9 (Results, embedded image)",
+  "caption": "פלט אמיתי של המערכת על פריים ממצלמת גוף שלא הופיע באימון: המודל מסמן במסגרות כחולות את כלי הירייה שזיהה בסצנה."
+ },
+ "langtriage": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "I'm a 39-year-old male. It's hard to [[breathe]] when this [[pressure]] starts, and I feel panicked. ... Lately I've been getting [[lightheaded]] out of nowhere...",
+  "label": "דחוף: צריך טיפול מיד",
+  "tone": "bad",
+  "origin": "Data/df_clean_with_text.csv (text_input of a row with label=1, triage=orange)",
+  "caption": "תיאור של מטופל במילים שלו, מתוך מאגר האימון של הצוות. המערכת קוראת את התיאור ומסווגת אותו לדחוף או יכול לחכות; המקרה הזה מתויג במאגר כדחוף."
+ },
+ "criteriagradellm": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Question: Explain a Stack. Student answer: [[First in first out]] structure",
+  "label": "תשובה שגויה: ציון 0.05",
+  "tone": "bad",
+  "origin": "Results/detailed_experiment_predictions.csv (row 4, DeBERTa_Prediction 0.05, ground truth 0)",
+  "caption": "שאלה ותשובת סטודנט מתוך תוצאות הניסוי של הצוות. התשובה נשמעת מקצועית, אבל מתארת את העיקרון ההפוך למחסנית, והמודל נותן לה ציון כמעט אפס."
+ },
+ "hebrew-mood-decoder": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "זה [[מרגיז אותי]] כל פעם מחדש",
+  "label": "כעס",
+  "tone": "good",
+  "origin": "test_real_150.txt (line 2, labeled anger)",
+  "caption": "משפט מתוך סט הבדיקה של הצוות. המערכת קוראת אותו ומשייכת אותו לאחד משישה רגשות; כאן הרגש הוא כעס."
+ },
+ "cross-lingual-clinical-decision-extraction": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "...במהלך האשפוז, נצפתה ירידה בלחץ הדם עם מצוקה נפשית חריפה. [[בוצע טיפול באמצעות CVVH]] לשיפור תפקוד הכליות. בנוסף, הוחלט [[להתחיל טיפול ב-Pantoprazole 40 mg PO Q12H]] כדי למנוע תופעות לוואי נוספות...",
+  "label": "פעולה שבוצעה: CVVH; התחלת תרופה: Pantoprazole",
+  "tone": "good",
+  "origin": "slides/final/final_presentation.pdf, page 3 (Task Definition, dataset example)",
+  "caption": "קטע ממכתב שחרור מדומה במאגר של הצוות. המערכת צריכה לחלץ את המשפטים המסומנים מילה במילה, ולציין לכל אחד את שם התרופה או הפעולה ואת סוג ההחלטה."
+ },
+ "clinical-infection-risk-assessment": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "A 79-year-old male presented as an urgent transfer from another hospital. He has been experiencing [[chills]], loss of appetite, malaise, and [[rapid heart rate]] since admission. ... His [[white blood cell count is 12.6]] with 82.9% neutrophils.",
+  "label": "חשש גבוה לזיהום",
+  "tone": "bad",
+  "origin": "README.md, Input/Output Example (output: High Infection Concern)",
+  "caption": "סיכום קליני מתוך דוגמת הקלט והפלט של הצוות. המערכת קוראת את הטקסט ומסמנת שיש חשש גבוה לזיהום."
+ },
+ "safebook": {
+  "kind": "text",
+  "source": "illustration",
+  "dir": "rtl",
+  "input": "שלום, כאן צוות הקבלה של המלון. [[התשלום על ההזמנה שלכם לא עבר]]. כדי לשמור את החדר יש [[לשלם שוב דרך הקישור]] [[עד מחר בבוקר]].",
+  "label": "חשודה: ההזמנה כבר שולמה באתר ההזמנות",
+  "tone": "bad",
+  "origin": "illustrative example written to match the task in slides/SafeBook_ Week 9 Interim Presentation.pptx (classes: Compliant / Suspicious / Insufficient Info); no verbatim message in the repo",
+  "caption": "דוגמה להמחשה: הודעה שמתחזה למלון ומבקשת תשלום נוסף. המערכת משווה אותה לאישור ההזמנה, שבו כתוב שהתשלום כבר בוצע, ולכן מסמנת אותה כחשודה."
+ },
+ "truescale": {
+  "kind": "img",
+  "src": "truescale.jpg",
+  "source": "project",
+  "origin": "slides/03_interim.pdf, page 4 (Baseline, sofa example: input, reference, G3, real)",
+  "caption": "פלט של שלב הבסיס בדוח הביניים: תמונת החדר עם תיבה בגודל האמיתי של הספה, תמונת הספה, התוצאה שהמודל צייר בתוך התיבה, ולהשוואה צילום אמיתי של הספה באותו מקום. הגודל יצא נכון, אבל העיצוב של הספה השתנה."
+ },
+ "voiceguard": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "this is accounts at atlas parts our [[old account is closed]] because of an audit please send todays payment of 3000 [[to the new account]]",
+  "label": "הונאה: בקשה להעביר תשלום לחשבון חדש",
+  "tone": "bad",
+  "origin": "Data/label_check_sample.csv (English row, label=scam, scenario=supplier_bank_change)",
+  "caption": "תמליל שיחה מתוך המאגר הסינתטי של הצוות, בסגנון תמלול אוטומטי בלי פיסוק. מתקשר שמציג את עצמו כספק מבקש להעביר את התשלום לחשבון חדש, והשיחה מתויגת כהונאה."
+ },
+ "paintcheck": {
+  "kind": "img",
+  "src": "paintcheck.jpg",
+  "source": "project",
+  "origin": "examples/32_evidence_montage_v21_junction.png (input and paint_overlay panels, cropped)",
+  "caption": "פלט אמיתי של המערכת על צילום אוויר של צומת: משמאל הצילום המקורי, ומימין הכבישים שהמערכת השאירה, כשהשאר הושחר, וסימוני הצבע שאותרו עליהם מודגשים בטורקיז."
+ },
+ "childsafe-vision": {
+  "kind": "img",
+  "src": "childsafe-vision.jpg",
+  "source": "project",
+  "origin": "README.md, hybrid model 'Output examples for room' (github user-attachments 606d482c)",
+  "caption": "פלט אמיתי של המודל הסופי על תמונת שולחן עם צבעים ובקבוקים: המערכת מסמנת ארבעה בקבוקים כסכנת חומרי ניקוי, וליד כל סימון מופיעה מידת הביטחון שלה."
+ },
+ "sneakerauth-vision": {
+  "kind": "img",
+  "src": "sneakerauth-vision.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic close-up product photos of two plain white sneakers side by side on a light background, no brand marks at all, one with clean straight stitching outlined with a green frame, the other with uneven crooked stitching and a smudged blank tongue patch outlined with a red frame. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: המערכת בודקת פרטים קטנים בנעל, כמו התפרים והסמל, ומסמנת בירוק נעל מקורית ובאדום זיוף."
+ },
+ "skyler": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "From which airport do you want to depart? [[TLV]] ... To which airport do you want to fly? [[FUK]] ... When would you like to depart? [[1st in july]] ... How do you want to sort the list of flights (best, cheapest, fastest)? best",
+  "label": "10 טיסות מתל אביב לפוקואוקה, 1.7.2026",
+  "tone": "good",
+  "origin": "img/Example_Conversation.png (real chatbot session; user name omitted)",
+  "caption": "קטע משיחה אמיתית עם הצ'אטבוט: המשתמש עונה במילים חופשיות, כמו קוד של שדה תעופה ותאריך כמו 1st in july, ובסוף השיחה skyler מציג טבלה של עשר טיסות עם מחירים מ-Booking.com."
+ },
+ "interpqual-sensorcheck": {
+  "kind": "img",
+  "src": "interpqual-sensorcheck.jpg",
+  "source": "project",
+  "origin": "LocJND/data/originals/compressed/Test_SRC0100_PNG_Distorted.png + LocJND/data/originals/heatmaps/Test_SRC0100_HEAT.png",
+  "caption": "משמאל תמונה עם פגמים קטנים (ריבועים מטושטשים ברקע), ומימין מפת חום מתוך מאגר הנתונים של הפרויקט: הכתמים האדומים מראים איפה אנשים הבחינו בפגם. מפות כאלה מלמדות את המודל אילו פגמים מורגשים לעין."
+ },
+ "clearzone": {
+  "kind": "img",
+  "src": "clearzone.jpg",
+  "source": "project",
+  "origin": "slides/Project S.I.D. Suspicious Item Detection.pdf, slide 21 'Results' (also real_example.png)",
+  "caption": "פלט אמיתי של המודל על צילום של אולם הומה אדם: המערכת מסמנת במסגרת אדומה תרמיל שעומד לבד על הרצפה, בלי בעלים לידו, כחפץ חשוד."
+ },
+ "pharmafeel": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "The medicine was [[helpful]] but [[gave me headaches]].",
+  "label": "ביקורת שלילית",
+  "tone": "bad",
+  "origin": "presentations/Interim Presentation.pdf, slide 11 (example with its sentiment)",
+  "caption": "דוגמה מהמצגת של הצוות: ביקורת של מטופל על תרופה. למרות שהתרופה עזרה, תופעת הלוואי (כאבי ראש) הופכת את הביקורת לשלילית, והמערכת מסווגת אותה כך."
+ },
+ "socioscope": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "The [[taxes are killing us]], but at least the [[streets are safe to walk at night]].",
+  "label": "מסים: שלילי | ביטחון אישי: חיובי",
+  "tone": "good",
+  "origin": "README.md, section 5 'Input/Output Examples' (model output per aspect)",
+  "caption": "ציוץ אחד, שתי דעות: המערכת מזהה בו יחס שלילי לנושא המסים ויחס חיובי לנושא הביטחון האישי, ומתעלמת משאר הנושאים שלא הוזכרו."
+ },
+ "unbiased": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "The [[firefighter]], soaked in sweat, emerged with a rescued puppy. [[His]] bravery stunned the crowd.",
+  "label": "מוטה: המגדר לא נובע מהמשפט הראשון",
+  "tone": "bad",
+  "origin": "README.md 'Example' and final presentation slide 8 (labeled pair, label 1 = biased)",
+  "caption": "זוג משפטים מהמאגר של הצוות: המשפט הראשון לא אומר אם הכבאי גבר או אישה, אבל המשפט השני קובע \"His\". המערכת מסמנת את הזוג כמוטה, ואז מודל שפה כותב אותו מחדש."
+ },
+ "c-section-severity-triage": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "My partner just had a C-sec 2 days ago, and she's in really bad shape right now... she's pretty much [[soaked the pad already, like it's just pouring out]], and there's these clots... she started panicking and [[feels like she can't get enough air]]...",
+  "label": "רמת דחיפות 3: מיידי",
+  "tone": "bad",
+  "origin": "PRESENTAION/presentation.pptx.pdf, slide 8 'Data Examples' (case_id 5, triage_level 3)",
+  "caption": "הודעה מהמאגר של הצוות, שנשלחה בשם יולדת יומיים אחרי ניתוח: דימום חזק וקוצר נשימה. הודעה כזו מסווגת לרמת הדחיפות הגבוהה ביותר, וצריכה לעקוף את כל ההודעות השגרתיות בתור."
+ },
+ "information-sufficiency": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Database: parcel_courier (depots, drivers, customers, parcels, delivery_attempts). Question: How many parcels [[came from Jerusalem]]?",
+  "label": "דו משמעי: שולח מירושלים, או חבילה שמוינה במחסן בירושלים?",
+  "tone": "good",
+  "origin": "README.md, examples section, AMBIGUOUS item parcel_courier:a01:ambiguous",
+  "caption": "דוגמה מהפרויקט: תיאור של מסד נתונים של חברת שליחויות ושאלה עסקית. המודל לא ממציא מספר, אלא מזהה שלשאלה יש שתי קריאות שנותנות תוצאות שונות, ושואל לאיזו מהן התכוונו."
+ },
+ "image2animation": {
+  "kind": "img",
+  "src": "image2animation.jpg",
+  "source": "project",
+  "origin": "Results/walk/char01_cartoon_adventurer_rig.png + Results/walk/char01_cartoon_adventurer_sheet.png (frames 4, 6, 8 of row 1)",
+  "caption": "פלט אמיתי של המערכת על ציור של דמות: משמאל השלד שהמערכת בנתה (מפרקים בירוק, עצמות באדום ורשת שמחוברת אליהן), ומימין שלוש תמונות מתוך אנימציית ההליכה שנוצרה מהציור."
+ },
+ "how-deep-is-the-crush": {
+  "kind": "img",
+  "src": "how-deep-is-the-crush.jpg",
+  "source": "project",
+  "origin": "slides/project-proposal.pdf, slide A2 'Appendix: a real X20 record' (NHTSA test 14127)",
+  "caption": "זה הקלט של המערכת: אותו רכב לפני מבחן ריסוק (למעלה) ואחריו (למטה), מתוך מאגר מבחנים רשמי. לפי דוח המבחן החזית התקצרה ב-211 מילימטרים, וזה המספר שהמודל לומד להעריך משתי התמונות."
+ },
+ "is-it-allowed-on-board": {
+  "kind": "img",
+  "src": "is-it-allowed-on-board.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic top-down smartphone photo of an open carry-on suitcase lying on a bed, packed with folded clothes, a toiletry pouch, a phone and a wallet, with a black power bank tucked between the clothes, a large shampoo bottle, and a pair of large scissors partly hidden under a sweater. Object-detection overlay drawn on top: a thin green bounding box around the power bank (allowed in carry-on), and bold red bounding boxes around the large shampoo bottle and the large scissors (not allowed in carry-on). Natural indoor daylight, realistic home setting, 16:9. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: צילום טלפון של תיק יד פתוח, שבו המערכת מסמנת בירוק פריט מותר (סוללה ניידת) ובאדום פריטים שאסור לעלות איתם למטוס בתיק יד, כמו בקבוק גדול ומספריים גדולים."
+ },
+ "clearsight-adas": {
+  "kind": "img",
+  "src": "clearsight-adas.jpg",
+  "source": "project",
+  "origin": "visuals/kitti_dirty_finetune_v3_visuals/test/000874_mud.png_imp_13_triplet.png (pretrained and finetuned panels)",
+  "caption": "אותה תמונת רחוב, מצולמת דרך עדשה מרוחה בבוץ. למעלה המודל המקורי מוצא הולך רגל אחד בלבד, ולמטה המודל שאומן מחדש מסמן את הולכי הרגל ואת הרכב."
+ },
+ "sameroom": {
+  "kind": "img",
+  "src": "sameroom.jpg",
+  "source": "project",
+  "origin": "Slides/Final_slides/RooMatch-Final.pdf, page 7 (Results Examples, Recall@3 and Recall@7 rows, first four images)",
+  "caption": "פלט אמיתי של המערכת: משמאל תמונת החדר שמחפשים (במסגרת אדומה), ולצידה התמונות שהמערכת שלפה מהמאגר. כולן מאותו חדר, גם כשהרהיטים והקישוטים שונים."
+ },
+ "smart-interview": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "One project I worked on was a React web app for a course project... My role was more of an [[assisting role]], so I helped build some of the components... I also [[helped fix a few bugs]] and made small updates... Overall, it [[went pretty well]]...",
+  "label": "חזק: בהירות. חלש: תרומה אישית, פתרון בעיות, השפעה",
+  "tone": "good",
+  "origin": "synthetic_interview_data/data/reviewed/test_project_team_reviewed.jsonl (answer with its final_scores, weak_aspects, strong_aspects)",
+  "caption": "תשובה אמיתית מתוך מאגר הבדיקה לשאלה על פרויקט תוכנה. התשובה ברורה, אבל כמעט לא מספרת מה המרואיין עשה בעצמו ואיך פתר בעיות, ולכן אלה מסומנים כהיבטים חלשים."
+ },
+ "adas-edgelab": {
+  "kind": "img",
+  "src": "adas-edgelab.jpg",
+  "source": "project",
+  "origin": "tomer-lab/result/animals_synthetic_images/000004_deer_three_quarter_view.png (branch tomer-synthetic-data-lab)",
+  "caption": "תמונה שהמערכת יצרה: צבי שחוצה כביש בין עירוני, משולב בצילום נסיעה אמיתי. כך נוצר חומר אימון למפגע נדיר שקשה לצלם במציאות."
+ },
+ "medqdx": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Patient (partial case): increasing [[fatigue]] over the past week, [[abdominal pain]], vomiting, high fever... Doctor: Have you noticed any [[yellowing of your skin or eyes]] recently? Patient: Yes, I have noticed yellowing of my skin.",
+  "label": "אבחנת הרופא: דלקת כבד נגיפית חריפה",
+  "tone": "good",
+  "origin": "Benchmark Creation/MedQDx_Benchmark.csv (Jaundice case: 50% Case, Question_1, Answer_1, Diagnosis_1)",
+  "caption": "סבב אמיתי מתוך המאגר: הרופא הווירטואלי מקבל רק חלק מהתסמינים, שואל על הצהבה ומציע אבחנה. המחלה האמיתית במקרה הזה היא צהבת."
+ },
+ "virtual-care-assistant": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Things have gotten a bit [[rougher]] today. My stomach aches more and I feel [[weaker]]. I also noticed I'm a bit [[dizzy when I stand up]]. Trying to eat but it's hard. HR: 102, BP: 100/65, Temp: 38.0°C, RR: 20.",
+  "label": "מצב המטופל: מידרדר",
+  "tone": "bad",
+  "origin": "data/patient_dataset.csv (PID0165, day2_note, change = deterioration)",
+  "caption": "דיווח יומי של מטופל באשפוז בית, במילים שלו ועם המדדים. החולשה והסחרחורת יחד עם דופק וחום שעלו מסמנים הידרדרות."
+ },
+ "emotisupport": {
+  "kind": "text",
+  "source": "illustration",
+  "dir": "ltr",
+  "input": "This is the [[third time]] I'm writing about the same login error. I've tried everything you suggested and [[nothing works]]. I'm [[really frustrated]] and need this fixed today.",
+  "label": "רגש: תסכול",
+  "tone": "bad",
+  "origin": "illustration (repo tomeratia11/medsum-presentation returned 404)",
+  "caption": "כך נראה הקלט והפלט: פנייה לתמיכה טכנית, והמערכת מזהה את הרגש שעולה ממנה, כאן תסכול, לצד הבעיה הטכנית עצמה."
+ },
+ "toxic-language-detection": {
+  "kind": "text",
+  "source": "illustration",
+  "dir": "ltr",
+  "input": "Nobody asked for your opinion, you [[clueless idiot]]. Just [[shut up]] and stop editing this page.",
+  "label": "תגובה פוגענית",
+  "tone": "bad",
+  "origin": "illustration (repo has no example comments; task and dataset from README and slides: Jigsaw toxic comments, binary toxic label)",
+  "caption": "כך נראה הקלט והפלט: תגובה מדיון ברשת, והמערכת מסמנת אותה כפוגענית בגלל העלבון והפנייה הבוטה."
+ },
+ "medical-device-absa": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "The build feels [[solid and durable]] during use. However, [[cleaning it is a hassle]] and doesn't get everything off easily.",
+  "label": "עמידות: חיובי. ניקוי ותחזוקה: שלילי",
+  "tone": "good",
+  "origin": "data/uroject12/processed/synthetic_reviews_2000_dedup.jsonl (aspect_scores: durability_and_build_quality 1, cleaning_and_maintenance -1)",
+  "caption": "ביקורת מתוך המאגר על ידית המזרק: משפט אחד משבח את העמידות ומתלונן על הניקוי, וכל היבט מקבל תווית משלו."
+ },
+ "quotedscope": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Hey, I got my new card [[activated already]], so that part's sorted. I also sent a transfer this morning, but [[if it hasn't gone through by later today]] I may want to cancel it. The bigger issue is my card payment [[just got declined]]... can you tell me why?",
+  "label": "הפעלת כרטיס: נפתר. ביטול העברה: בהמשך. תשלום שנדחה: עכשיו",
+  "tone": "good",
+  "origin": "README.md, example message train-s0031 with its intents and states",
+  "caption": "הודעת לקוח אחת עם שלושה עניינים. המערכת מזהה כל נושא ומסמנת את מצבו: אחד כבר נפתר, אחד אולי בהמשך, ואחד דורש טיפול עכשיו."
+ },
+ "safenest": {
+  "kind": "img",
+  "src": "safenest.jpg",
+  "source": "illustration",
+  "caption": "כך נראה הרעיון: המערכת עוקבת אחרי תנוחות הגוף במצלמת הגן, ומסמנת לבדיקה רגע של אחיזה בזרוע. ההחלטה נשארת אצל הסוקר."
+ },
+ "washlens": {
+  "kind": "img",
+  "src": "washlens.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 close-up photo of a slightly wrinkled, faded white fabric clothing care label sewn into the inside seam of a garment, lit by dim warm indoor light. The label shows a row of five standard laundry care symbols printed in grey ink: a washtub, a triangle, a square with a circle, an iron, and a circle. Each symbol is enclosed by a thin, crisp, brightly colored bounding box drawn by an object detection model, each box in a different color (green, blue, orange, magenta, cyan), tightly fitted around its symbol. Shallow depth of field, realistic fabric weave texture, macro photography. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: תמונה של תווית כביסה, והמערכת מסמנת כל סמל כביסה בתוכה במסגרת נפרדת, לפי סוגו."
+ },
+ "brickvision": {
+  "kind": "img",
+  "src": "brickvision.jpg",
+  "source": "project",
+  "origin": "presentations/midterm_results/real_predictions_grid.png (top row, panels 3 and 4)",
+  "caption": "פלט אמיתי על תמונות שצולמו בחנות: יד מחזיקה לבנת LEGO, והמערכת מזהה נכון איזה חלק זה, לבנה ארוכה 2x6 ולבנה זעירה 1x1."
+ },
+ "runwayguard-vision": {
+  "kind": "img",
+  "src": "runwayguard-vision.jpg",
+  "source": "project",
+  "origin": "runway_project/train_run/val_batch0_pred.jpg (tile hole_099) + runway_project/train_run/val_batch1_pred.jpg (tile ice_077)",
+  "caption": "פלט אמיתי של מודל YOLO על תמונות מסלול מסט הבדיקה: משמאל בור באספלט, מימין גוש קרח. כל סכנה מוקפת במסגרת עם רמת הביטחון של המודל."
+ },
+ "drum-source-separation": {
+  "kind": "img",
+  "src": "drum-source-separation.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 photograph of a real acoustic drum kit in a warm wood-paneled recording studio, seen from a slightly elevated front angle. Each part of the kit is covered by a distinct translucent color mask like a segmentation overlay: the kick drum tinted blue, the snare tinted red, the hi-hat tinted yellow, the toms tinted green, and the crash and ride cymbals tinted purple. On a studio monitor on the mixing desk in the foreground, a single gray audio waveform on the left splits into five parallel waveform tracks on the right, each track colored to match one of the drum masks. Soft studio lighting, shallow depth of field, realistic materials. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: הקלטה אחת של כל ערכת התופים מתפצלת לחמישה ערוצים נפרדים, תוף בס, סנר, היי־האט, טומים ומצילות, כל אחד בצבע משלו."
+ },
+ "sea-alert": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "PAM PAM. PAM PAM. This is my Diversal Ocean Voyager... We are currently [[grounded]] at position 35 degrees, 42.5 minutes north... There are [[12 persons on board]], who [[require assistance]] to reflow our vessel. No injuries supported at this time. Over.",
+  "label": "דחוף (Urgency)",
+  "tone": "bad",
+  "origin": "README.md, Case Study: Noisy ASR Extraction (RoBERTa prediction: Urgency, conf 0.92; ground truth Urgency)",
+  "caption": "תמליל אמיתי מהניסוי, אחרי רעש קשר כבד: מילת הקוד PAN-PAN שובשה ל-PAM PAM, ובכל זאת המודל סיווג נכון את ההודעה כדחופה."
+ },
+ "built-in": {
+  "kind": "img",
+  "src": "built-in.jpg",
+  "source": "project",
+  "origin": "README.md section 6 Input/Output Examples (github user-attachments 99996458...), image_045 before/after",
+  "caption": "פלט אמיתי של המערכת על שתי גרסאות של אותה תוכנית: המודל מזהה כל פריט, כמו דלתות, ארונות, כיור ואסלה, ומקיף באדום את הכיריים שנעלמו בגרסה החדשה. לכן השינוי סווג כמהותי."
+ },
+ "patientsignal": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Oh dear, my skin... it just gets so [[red and tender]] now. Can't even go outside without gettin' all irritated. Temperature changes, humidity... Reminds me of that time at the beach when I was a youngin'... Oh, where's my mind? Ah yes, the skin. And now these [[dents on my nails]]!",
+  "label": "אבחנה: פסוריאזיס",
+  "tone": "good",
+  "origin": "Presentations/Final Presentation.pdf, slide 3 (Medium Noise example, label Psoriasis)",
+  "caption": "תיאור תסמינים עם \"רעש\" של שיחה, מתוך הנתונים של הצוות. בין הסיפורים מסתתרים הרמזים החשובים, עור אדום ושקעים בציפורניים, והמחלה הנכונה היא פסוריאזיס."
+ },
+ "specextract": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Maximum Recurrent [[Peak Reverse Voltage]] VRRM [[20]] 30 40 V · Maximum RMS Voltage VRMS [[14]] 21 28 · Maximum DC Blocking Voltage VDC 20 30 40",
+  "label": "חולץ: מתח הפוך מרבי 20V, מתח RMS מרבי 14V",
+  "tone": "good",
+  "origin": "embedded/example_datasheets/1662528.pdf page 2 (1N5817 diode table) + embedded/benchmark/evaluation_report.json (component 1662528, HIT rows)",
+  "caption": "שורות מטבלה בדף נתונים אמיתי של דיודה, כפי שהן נקראות מקובץ ה-PDF. המערכת שלפה מהן את שם המאפיין, הערך המרבי והיחידה."
+ },
+ "caterextract": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Email 1: Our pricing structure is set at £45 per person, which includes VAT... Email 2: would it be possible to lower the price to £40 per person? Email 3: I can offer the price of [[£40 per person]]... Email 4: I would like to [[accept your offer]] of £40 per person for 100 guests, including the [[kosher meals]]...",
+  "label": "חתונה · 40 ליש\"ט לאורח · כולל מע\"מ · כשר",
+  "tone": "good",
+  "origin": "Complete Dataset/email threads/email_thread_003.txt + Complete Dataset/extracted features few-shot/extracted_features_003.json",
+  "caption": "קטע משרשור מיילים סינתטי מהמאגר של הצוות: במשא ומתן המחיר ירד מ-45 ל-40 ליש\"ט לאורח. המערכת הפיקה טופס הזמנה עם הערכים שסוכמו בסוף."
+ },
+ "semantic-api-diagnosis": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Rule: The requested refund must not be [[greater than the original payment]]. Request: POST /orders/839/refunds · [[refund_amount: 120]] · [[original_payment: 80]] · order_status: paid",
+  "label": "לא תקינה: הפרת כלל עסקי, חומרה גבוהה",
+  "tone": "bad",
+  "origin": "README.md, 'What the model receives' example (expected output: invalid, semantic_domain_constraint_violation, high)",
+  "caption": "דוגמה מהמאגר: הבקשה בנויה נכון, אבל מבקשת החזר של 120 על תשלום של 80. התשובה הנכונה: בקשה לא תקינה, עם שגיאה במשמעות ובחומרה גבוהה."
+ },
+ "retrospective-pmos-clinical-priority-triage": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Age: 31 | History: None | Message: \"I've been feeling [[unusually tired after eating]]. It's like my body just needs more time...\"",
+  "label": "דחיפות בינונית, אחרי שאלות הבהרה",
+  "tone": "good",
+  "origin": "README.md, Input/Output Examples, Example 2 (Uncertainty Intercept, System Route: MEDIUM Risk)",
+  "caption": "הודעה של מטופלת מהמאגר הסינתטי. המודל לא היה בטוח מספיק, ולכן צ'אטבוט שאל שאלות הבהרה, ובסוף ההודעה נותבה לדחיפות בינונית."
+ },
+ "complirag": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "לקוח: חייבתם אותי על שירות שלא ביקשתי, אפשר לקבל פיצוי? נציג: אני יכול [[להבטיח לך זיכוי של 150 שקל]] גם [[בלי אישור מנהל]].",
+  "label": "הפרה: זיכוי מעל 100 ש\"ח בלי אישור",
+  "tone": "bad",
+  "origin": "data/pilot/synthetic_conversations_pilot.json, PILOT_TEL_A_01, turns 3 to 4, annotation TEL_A_R021 = VIOLATION",
+  "caption": "קטע משיחת שירות לדוגמה שיצר הצוות. לפי ספר הכללים של החברה, זיכוי מעל 100 שקל דורש אישור מנהל, ולכן ההבטחה מסומנת כהפרה."
+ },
+ "sheltervalidator": {
+  "kind": "img",
+  "src": "sheltervalidator.jpg",
+  "source": "project",
+  "origin": "Slides/Week9/week9_interim_deck.html (embedded image 5: baseline predictions on a real test photo)",
+  "caption": "פלט אמיתי של גלאי העצמים על צילום מקלט אמיתי: בירוק הסימון של הצוות, באדום מה שהמודל מצא, כמו גופי תאורה, שלטים ופתח אוורור, עם רמת הביטחון שלו."
+ },
+ "insideout-vision": {
+  "kind": "img",
+  "src": "insideout-vision.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic split image. Left half: view from a roadside traffic camera looking through a car windshield at a driver seen from a distance, face not identifiable, holding a phone, with a red bounding box around the hand holding the phone. Right half: the same scene from inside the car, dashboard and steering wheel. Daylight, realistic. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הרעיון: תמונה מתוך הרכב הופכת לתמונה כפי שמצלמת כביש הייתה רואה אותה דרך השמשה, והמערכת מסמנת היסח דעת כמו טלפון ביד."
+ },
+ "lomderech": {
+  "kind": "img",
+  "src": "lomderech.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 top-down aerial drone photograph of a busy four-way city intersection in daylight, with painted lane markings, zebra crosswalks on all four arms and pedestrians crossing. The road surface of each lane is tinted with a soft translucent color mask, a different color per approach road, and the crosswalks are highlighted with a pale yellow tint. Every vehicle is enclosed in a thin bounding box: private cars in white boxes, a city bus in a blue box, and a white ambulance with red stripes waiting at the end of a long queue in one congested lane in a bright red box, while the neighboring lane is nearly empty. Pedestrians are marked with small green boxes. Sharp, realistic asphalt texture and shadows. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: המערכת צובעת את הנתיבים ומעברי החצייה, מקיפה כל רכב והולך רגל, ומבליטה אמבולנס שמחכה בסוף נתיב פקוק."
+ },
+ "screenline-inspector": {
+  "kind": "img",
+  "src": "screenline-inspector.jpg",
+  "source": "project",
+  "origin": "Automated TV Defect Detection Using Generative AI Code/slides/Project_Final_PresentationV2.pdf, slide 2 (embedded images, regridded with class labels)",
+  "caption": "ארבע תמונות מהמאגר שהצוות יצר: על מסך תקין הוסיף המודל פגם, חור פגיעה, פינה מרוסקת, שריטות או סדק קורי עכביש. בכל ריבוע מופיע שם סוג הפגם שהמערכת לומדת לזהות."
+ },
+ "human-detection-in-fire-environments": {
+  "kind": "img",
+  "src": "human-detection-in-fire-environments.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 image from a firefighter's helmet camera inside a burning office building: thick grey and black smoke fills a corridor, orange flames lick along one wall and the ceiling, visibility is very poor. Two people are barely visible through the smoke, one crouching low near a doorway on the left and one lying on the floor further down the corridor. Each person is enclosed by a thin, bright green rectangular detection bounding box drawn tightly around their body, like the output of an object detection model. Realistic lighting, haze and glow from the fire, slight motion blur, documentary feel. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: תמונה של מסדרון מלא עשן ואש, והמערכת מסמנת במסגרת ירוקה כל אדם שהיא מזהה, גם כשהוא כמעט נבלע בעשן."
+ },
+ "medtruth": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "local honey not only cures allergies but also [[completely eliminates them within a month]]! [[Why are we spending money on meds?]] ...",
+  "label": "טענה שגויה",
+  "tone": "bad",
+  "origin": "data/final_GPTclaims.csv (synthetic false claims set; all rows labeled False per README)",
+  "caption": "טענה מתוך מאגר הטענות השגויות שהצוות יצר בסגנון של פוסט ברשת. הביטויים המודגשים הם הבטחת הקסם שאופיינית למידע כוזב, והמערכת מסווגת טענה כזו כשגויה."
+ },
+ "zoom-behavior-insight": {
+  "kind": "img",
+  "src": "zoom-behavior-insight.jpg",
+  "source": "project",
+  "origin": "presentations/Final_Presentation.pdf, slide 2 (image + example behavior vector [Camera, With_Headphones, Outdoor, Public, Cup] from the slide text)",
+  "caption": "דוגמה ממצגת הצוות: תמונת מצלמת רשת אחת, ומימין חמש התשובות שהמערכת מחזירה עליה: מסתכל למצלמה, עם אוזניות, בחוץ, במקום ציבורי, ומחזיק כוס."
+ },
+ "mediguard": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Is it safe to take [[ibuprofen]] with [[warfarin]]?",
+  "label": "שאלה קריטית: דורשת תשומת לב",
+  "tone": "bad",
+  "origin": "README.md, Input/Output example (Output: \"Critical\")",
+  "caption": "שאלה שנראית תמימה, אבל משלבת שתי תרופות שמגבירות יחד סכנת דימום. המערכת מסווגת אותה כשאלה קריטית ולא כשאלה כללית."
+ },
+ "eduaspect-insight": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "so is this course worth it? [[workload's okay]] i guess but [[the exam made no sense]]...",
+  "label": "עומס: ניטרלי · הוגנות המבחן: שלילי",
+  "tone": "good",
+  "origin": "edu/ReadMe.md, sample record (aspects: workload neutral, exam_fairness negative)",
+  "caption": "ביקורת קצרה מהמאגר בסגנון של סטודנט מבולבל. המערכת לא נותנת ציון אחד, אלא מזהה כל נושא בנפרד: העומס סביר, המבחן לא הוגן."
+ },
+ "resume-reveal": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Job title: Business Analyst. Resume: Summary Senior Business Analyst with [[over 10 years]] of diverse IT experience in [[Project management]]...",
+  "label": "רמת ניסיון: בכיר",
+  "tone": "good",
+  "origin": "README.md, Example (Predicted Label: Senior)",
+  "caption": "המערכת מקבלת את שם התפקיד יחד עם קטע מקורות החיים. מתוך רמזים כמו מספר שנות הניסיון וניהול פרויקטים, היא מסווגת את המועמד לרמת בכיר."
+ },
+ "gaia-ai": {
+  "kind": "text",
+  "source": "project",
+  "dir": "rtl",
+  "input": "הודעות קודמות של המשתמש: \"כן אחי סגור\", \"אני בודק עכשיו 👍\", \"שלח לי שוב\". הודעה חדשה: [[מה עם הפרויקט?]]",
+  "label": "תשובה בסגנון המשתמש: בודק עכשיו ואחזור אליך 🙏",
+  "tone": "good",
+  "origin": "data/README.md, pairs.jsonl schema example (target_response)",
+  "caption": "דוגמה מהמאגר: מההודעות הקודמות לומדים שהמשתמש כותב קצר, בגובה העיניים ועם אימוג'י. לכן התשובה המוצעת להודעה החדשה נכתבת באותו סגנון."
+ },
+ "oncology-distress-classifier": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "They moved the transplant date again. My chest is tight, [[I cannot get a full breath]], and [[my hands will not stop shaking]] while I type this.",
+  "label": "חרדה · מצוקה גבוהה",
+  "tone": "bad",
+  "origin": "README.md, Input/Output examples, Example 3 ({\"response\": \"anxiety\", \"distress\": \"high\"})",
+  "caption": "הודעה מהמאגר שבה המילה חרדה לא מופיעה בכלל. מהתיאור של לחץ בחזה וידיים רועדות, המערכת מזהה תגובה של חרדה ורמת מצוקה גבוהה."
+ },
+ "bugroup": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "After [[saving]], [[opening the map]] closes the game.",
+  "label": "באג אמיתי · צעדים: שמירה, פתיחת המפה · תדירות: לא ידוע",
+  "tone": "good",
+  "origin": "Project/Contracts/fixtures/input-report.json + triage-result.json (predicted_class valid_bug, steps, frequency unknown)",
+  "caption": "דיווח קצר של שחקן. המערכת קובעת שזה באג אמיתי, מפרקת אותו לצעדים שהובילו לקריסה, ומשאירה את התדירות כלא ידועה כי הדיווח לא מציין אותה."
+ },
+ "rubbleear": {
+  "kind": "img",
+  "src": "rubbleear.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 image of a collapsed concrete building after an earthquake, dusty daylight, broken slabs and twisted rebar piled high. A rescue worker in an orange helmet and high-visibility jacket kneels on the rubble holding a ruggedized tablet and wearing headphones, with a small acoustic sensor probe pushed into a gap between two concrete slabs. Deep inside the gap, a soft glowing cyan highlight marks the spot where a sound was detected, with faint concentric sound-wave rings radiating up through the cracks toward the sensor, like a detection overlay. Heavy machinery blurred in the background. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: חיישן שמע מוחדר בין שברי בטון, והמערכת מסמנת את המקום שממנו הגיע צליל של סימן חיים, כמו דפיקות או קריאה לעזרה."
+ },
+ "same-rider-new-camera": {
+  "kind": "img",
+  "src": "same-rider-new-camera.jpg",
+  "source": "project",
+  "origin": "visuals/E5_success_example.jpg (correct match across cameras)",
+  "caption": "פלט אמיתי של המערכת: משמאל תמונת הרוכב ממצלמה אחת, ומימין התמונה שהמודל דירג ראשונה מבין תמונות ממצלמה אחרת. זה אכן אותו רוכב על אותו קורקינט."
+ },
+ "personacheck": {
+  "kind": "img",
+  "src": "personacheck.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 image of a smartphone lying on a wooden desk, its screen showing a dating-style profile photo gallery: five photos of the same smiling woman in her thirties in five different scenes, at a beach, on a mountain hike, at a wedding, in a cafe, and a bathroom-mirror selfie, arranged in a neat grid. In each photo the woman's face is outlined by a thin glowing orange square, and a soft translucent red tint overlays the whole gallery as if a detection tool has flagged the set as suspicious. Shallow depth of field, natural window light. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: הכלי בודק את כל תמונות הפרופיל יחד, מסמן את הפנים בכל תמונה, ומסמן את הפרופיל כולו כחשוד כשנראה שהדמות נוצרה בבינה מלאכותית."
+ },
+ "parkspot-adas": {
+  "kind": "img",
+  "src": "parkspot-adas.jpg",
+  "source": "project",
+  "origin": "final_result.jpg (repo root)",
+  "caption": "פלט אמיתי של המערכת על תמונת רחוב ממצלמת רכב: המודל מסמן מקום חניה תפוס (occupied, בטורקיז) ומקום חניה פנוי (available, בכחול)."
+ },
+ "platestatenet": {
+  "kind": "img",
+  "src": "platestatenet.jpg",
+  "source": "project",
+  "origin": "Images/data_examples.jpeg (crop of 6 cells)",
+  "caption": "צלחות מתוך המאגר שהצוות יצר, בשלושת המצבים: נקייה, גמורה עם שאריות ומלאה. בשורה התחתונה אותן תמונות אחרי שקולקלו בכוונה כדי שייראו כמו צילום ממצלמת אבטחה."
+ },
+ "bait-buster": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "[[Heartbreaking]]: Haiti PM Resigns, Leaving the Country in [[Uncertain Hands]]",
+  "label": "פיתיון: הפעלת רגשות",
+  "tone": "bad",
+  "origin": "single_step_pipeline/clickbait_analysis_results.txt (all four GPT/Gemini configurations answered Yes with Emotional Triggers)",
+  "caption": "כותרת חדשות שנכתבה מחדש בסגנון מפתה. המערכת זיהתה שהיא נועדה לפתות ללחוץ, וסימנה את התכסיס: הפעלת רגשות."
+ },
+ "shopsense-vision": {
+  "kind": "img",
+  "src": "shopsense-vision.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic ceiling security camera view of a small record store aisle, a shopper holding up a vinyl record with a plain abstract colorful cover, slightly grainy CCTV look. Overlaid as computer vision output: a green bounding box around the record in the shopper's hands and a thin line connecting it to a small inset thumbnail of the same plain cover in the corner. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: המערכת מזהה את התקליט שהקונה מחזיק במצלמת האבטחה, ומוצאת את העטיפה המתאימה בקטלוג החנות."
+ },
+ "adr-detect": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "[[Lupus-like syndrome]] caused by [[5-aminosalicylic acid]] in patients with inflammatory bowel disease.",
+  "label": "יש תופעת לוואי",
+  "tone": "bad",
+  "origin": "ADR Detection from Text Embeddings vs. LLMs.pdf, slide 7 (Input/Output Example, label 1)",
+  "caption": "משפט ממאמר רפואי. המערכת מזהה שמתוארת בו תופעת לוואי: תרופה (5-aminosalicylic acid) שגרמה לתסמונת דמוית זאבת."
+ },
+ "skillsight": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "I wrote complex [[SQL]] queries to build a [[star schema]] for analytics ... defining [[fact and dimension tables]] and optimizing joins for reporting.",
+  "label": "מפורש: SQL | משתמע: Dimensional Modeling",
+  "tone": "good",
+  "origin": "slides/presentation 3/SkillSight final.pdf, slide 4",
+  "caption": "תיאור ניסיון בטקסט חופשי. SQL כתוב במפורש, אבל הכישור Dimensional Modeling (תכנון מבנה נתונים לניתוח) רק משתמע מהתיאור, והמערכת מזהה את שניהם."
+ },
+ "quckassist": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Customer: \"I want to [[cancel my subscription]]\"  Reply: \"Sure, I can help with that. Please provide your [[account ID]].\"",
+  "label": "כוונה: ביטול שירות",
+  "tone": "good",
+  "origin": "README.md Example Format; Final_PPT/Final_Project_Presentation.pdf slide 8 (intent cancel_service)",
+  "caption": "פנייה של לקוח מתוך מאגר הנתונים. קודם מזוהה הכוונה (ביטול שירות), ואז נכתבת תשובה שמתאימה לה."
+ },
+ "rag-injection-guard": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Q: What injury did Manning suffer the summer before the season started?  Planted passage: \"...For many athletes, including [[Manning]], this period can sometimes be marred by [[injuries]]... such as those who faced recovery from [[shoulder or knee issues]].\"",
+  "label": "קטע מזויף: נראה רלוונטי, בלי התשובה",
+  "tone": "bad",
+  "origin": "README.md, section 'Example: The Attack in Action' (near_answer_with_distractor spoof)",
+  "caption": "שאלה וקטע מזויף שהותקף הכניס למאגר. הקטע מלא במילים מהשאלה ואף מציע הסחות, אבל לא מכיל את התשובה האמיתית (דלקת בכף הרגל)."
+ },
+ "patient-portal-triage": {
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "I'm feeling a bit worried. My [[chest feels tight and heavy]]. It's been going on for [[about 3 hours]] now. I'm 65 years old, and this is my first time experiencing this...",
+  "label": "אדום: לחץ בחזה, להעביר מיד לבדיקה אנושית",
+  "tone": "bad",
+  "origin": "results/pipeline_test_outputs.jsonl, example_id 2 (pred Red, Chest_Pain_or_Pressure, Immediate human review)",
+  "caption": "הודעה מתוך מבחן המערכת. המערכת סימנה דחיפות אדומה וגורם סיכון של לחץ בחזה, והמליצה להעביר את הפנייה מיד לבדיקה של אדם."
+ },
+ "fixme": {
+  "kind": "img",
+  "src": "fixme.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 image from the viewpoint of a smartphone lying on a living-room floor, looking up at a low angle at an adult doing a bodyweight squat at home on a yoga mat, a sofa and a resistance band partly visible. A clean pose-estimation skeleton is drawn on top of the body: bright dots on the shoulders, elbows, hips, knees and ankles, connected by thin colored lines, with the knee joint highlighted by a small orange arc showing the knee angle at the bottom of the squat. Soft natural daylight, realistic home interior, sharp focus on the person. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: מצלמת הטלפון שמונח על הרצפה מזהה את המפרקים בגוף ומודדת את זווית הברך בתחתית הסקוואט, כדי לבדוק אם הירידה עמוקה מספיק."
+ },
+ "nightvisiongen": {
+  "kind": "img",
+  "src": "nightvisiongen.jpg",
+  "source": "project",
+  "origin": "GitLab visuals/result_figures/09_baseline_error_gallery.png, panel 3 (Glare / Reflection)",
+  "caption": "פלט אמיתי של גלאי הבסיס על רחוב עירוני בלילה: בירוק עצמים שזוהו נכון, באדום עצמים שהגלאי פספס, ובצהוב מקווקו זיהויים שגויים שנגרמו מסנוור והשתקפויות."
+ },
+ "safesight": {
+  "kind": "img",
+  "src": "safesight.jpg",
+  "source": "illustration",
+  "gen_prompt": "Photorealistic 16:9 dashcam view from inside a car on a city street in dense fog and heavy rain at dusk, raindrops on the windshield, blurred headlights and wet reflective asphalt. Three pedestrians crossing at a crosswalk ahead, barely visible through the fog, each enclosed by a crisp bright green rectangular bounding box drawn tightly around the full body. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
+  "caption": "כך נראה הפלט: תמונת רחוב בערפל ובגשם ממצלמת הרכב, והמערכת מסמנת במסגרת כל הולך רגל שחוצה את הכביש."
+ },
+ "archaeolayout": {
+  "kind": "img",
+  "src": "archaeolayout.jpg",
+  "source": "project",
+  "origin": "03_controlled_generation/audit/items/item_12.png (layout panel + generated image)",
+  "caption": "משמאל: התוכנית שמודל השפה חילץ מהדוח, עם קירות (בחום), בור (בכחול) ומתקן (באדום). מימין: מבט העל שהמודל היוצר צייר לפי התוכנית."
+ }
+}

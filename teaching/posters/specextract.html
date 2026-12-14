@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">SpecExtract</span>
       <h1>AI שהופך דף נתונים עבה לכרטיס ברור</h1>
       <div class="poster__story"><p>דף נתונים של רכיב אלקטרוני יכול להשתרע על עשרות עמודים, והנתונים החשובים בו מפוזרים בטבלאות צפופות: שם המאפיין, ערך מינימלי, טיפוסי ומקסימלי, יחידות ותנאי מדידה. מהנדס שצריך להשוות בין רכיבים רבים מבזבז זמן רב בחיפוש ידני.</p><p>הצוות בנה מערכת שקוראת קובץ PDF של דף נתונים ומחזירה רשימה מסודרת של המאפיינים והערכים שלהם. כדי ללמד את המודל בלי לתייג ידנית אלפי מסמכים, הצוות בנה מפעל שמייצר דפי נתונים מדומים של שמונה סוגי רכיבים, ולכל דף נוצרת אוטומטית גם התשובה הנכונה. על הדפים האלה אומן מודל שפה שמזהה בטקסט את המאפיינים ואת הקשרים ביניהם.</p><p>התובנה המרכזית: על דפים מדומים המודל כמעט מושלם, אבל על דפי נתונים אמיתיים הביצועים נמוכים יותר, כי קבצי PDF אמיתיים מבולגנים: תאים מתמזגים, רווחים לא אחידים ומילים נשברות. הצוות הראה שנתוני אימון נקיים מדי עלולים להיות רחוקים מהמציאות.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">Maximum Recurrent <mark>Peak Reverse Voltage</mark> VRRM <mark>20</mark> 30 40 V · Maximum RMS Voltage VRMS <mark>14</mark> 21 28 · Maximum DC Blocking Voltage VDC 20 30 40</p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> חולץ: מתח הפוך מרבי 20V, מתח RMS מרבי 14V</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>שורות מטבלה בדף נתונים אמיתי של דיודה, כפי שהן נקראות מקובץ ה-PDF. המערכת שלפה מהן את שם המאפיין, הערך המרבי והיחידה.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>אלקטרוניקה</li><li>חילוץ מידע</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>ניב סבן</b><br>סדנת יישומי מודלי שפה, מכון טכנולוגי חולון, 2025/26<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/HITProjects/SyntheticTextData/tree/main/embedded" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

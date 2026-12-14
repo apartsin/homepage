@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">ShopSense Vision</span>
       <h1>ה-AI רואה מה הקונים מרימים מהמדף</h1>
       <div class="poster__story"><p>הקופה רושמת מה הקונים קנו, אבל לא מה הם הרימו, בחנו והחזירו למדף. המידע הזה חשוב לחנות, כי הוא מראה אילו מוצרים מושכים תשומת לב גם אם בסוף לא נמכרו.</p><p>הצוות בחר מקרה מבחן: חנות תקליטים. המערכת מקבלת תמונה ממצלמת האבטחה של קונה שמחזיק תקליט, ומוצאת את העטיפה המתאימה בקטלוג הדיגיטלי של החנות. זה לא פשוט: תמונות האבטחה מטושטשות, לפעמים בשחור לבן, והיד של הקונה מסתירה חלק מהעטיפה.</p><p>לא היו מספיק תמונות כאלה לאימון, ולכן הצוות יצר אותן בעצמו. בינה מלאכותית יוצרת הוסיפה לתמונות של עטיפות ידיים שמחזיקות את התקליט, וכך נוצרו אלפי דוגמאות. ברוב המקרים המערכת מצאה את העטיפה הנכונה גם כשמדובר בעטיפות שלא ראתה בזמן האימון.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/shopsense-vision.jpg" alt="" loading="lazy"><span class="demo__src">המחשה</span></div><figcaption>כך נראה הפלט: המערכת מזהה את התקליט שהקונה מחזיק במצלמת האבטחה, ומוצאת את העטיפה המתאימה בקטלוג החנות.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>קמעונאות</li><li>ניתוח וידאו</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>בר סברו, ארבל קורן, נוי לייבוביץ&#x27;</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/BarDev1999/GenAiProject" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

@@ -1597,6 +1597,44 @@ STORIES = {
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "poster_stories.json"), encoding="utf-8") as _f:
     STORIES.update(json.load(_f))
 
+# "How it looks in practice" block: a real example from the project repo ("project"),
+# a generated photorealistic illustration ("illustration"), or a text example ("text").
+DEMOS = {
+    "stormvision": {"kind": "img", "src": "stormvision.jpg", "source": "project",
+                    "caption": "פלט אמיתי של המערכת על תמונת ים סוער: המודל מסמן סירות (בצהוב) ושחיין (באדום), עם רמת הביטחון שלו בכל זיהוי."},
+    "medalert": {"kind": "text", "source": "project", "dir": "ltr",
+                 "input": "We are transporting a 46-year-old female with a history of [[proven disease]] who was experiencing sudden onset of her abdominal cramping... consistent with her past [[crows' flares]]. She reports nausea and four episodes of [[billis fondly]]...",
+                 "caption": "קטע מתמלול אוטומטי של דיווח אמבולנס, מתוך הפרויקט. המילים המסומנות הן שגיאות תמלול, למשל שם המחלה שהשתבש. המערכת אומנה להחליט לאן להפנות את המטופל גם מטקסט כזה."},
+    "swellsight": {"kind": "img", "src": "swellsight.jpg", "source": "illustration",
+                   "caption": "כך נראה הפלט: על התמונה ממצלמת החוף מסומנים גובה הגל, קו השבירה והכיוון שממנו הגל מגיע."},
+    "beachguard": {"kind": "img", "src": "beachguard.jpg", "source": "illustration",
+                   "caption": "המערכת מסמנת את השוחים במים (בירוק), ומבליטה באדום שוחה שנראה במצוקה."},
+    "lazyspondai": {"kind": "text", "source": "project",
+                    "input": "אחי כמה עולה [[משלוח]] לצפון?", "label": "ליד: לקוח שמתעניין", "tone": "good",
+                    "caption": "הודעה אמיתית מתוך דוגמאות הפרויקט: המערכת מזהה שמדובר בלקוח שרוצה לקנות, ולא בספאם או בשאלת תמיכה."},
+    "scamloop-he": {"kind": "text", "source": "project",
+                    "input": "שלום אדוני. קיימת [[פעילות חשודה בחשבונך]]. [[היכנס עכשיו]] כדי לאשר את חשבונך bit.ly/2nErX6A",
+                    "label": "הונאה: התחזות לבנק", "tone": "bad",
+                    "caption": "הודעת SMS אמיתית מתוך מאגר הבדיקה של הפרויקט. המילים המודגשות מראות את סימני האזהרה בהודעה."},
+}
+DEMOS.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "poster_demos.json"), encoding="utf-8")))
+DEMO_SOURCE = {"project": "מתוך הפרויקט", "illustration": "המחשה"}
+
+
+def demo_html(slug):
+    d = DEMOS.get(slug)
+    if not d:
+        return ""
+    tag = '<span class="demo__src">' + DEMO_SOURCE[d["source"]] + "</span>"
+    if d["kind"] == "img":
+        inner = '<img src="../../assets/posters/demo/' + d["src"] + '" alt="" loading="lazy">'
+    else:
+        msg = html.escape(d["input"]).replace("[[", "<mark>").replace("]]", "</mark>")
+        inner = ('<div class="demo__text"><p class="demo__msg" dir="' + d.get("dir", "rtl") + '">' + msg + '</p>'
+                 + ('<p class="demo__out ' + d["tone"] + '"><span aria-hidden="true">&#8592;</span> ' + html.escape(d["label"]) + "</p>" if d.get("label") else "") + "</div>")
+    return ('<figure class="poster__demo"><div class="demo__frame">' + inner + tag + "</div>"
+            '<figcaption>' + html.escape(d["caption"]) + "</figcaption></figure>")
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -1651,6 +1689,17 @@ TEMPLATE = """<!DOCTYPE html>
   .poster__story {{ display: grid; gap: 8px; }}
   .poster__story p {{ margin: 0; font-size: 1rem; line-height: 1.55; }}
   .poster__story p:first-child {{ color: var(--muted); font-size: 1.04rem; }}
+  .poster__demo {{ margin: 2px 0 0; display: grid; gap: 6px; }}
+  .poster__demo .demo__frame {{ position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }}
+  .poster__demo img {{ display: block; width: 100%; height: auto; }}
+  .poster__demo .demo__src {{ position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }}
+  .poster__demo .demo__text {{ padding: 34px 12px 12px; display: grid; gap: 8px; }}
+  .poster__demo .demo__msg {{ margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }}
+  .poster__demo mark {{ background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }}
+  .poster__demo .demo__out {{ margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }}
+  .poster__demo .demo__out.good {{ background: #dcfce7; color: #14532d; }}
+  .poster__demo .demo__out.bad {{ background: #fee2e2; color: #7f1d1d; }}
+  .poster__demo figcaption {{ font-size: 0.86rem; line-height: 1.45; color: var(--muted); }}
   .poster__tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }}
   .poster__tags li {{
     padding: 5px 11px; border-radius: 999px;
@@ -1678,6 +1727,7 @@ TEMPLATE = """<!DOCTYPE html>
       <span class="poster__name">{name}</span>
       <h1>{headline}</h1>
       {body}
+      {demo}
       <ul class="poster__tags">{tags}</ul>
       <p class="poster__credit">בנו את הפרויקט: <b>{students}</b><br>{course}, {where}<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b>{repo_html}</p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
@@ -1698,7 +1748,7 @@ def build(p):
         body = '<div class="poster__story">' + "".join("<p>" + html.escape(x) + "</p>" for x in STORIES[p["slug"]]) + "</div>"
     else:
         body = '<p class="poster__hook">' + esc["hook"] + '</p>\n      <p class="poster__built"><strong>מה הם בנו:</strong> ' + esc["built"] + "</p>"
-    return TEMPLATE.format(tags=tags, repo_html=repo_html, body=body, accent=track["accent"], soft=track["soft"], deep=track["deep"],
+    return TEMPLATE.format(tags=tags, repo_html=repo_html, body=body, demo=demo_html(p["slug"]), accent=track["accent"], soft=track["soft"], deep=track["deep"],
                            course_href=track["course_href"], **esc)
 
 

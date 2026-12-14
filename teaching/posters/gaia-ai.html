@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">Gaia AI</span>
       <h1>עוזר AI שעונה בצ&#x27;אט בסגנון שלכם</h1>
       <div class="poster__story"><p>מי שמקבל הרבה הודעות ביום, כמו מורים, יועצים או נציגי שירות, מבזבז זמן רב על תשובות. תשובה אוטומטית רגילה חוסכת זמן, אבל נשמעת כמו רובוט, כי לכל אחד יש סגנון משלו: אורך, אימוג&#x27;ים, סלנג ואופן פנייה.</p><p>הצוות בנה עוזר שלומד מהיסטוריית השיחות בוואטסאפ איך המשתמש כותב, ומציע תשובה להודעה חדשה באותו סגנון. התשובה נשלחת רק אחרי שהמשתמש מאשר אותה. כדי לאמן את העוזר בלי לחשוף שיחות אמיתיות, הצוות יצר משתמשים מדומים בעברית ובאנגלית, לכל אחד סגנון כתיבה משלו.</p><p>איך בודקים אם התשובה באמת נשמעת כמו המשתמש? הצוות נתן למודל שפה לשפוט: הוא ראה שתי תשובות, אחת שנכתבה בסגנון של המשתמש ואחת של המערכת, וניסה לנחש איזו מהן מקורית. אם השופט מנחש כמו בהטלת מטבע, הסגנון הועתק היטב.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="rtl">הודעות קודמות של המשתמש: &quot;כן אחי סגור&quot;, &quot;אני בודק עכשיו 👍&quot;, &quot;שלח לי שוב&quot;. הודעה חדשה: <mark>מה עם הפרויקט?</mark></p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> תשובה בסגנון המשתמש: בודק עכשיו ואחזור אליך 🙏</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>דוגמה מהמאגר: מההודעות הקודמות לומדים שהמשתמש כותב קצר, בגובה העיניים ועם אימוג&#x27;י. לכן התשובה המוצעת להודעה החדשה נכתבת באותו סגנון.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>צ&#x27;אט</li><li>התאמה אישית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אדיר שלומוב</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/adir7070/GAIA-AI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

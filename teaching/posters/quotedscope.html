@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">QuotedScope</span>
       <h1>AI שמבין כמה בקשות יש בהודעה אחת</h1>
       <div class="poster__story"><p>לקוח כותב לבנק: הכרטיס החדש כבר הופעל, אולי אבטל העברה אם לא תעבור עד הערב, ובעיקר, למה התשלום שלי נדחה? בהודעה אחת יש שלושה עניינים, וכל אחד במצב אחר. רוב המערכות האוטומטיות מניחות שבכל הודעה יש בקשה אחת בלבד.</p><p>הצוות בנה מערכת משני שלבים. מודל ראשון מזהה אילו מתוך שנים עשר נושאים בנקאיים מופיעים בהודעה. מודל שני בוחן כל נושא בנפרד וקובע אם הלקוח רוצה טיפול עכשיו, בהמשך, אם העניין כבר נפתר, או אם הלקוח מסרב לפעולה. כך אפשר לנתב כל פנייה למקום הנכון.</p><p>מאגר כזה לא היה קיים, ולכן הצוות יצר אותו בעזרת AI. מודל אחד כתב הודעות לקוח, ומודל אחר קרא אותן בלי לדעת מה התכוונו לכתוב ובדק שהמשמעות עוברת. הודעה שלא עברה את הבדיקה תוקנה פעם אחת או נפסלה, וכל הודעות ההערכה נקראו גם בידי הצוות.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">Hey, I got my new card <mark>activated already</mark>, so that part&#x27;s sorted. I also sent a transfer this morning, but <mark>if it hasn&#x27;t gone through by later today</mark> I may want to cancel it. The bigger issue is my card payment <mark>just got declined</mark>... can you tell me why?</p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> הפעלת כרטיס: נפתר. ביטול העברה: בהמשך. תשלום שנדחה: עכשיו</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>הודעת לקוח אחת עם שלושה עניינים. המערכת מזהה כל נושא ומסמנת את מצבו: אחד כבר נפתר, אחד אולי בהמשך, ואחד דורש טיפול עכשיו.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>בנקאות</li><li>ניתוב פניות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>שי כהן, ליזה אפונין</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/shaico111/QuotedScope" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

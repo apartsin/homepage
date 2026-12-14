@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">RotSpot</span>
       <h1>AI שמוצא את התפוח הרקוב על המדף</h1>
       <div class="poster__story"><p>בחנויות ובמחסנים עובדים בודקים בעין ארגזים ומדפים של פירות, כדי למצוא פרי רקוב לפני שהוא מקלקל את השאר. העבודה הזו איטית, קשה להרחיב אותה, ושני בודקים לא תמיד יגיעו לאותה מסקנה.</p><p>הצוות בנה מערכת שמקבלת תמונה אחת של תפוחים ומחזירה מסגרת סביב כל תפוח, עם סימון טרי או רקוב, ספירה לפי סוג ואחוז התפוחים הרקובים בארגז. לשם כך איחד כמה מאגרים ציבוריים, ניקה אותם מכפילויות ומתוויות לא רלוונטיות, ואימן מודל זיהוי קל מסוג YOLOv8. בהמשך הוא משלב תמונות מדף סינתטיות מבוקרות שנוצרו בבינה מלאכותית יוצרת.</p><p>הפרט המעניין: המערכת לא רק מזהה כל תפוח בנפרד אלא הופכת את הזיהוי למדד פשוט שמנהל מחסן מבין מיד, אחוז הקלקול בארגז. בבדיקה הראשונה המודל הבחין היטב בין תפוח טרי לרקוב, גם בארגזים צפופים.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/rotspot.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>פלט אמיתי של המודל: משמאל מגש תפוחים שכל אחד מהם מוקף במסגרת ירוקה וסומן טרי, ומימין תפוח שסומן רקוב במסגרת אדומה.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>נתונים סינתטיים</li><li>קמעונאות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>רוני לוי, ליאן מאור, נועה כהן</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Rony-Levy/RotSpot-GenAI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

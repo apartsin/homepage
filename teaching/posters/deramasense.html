@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">DeramaSense</span>
       <h1>בדיקת AI ראשונה לשומה, מתוך תמונה</h1>
       <div class="poster__story"><p>רוב השומות בעור אינן מסוכנות, אבל חשוב מאוד לזהות מוקדם את אלה שכן. מערכות ממוחשבות לבדיקת שומות לומדות מאוספי תמונות גדולים, אלא שברוב האוספים האלה יש בעיקר תמונות של עור בהיר. כתוצאה מכך, הן עלולות לטעות יותר אצל אנשים בעלי עור כהה.</p><p>הצוות בנה מערכת שמסווגת שומות לפי רמת הסיכון מתוך תמונות מוגדלות של העור, וטיפל בבעיית הגיוון כך: הוא הפריד כל שומה מהרקע שלה, יצר בעזרת בינה מלאכותית יוצרת מרקמים של עור כהה, ושילב את השומה המקורית בתוך הרקע החדש. כך נשמר המראה הרפואי של השומה, ורק גוון העור השתנה.</p><p>הצוות השווה בין שני מודלים זהים: אחד שלמד רק מהתמונות המקוריות, ואחד שלמד גם מהתמונות החדשות. בבדיקה שכללה תמונות של עור כהה, המודל השני זיהה טוב יותר שומות מסוכנות. המסקנה פשוטה: נתונים מגוונים יותר הופכים את הכלי להוגן ובטוח יותר.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/deramasense.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>תמונה אמיתית מהפרויקט: משמאל שומה מקורית על עור בהיר, ומימין אותה שומה אחרי שהמערכת הפרידה אותה מהרקע ושילבה אותה במרקם של עור כהה. השומה עצמה לא השתנתה.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>בריאות העור</li><li>אבחון מוקדם</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>שיר מולקנדוב, אפיק חביב, רומי יוסף</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/AfikHaviv/DermaSense" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

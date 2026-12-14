@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">EduAspect Insight</span>
       <h1>ה-AI מגלה מה הסטודנטים באמת אומרים על הקורס</h1>
       <div class="poster__story"><p>ביקורת של סטודנט על קורס היא בדרך כלל תערובת: המרצה היה מצוין, אבל המבחן לא הוגן והעומס כבד מדי. ציון כללי של חיובי או שלילי מפספס את כל זה, ומי שרוצה לשפר את הקורס לא יודע במה לגעת.</p><p>הצוות בנה מערכת שמפרקת כל ביקורת לנושאים ומזהה את היחס לכל נושא בנפרד, למשל איכות המרצה, הוגנות המבחן, העומס, בהירות ההסברים או חומרי הלימוד. בסך הכול המערכת מבחינה בין עשרה היבטים של חוויית הלימוד.</p><p>כדי לאמן אותה, הצוות יצר מאגר של כ-6,000 ביקורות בעזרת מודל שפה שרץ על מחשב מקומי, בלי תשלום לשירות חיצוני. כל ביקורת נכתבה בשני שלבים, טיוטה ואחריה ליטוש, באחד משישה סגנונות כתיבה, מניתוח מסודר ועד התפרצות של תסכול. בסוף נוספו שגיאות כתיב וסלנג, כדי שהטקסט ייראה כמו ביקורת אמיתית.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">so is this course worth it? <mark>workload&#x27;s okay</mark> i guess but <mark>the exam made no sense</mark>...</p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> עומס: ניטרלי · הוגנות המבחן: שלילי</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>ביקורת קצרה מהמאגר בסגנון של סטודנט מבולבל. המערכת לא נותנת ציון אחד, אלא מזהה כל נושא בנפרד: העומס סביר, המבחן לא הוגן.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>חינוך</li><li>ניתוח ביקורות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>גיא יוגב</b><br>סדנת יישומי מודלי שפה, מכון טכנולוגי חולון, 2025/26<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/HITProjects/SyntheticTextData/tree/main/edu" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

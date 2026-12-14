@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">Casualty Documentation</span>
       <h1>AI שהופך קשר רועש לטופס נפגע מסודר</h1>
       <div class="poster__story"><p>חובש שמטפל בפצוע בשטח צריך גם לתעד את הטיפול בטופס 101: מה קרה, מה מצב הפצוע ואילו טיפולים ניתנו. בתנאים כאלה לא תמיד יש זמן לכתוב, והמידע עובר בעיקר בקשר, בדיווחים מהירים ומקוטעים. חלק מהפרטים הולכים לאיבוד בדרך לבית החולים.</p><p>הצוות בנה מערכת שמקבלת תמלול של שיחת קשר בעברית וממלאת ממנו טופס מסודר עם עשרים שדות. התמלולים כוללים רעשים, קטיעות, סלנג צבאי ותיקונים תוך כדי דיבור. כלל חשוב: כשפרט לא נאמר בבירור, המערכת כותבת &quot;לא ידוע&quot; ולא מנחשת. מאחר שאין תמלולים אמיתיים זמינים, הצוות יצר תמלולים מדומים בעזרת מודל שפה.</p><p>הצוות השווה בין מודל שפה גדול בלי אימון, מודל קטן שאומן לכתוב את הטופס, ומודל עברי שאומן לבחור תשובה לכל שדה. המודל העברי השיג את התוצאה הטובה ביותר בסך הכול, אבל המודלים שכותבים טקסט הצליחו יותר בהעתקת מספרים מדויקים, כמו רמת החמצן בדם.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="rtl">קשר מפקד, יש לנו פצוע קשה, <mark>קטיעה</mark>! יד ימין - קטיעה מוחלטת. דחוף, תוציאו פינוי, פינוי דחוף! [רעש סטטי] הלב - <mark>דופק חלש</mark>, חיובי דופק חלש... <mark>קבעו את הקאט ב-15:12</mark>, מטפלים עכשיו.</p><p class="demo__out bad"><span aria-hidden="true">&#8592;</span> טופס: קטיעה ביד ימין, פינוי מיידי, חסם עורקים ב-15:12</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>תמלול קשר מדומה ורועש מתוך מאגר הפרויקט. המערכת ממלאת ממנו את שדות טופס הנפגע: סוג הפגיעה, מיקומה, דחיפות הפינוי ושעת החסם.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואה צבאית</li><li>עברית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>רותם בלן, אלי טיטייבסקי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/TheEliyahu/Tactical-NLP-Documentation-Reconstruction" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

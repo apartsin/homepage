@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">CriteriaGradeLLM</span>
       <h1>AI שבודק מבחנים לפי מחוון ברור</h1>
       <div class="poster__story"><p>תשובה פתוחה במבחן במדעי המחשב קשה לבדוק. בודק עייף עלול לתת ציונים שונים לתשובות דומות, וכשיש מאות נבחנים, הבדיקה לוקחת הרבה זמן.</p><p>הצוות בנה מערכת שמקבלת שלושה דברים יחד: את השאלה, את תשובת המרצה ואת תשובת הסטודנט. מודל שפה משווה ביניהם ונותן ציון בין 0 ל־1, שמשקף עד כמה התשובה נכונה מבחינת התוכן, ולא רק אם מופיעות בה מילות המפתח הנכונות.</p><p>הטריק המעניין הוא בנתוני האימון. הצוות ביקש מ־GPT-4o לכתוב תשובות שנשמעות נכונות ומשתמשות במונחים הנכונים, אבל מכילות טעות בהיגיון. כך המערכת לומדת לא ליפול בפח של תשובה שרק נשמעת טוב. התשובות המלאכותיות שולבו עם מאגר מוכר של תשובות אמיתיות.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">Question: Explain a Stack. Student answer: <mark>First in first out</mark> structure</p><p class="demo__out bad"><span aria-hidden="true">&#8592;</span> תשובה שגויה: ציון 0.05</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>שאלה ותשובת סטודנט מתוך תוצאות הניסוי של הצוות. התשובה נשמעת מקצועית, אבל מתארת את העיקרון ההפוך למחסנית, והמודל נותן לה ציון כמעט אפס.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>חינוך</li><li>בדיקה אוטומטית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אוריאל כהן, נתן בר, תומר בנגייב</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/OrelCohenTech/Automated_Feedback" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

@@ -52,6 +52,17 @@
   .poster__story { display: grid; gap: 8px; }
   .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
   .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -79,6 +90,7 @@
       <span class="poster__name">MedAlert</span>
       <h1>בזכות AI, המיון יודע מה מגיע עוד לפני האמבולנס</h1>
       <div class="poster__story"><p>בדרך לבית החולים, צוות האמבולנס מדווח בקשר על המטופל. הדיווח הזה עוזר למיון להתכונן מראש: לאן להכניס את המטופל ואיזה מומחה להזעיק. אבל הדיווחים קצרים, נאמרים מהר ונבלעים ברעש הסירנות, והתמלול האוטומטי שלהם מלא שגיאות.</p><p>הצוות בנה מערכת שקוראת את הדיווח ומחליטה שני דברים: לאיזה אזור במיון להפנות את המטופל, ואיזה מומחה כדאי להזמין. את הדיווחים עצמם הצוות יצר בעזרת מודל שפה, ואז יצר מהם גם גרסאות רועשות, כמו תמלול אמיתי מתוך אמבולנס.</p><p>בלב המערכת עומד מודל שפה שאומן במיוחד על טקסט רפואי. והגילוי המעניין: המערכת עבדה הכי טוב כשאימנו אותה גם על דיווחים נקיים וגם על דיווחים רועשים. כשהורידו אחד מהם, התוצאות ירדו.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">We are transporting a 46-year-old female with a history of <mark>proven disease</mark> who was experiencing sudden onset of her abdominal cramping... consistent with her past <mark>crows&#x27; flares</mark>. She reports nausea and four episodes of <mark>billis fondly</mark>...</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>קטע מתמלול אוטומטי של דיווח אמבולנס, מתוך הפרויקט. המילים המסומנות הן שגיאות תמלול, למשל שם המחלה שהשתבש. המערכת אומנה להחליט לאן להפנות את המטופל גם מטקסט כזה.</figcaption></figure>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואה דחופה</li><li>בינה מלאכותית ברפואה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>נופר רפאלי, מיטל גרסי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/nofarGIT1/medalert-llm-ems-voice-ed-classification" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
