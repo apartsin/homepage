@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Gaia AI</span>
       <h1>עוזר שעונה בצ&#x27;אט בסגנון שלכם</h1>
-      <p class="poster__hook">תשובה אוטומטית נשמעת בדרך כלל כמו רובוט, לא כמוכם.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> עוזר אישי שלומד את סגנון הכתיבה של המשתמש בוואטסאפ מתוך היסטוריית השיחות, ומציע תשובות בסגנונו לאישור המשתמש.</p>
+      <div class="poster__story"><p>מי שמקבל הרבה הודעות ביום, כמו מורים, יועצים או נציגי שירות, מבזבז זמן רב על תשובות. תשובה אוטומטית רגילה חוסכת זמן, אבל נשמעת כמו רובוט, כי לכל אחד יש סגנון משלו: אורך, אימוג&#x27;ים, סלנג ואופן פנייה.</p><p>הצוות בנה עוזר שלומד מהיסטוריית השיחות בוואטסאפ איך המשתמש כותב, ומציע תשובה להודעה חדשה באותו סגנון. התשובה נשלחת רק אחרי שהמשתמש מאשר אותה. כדי לאמן את העוזר בלי לחשוף שיחות אמיתיות, הצוות יצר משתמשים מדומים בעברית ובאנגלית, לכל אחד סגנון כתיבה משלו.</p><p>איך בודקים אם התשובה באמת נשמעת כמו המשתמש? הצוות נתן למודל שפה לשפוט: הוא ראה שתי תשובות, אחת שנכתבה בסגנון של המשתמש ואחת של המערכת, וניסה לנחש איזו מהן מקורית. אם השופט מנחש כמו בהטלת מטבע, הסגנון הועתק היטב.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>צ&#x27;אט</li><li>התאמה אישית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אדיר שלומוב</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/adir7070/GAIA-AI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

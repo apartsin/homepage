@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Skill Scorer</span>
       <h1>כמה טובים אתם באמת בכישור הזה?</h1>
-      <p class="poster__hook">בקורות החיים כתוב שאתם יודעים Python, אבל באיזו רמה?</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמדרגת מ-1 עד 5 את הרמה של מועמד בכישור מסוים, מתוך קורות החיים, תיאורי פרויקטים ומסמכים מקצועיים נוספים.</p>
+      <div class="poster__story"><p>בקורות החיים כתוב Python, אבל מה זה אומר בפועל? מישהו שכתב פעם סקריפט קטן, או מישהו שמוביל פרויקטים שלמים? למגייסים קשה לדעת, והמילים שמועמדים בוחרים כדי לתאר את עצמם לא תמיד משקפות את הרמה האמיתית.</p><p>הצוות בנה מערכת שמקבלת מועמד וכישור ומדרגת את הרמה מ-1 עד 5. קודם היא מחפשת במסמכים של המועמד, כמו קורות חיים, תיאורי פרויקטים והמלצות, את הקטעים שמעידים על הכישור. אחר כך מודל שפה קורא את הקטעים האלה וקובע את הרמה.</p><p>הטריק הוא שהרמה לא כתובה בשום מקום. הצוות יצר בעזרת מודל שפה מאות מועמדים בדויים עם רמות ידועות, ומסמכים עבורם שבהם נאסרו ביטויים כמו מומחה או ידע בסיסי. כך המערכת לומדת להסיק את הרמה מהאופן שבו הכישור מופיע בעבודה, ולא ממילות מפתח. כמעט תמיד היא קולעת לרמה הנכונה או לרמה הסמוכה לה.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>קריירה</li><li>גיוס עובדים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>מאיר שמיר, אופיר אוחנה</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/OfirOhan/skill-scoring-nlp-model" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

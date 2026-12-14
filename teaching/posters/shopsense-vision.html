@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">ShopSense Vision</span>
       <h1>מה הקונים מרימים מהמדף?</h1>
-      <p class="poster__hook">חנות רוצה לדעת אילו מוצרים מושכים תשומת לב, גם אם בסוף לא נקנו.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ניתוח וידאו שמזהה מתי קונים מרימים, מחזיקים או בוחנים מוצרים על המדפים.</p>
+      <div class="poster__story"><p>הקופה רושמת מה הקונים קנו, אבל לא מה הם הרימו, בחנו והחזירו למדף. המידע הזה חשוב לחנות, כי הוא מראה אילו מוצרים מושכים תשומת לב גם אם בסוף לא נמכרו.</p><p>הצוות בחר מקרה מבחן: חנות תקליטים. המערכת מקבלת תמונה ממצלמת האבטחה של קונה שמחזיק תקליט, ומוצאת את העטיפה המתאימה בקטלוג הדיגיטלי של החנות. זה לא פשוט: תמונות האבטחה מטושטשות, לפעמים בשחור לבן, והיד של הקונה מסתירה חלק מהעטיפה.</p><p>לא היו מספיק תמונות כאלה לאימון, ולכן הצוות יצר אותן בעצמו. בינה מלאכותית יוצרת הוסיפה לתמונות של עטיפות ידיים שמחזיקות את התקליט, וכך נוצרו אלפי דוגמאות. ברוב המקרים המערכת מצאה את העטיפה הנכונה גם כשמדובר בעטיפות שלא ראתה בזמן האימון.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>קמעונאות</li><li>ניתוח וידאו</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>בר סברו, ארבל קורן, נוי לייבוביץ&#x27;</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/BarDev1999/GenAiProject" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

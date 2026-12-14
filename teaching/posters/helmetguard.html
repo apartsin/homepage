@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">HelmetGuard</span>
       <h1>שומרים על פועלי הבניין עם מצלמה חכמה</h1>
-      <p class="poster__hook">קסדה יכולה להציל חיים, אבל באתר בנייה עמוס קשה לבדוק כל עובד.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שצופה בווידאו מאתר הבנייה ומזהה אוטומטית עובדים שלא חובשים קסדת מגן.</p>
+      <div class="poster__story"><p>באתרי בנייה רבים כבר יש מצלמות, אבל את בדיקת הבטיחות עדיין עושים אנשים. קסדה יכולה להציל חיים, ובאתר עמוס קשה לממונה הבטיחות לוודא שכל עובד חובש אותה בכל רגע.</p><p>הצוות בנה מערכת שמסתכלת על תמונה ממצלמת האתר ומחליטה אם המצב בטוח, כלומר כל העובדים חובשים קסדה, או לא בטוח. המטרה היא להתריע לממונה הבטיחות ולעזור לו, לא להחליף אותו. כי אין מאגר מוכן של תמונות כאלה, הצוות יצר כמה מאות תמונות בעזרת בינה מלאכותית יוצרת, והוסיף להן מעט תמונות אמיתיות מהרשת.</p><p>הממצא המעניין: מודל שלמד רק מתמונות מלאכותיות נכשל על תמונות אמיתיות, אבל הוספה של קומץ תמונות אמיתיות שיפרה אותו מאוד. הצוות השווה שני סוגים של מודלים לזיהוי תמונות, ומודל מסוג Vision Transformer נתן את האיזון הטוב ביותר.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>בטיחות בעבודה</li><li>ניתוח וידאו</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>דן קואנקס, נדב גולצ&#x27;ה</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/danku2001/GenAI-Project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">MedTruth</span>
       <h1>חושפים מידע רפואי כוזב ברשתות</h1>
-      <p class="poster__hook">ברשתות החברתיות מתפשט מידע רפואי שגוי, והוא מסכן את בריאות הציבור.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת בינה מלאכותית שמזהה מידע רפואי כוזב בפוסטים ברשתות החברתיות.</p>
+      <div class="poster__story"><p>ברשתות החברתיות, טענה רפואית שגויה יכולה להתפשט מהר מאוד. פוסט שמזהיר מפני טיפול בטוח או מבטיח פתרון קסם עלול להוביל אנשים להחלטות מסוכנות לבריאותם, ואי אפשר לבדוק ידנית כל פוסט.</p><p>הצוות בנה מערכת שקוראת טענה בריאותית בסגנון של פוסט ברשת וקובעת אם היא נכונה או שגויה. המערכת אומנה על כמה מאגרים קיימים של טענות רפואיות שנבדקו, כולל טענות מתקופת הקורונה, והצוות השווה בין שיטות פשוטות לבין מודלי שפה מתקדמים כמו BERT.</p><p>כדי ללמד את המערכת איך נראה מידע כוזב בשפה יומיומית, הצוות השתמש במודל שפה גדול ויצר יותר מ-2,300 טענות שגויות בסגנון של רשתות חברתיות, בנושאים מגוונים. כל טענה קיבלה ציון איכות, ורק הטובות נכנסו לאימון. מבין כל המודלים שנבדקו, RoBERTa השיג את התוצאות הטובות ביותר.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>בריאות הציבור</li><li>רשתות חברתיות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>שרה מנגיסטו, מישל זלבסקי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/saramangistu/med-misinfo-detection/tree/main" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

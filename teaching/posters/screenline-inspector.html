@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">ScreenLine Inspector</span>
       <h1>מוצאים פגמים במסכים לפני שהם יוצאים מהמפעל</h1>
-      <p class="poster__hook">מסך עם פיקסל מת או סדק הוא לקוח מאוכזב.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ביקורת חזותית לקווי ייצור של טלוויזיות, שמזהה פגמים פיזיים במסכים, כמו פיקסלים מתים.</p>
+      <div class="poster__story"><p>מסך טלוויזיה עם סדק, שריטה או פינה שבורה לא אמור לצאת מהמפעל. כדי ללמד מחשב לזהות פגמים כאלה צריך אלפי תמונות של מסכים פגומים, אבל בקו ייצור תקין רוב המסכים שלמים, ותמונות של תקלות כמעט לא נאספות.</p><p>הצוות פתר את המחסור בעזרת בינה מלאכותית יוצרת. קודם נוצרו תמונות של טלוויזיות תקינות בסביבה תעשייתית. אחר כך מודל אחד איתר את המסך בתמונה, מודל שני סימן את גבולותיו המדויקים, ומודל שלישי &quot;צייר&quot; עליו פגם: קורי עכביש של סדקים, שריטה, פינה מרוסקת או חור פגיעה. כך נבנה מאגר של אלפי תמונות, ועליו אומן מודל YOLO שמסווג כל מסך לתקין או לסוג הפגם שלו.</p><p>פרט מעניין: הצוות הוסיף שלב שמיישר את המסך בתמונה ומסיר את הרקע סביבו. הדיוק נשאר כמעט זהה, אבל זמן האימון ירד כמעט בחצי, וזה הופך את המערכת לקלה יותר להפעלה בקו ייצור.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>תעשייה חכמה</li><li>בקרת איכות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>עמית וגנסברג, יניב חנניס, אורי צרפתי</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/SuperCowPrime/TV-defect-detection" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

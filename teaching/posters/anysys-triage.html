@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">AnySys Triage</span>
       <h1>מיון קריאות שירות לכל מערכת</h1>
-      <p class="poster__hook">כל מוצר מגיע עם בעיות משלו, ומיון ידני של קריאות שירות לוקח זמן.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מודל אוניברסלי למיון קריאות תמיכה, שמסתגל מיד לכל מערכת תוכנה או חומרה.</p>
+      <div class="poster__story"><p>כשמשהו מתקלקל במערכת של חברה, נפתחת קריאת שירות. מישהו צריך לקרוא אותה, להבין איזה חלק במערכת אשם ועד כמה הבעיה חמורה, ורק אז להעביר אותה לצוות הנכון. כשהקריאות רבות, המיון הידני הזה גוזל זמן יקר.</p><p>הצוות בנה מודל שקורא קריאת שירות וקובע שני דברים: מאיזה רכיב במערכת הבעיה מגיעה, ומה רמת החומרה שלה. כדי שהמודל יתאים לכל ארגון, הוא מקבל גם מבנה מסודר של המערכת עצמה: הרכיבים שלה ותהליכי העבודה בה. כך אפשר להחליף מערכת בלי לבנות הכול מחדש. הצוות השווה בין מודל כללי שלא אומן במיוחד לבין מודלים שאומנו על המשימה.</p><p>מאחר שאין מאגר ציבורי של קריאות שירות כאלה, הצוות יצר בעזרת מודל שפה אלפי תלונות משתמשים מדומות, שמבוססות על תחומים, תהליכים ורכיבים מציאותיים בארגונים. חלק ממקרי המבחן הוגדרו קלים וחלק קשים.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>שירות לקוחות</li><li>אוטומציה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>עמית חזן, ליאור מזרחי, עבד חאג&#x27;</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/AbedHaj/HIT-NLP-Course-2025F-Project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

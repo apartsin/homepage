@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Zoom Behavior Insight</span>
       <h1>מבינים מה קורה בשיעור בזום</h1>
-      <p class="poster__hook">בשיעור מרחוק קשה למרצה לראות מי מקשיב ומי כבר איבד עניין.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמנתחת את הווידאו בלבד ממפגשים מרחוק ומזהה דפוסי התנהגות של סטודנטים לאורך השיעור.</p>
+      <div class="poster__story"><p>בשיעור בזום המרצה רואה עשרות ריבועים קטנים, וקשה לדעת מה קורה בכל אחד מהם. מי מסתכל במסך, מי עם הטלפון ביד, מי יושב בבית קפה רועש. תמונה אחת של מצלמת רשת מסתירה הרבה מההקשר.</p><p>הצוות בנה מערכת שמקבלת תמונה אחת ממצלמת רשת ומחזירה כמה תשובות ברורות במקביל: לאן הסטודנט מסתכל, למצלמה, הצידה, או שעיניו עצומות; האם הוא עם אוזניות; האם הוא בבית או בחוץ; האם המקום פרטי או ציבורי; ומה הוא מחזיק ביד, כוס, טלפון או עט. במקום ציון אחד של &quot;קשב&quot;, מתקבל פירוט שכל אדם יכול לקרוא ולהבין.</p><p>כדי שהמערכת תכיר גם מצבים נדירים, הצוות השלים את התמונות האמיתיות בתמונות שנוצרו בבינה מלאכותית יוצרת: הוא הוסיף אוזניות או חפץ ביד, החליף רקעים ואיזן בין הקטגוריות. מודל ראייה אחד, עם &quot;ראש&quot; נפרד לכל שאלה, עונה על כל חמש השאלות בבת אחת.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>למידה מרחוק</li><li>ניתוח וידאו</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אופיר דויק, רותם אלוני, אביב מאיר</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/OfirDuek/Zoom-Behavior-Insight" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

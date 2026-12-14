@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SBAR Check</span>
       <h1>שום פרט לא הולך לאיבוד בחילופי משמרת</h1>
-      <p class="poster__hook">בחילופי משמרת בבית החולים, מידע חסר על מטופל יכול להוביל לטעות.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שקוראת את סיכומי מסירת המשמרת של הצוות הרפואי ומזהה מידע חסר או לא מפורט מספיק.</p>
+      <div class="poster__story"><p>בכל חילופי משמרת בבית החולים, מי שמסיים את המשמרת מוסר לצוות הבא את מצב המטופלים. המסירה בנויה לפי שיטה מקובלת בשם SBAR: המצב הנוכחי, הרקע, ההערכה וההמלצה. אבל בלחץ העבודה פרטים חשובים נשמטים, או נכתבים בצורה מעורפלת מדי.</p><p>הצוות בנה מערכת שקוראת סיכום מסירה ובודקת אם הוא שלם. היא מסמנת אילו פרטים קריטיים חסרים, אילו פרטים מופיעים אבל לא מפורטים מספיק, ונותנת לסיכום ציון שלמות כולל. כדי לאמן אותה, הצוות יצר בעזרת מודל שפה מאגר גדול של סיכומי מסירה מדומים.</p><p>הצוות השווה בין מודל שפה כללי שקיבל רק הוראות לבין מודלים שאומנו במיוחד על טקסט רפואי. אחת הגרסאות קיבלה, מלבד הסיכום עצמו, גם מידע מובנה על המטופל, כדי לדעת מה היה צריך להופיע במסירה. כל הנתונים מדומים, והמערכת נועדה למחקר ולא לשימוש קליני.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואה</li><li>בטיחות מטופלים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>עילאי סבח, מריה אלכסיינקו</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ilay620/SBAR-Project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

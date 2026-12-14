@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">MediGuard</span>
       <h1>כשהשאלות על תרופה מדליקות נורה</h1>
-      <p class="poster__hook">כשהרבה אנשים שואלים פתאום על אותה תרופה, אולי משהו לא בסדר.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שעוקבת אחרי שאלות על תרופות כדי לזהות מוקדם בעיות בטיחות שמתפתחות.</p>
+      <div class="poster__story"><p>אנשים שואלים ברשת ובצ&#x27;אטבוטים רפואיים שאלות על תרופות. רוב השאלות תמימות, אבל חלקן מסתירות סכנה, למשל שילוב של שתי תרופות שלא כדאי לקחת יחד. צ&#x27;אטבוט שלא מזהה שאלה כזו עלול לתת עצה מזיקה.</p><p>הצוות בנה מערכת שמסווגת כל שאלה על תרופות לאחת משתי קבוצות: שאלה כללית, או שאלה קריטית שדורשת תשומת לב. הוא השווה בין שיטות קלאסיות למודלי שפה, ונתן למודלים גישה למאגרי מידע על תרופות ועל שילובים מסוכנים ביניהן, כדי שיבינו את ההקשר של כל שאלה.</p><p>שאלות מסוכנות נדירות יחסית, ולכן קשה ללמוד לזהות אותן. הצוות יצר בעזרת מודל שפה שאלות קריטיות נוספות, וזה שיפר את התוצאות. התוצאות הטובות ביותר הגיעו ממודל שאומן מראש על טקסטים רפואיים.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>בטיחות תרופות</li><li>בריאות הציבור</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>דבורה גונצ&#x27;רוק, ארבל שיפמן</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Dvora-coder/LLM-Medication-QA-Risk-Classifier" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

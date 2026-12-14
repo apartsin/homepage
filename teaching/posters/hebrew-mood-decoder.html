@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Hebrew Mood Decoder</span>
       <h1>מזהים מצב רוח בטקסט בעברית</h1>
-      <p class="poster__hook">לעברית אין הרבה נתונים מתויגים, ולכן קשה ללמד מחשב לזהות בה רגשות.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת לניתוח סנטימנט בטקסטים בעברית, למרות המחסור במאגרי נתונים גדולים ואיכותיים.</p>
+      <div class="poster__story"><p>רוב הכלים שמזהים רגשות בטקסט נבנו לאנגלית. בעברית המצב קשה יותר: אין הרבה מאגרים גדולים ואיכותיים של משפטים שבהם מישהו כבר סימן את הרגש, ובלי דוגמאות כאלה קשה ללמד מחשב להבין מה הכותב מרגיש.</p><p>הצוות לקח מודל שפה שלמד מראש עברית, בשם HeBERT, והתאים אותו למשימה בעזרת כאלף דוגמאות מתויגות באיכות גבוהה. המערכת קוראת משפט בעברית ומשייכת אותו לאחד משישה רגשות: שמחה, עצב, כעס, פחד, אהבה או הפתעה.</p><p>כדי לבדוק את המערכת בתנאים קשים, הצוות הכין סט בדיקה של 150 משפטים מציאותיים ומאתגרים, והמערכת זיהתה נכון כ-70% מהם. היא הצליחה במיוחד בזיהוי כעס והפתעה, ופחד התגלה כרגש הקשה ביותר לזיהוי. הקוד לאימון ולהפעלה משותף בפרויקט.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>עברית</li><li>זיהוי רגשות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>יותם חסיד, עמית קינן, עדו קורן</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/edokoren/NLP-Project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

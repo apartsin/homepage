@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">DermaVision AI</span>
       <h1>מזהים בעיות בעור הפנים מתוך תמונה</h1>
-      <p class="poster__hook">אקנה, אדמומיות וכתמים נראים שונה אצל כל אחד, וקשה לדעת מה בדיוק רואים.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ראייה ממוחשבת שמזהה בעיות בעור הפנים, כמו אקנה, אדמומיות ופיגמנטציה, ומסווגת אותן לפי סוג.</p>
+      <div class="poster__story"><p>אקנה ואדמומיות בעור הפנים נפוצים מאוד, אבל הם נראים שונה אצל כל אדם. כדי ללמד מחשב לזהות אותם צריך הרבה תמונות של פנים עם תיוג מדויק, ותמונות רפואיות כאלה קשה להשיג בגלל שמירה על פרטיות.</p><p>הצוות פתר את המחסור בעצמו: הוא בנה סימולטור שמוסיף לתמונות של פנים נקיות פצעונים וכתמי אדמומיות שנראים טבעיים. הפצעונים נוצרים כעיגולים קטנים ומטושטשים, והאדמומיות כטלאים לא סדירים בגוון אדום. על התמונות האלה אומן מודל שמסווג את מצב העור לפי סוג הבעיה.</p><p>כדי לוודא שהמודל לא למד רק את הסימולציה, הצוות בחן אותו גם על אוסף נפרד של תמונות אמיתיות שלא ראה באימון. בפרויקט שולבו כלים קלאסיים לעיבוד תמונה, שיוצרים את נתוני האימון, עם רשת עמוקה שאומנה מראש על מיליוני תמונות והותאמה למשימה.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>טיפוח ובריאות</li><li>ניתוח תמונה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>רון נוימן, לין שניידר, רעות ששון</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Reut31/GlowAI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

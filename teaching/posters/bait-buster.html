@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Bait Buster</span>
       <h1>תופסים כותרות שמנסות לעבוד עליכם</h1>
-      <p class="poster__hook">כותרת מפתה גורמת ללחוץ, והכתבה לא תמיד מקיימת את מה שהבטיחה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמזהה כותרות מטעות (Clickbait) ומסבירה בשקיפות למה הכותרת מטעה, בעזרת מודל שפה.</p>
+      <div class="poster__story"><p>כותרות מפתות גורמות לנו ללחוץ, אבל הכתבה לא תמיד מקיימת את ההבטחה. מעבר לתסכול, כותרות כאלה פוגעות באמון בתקשורת. הקושי בזיהוי שלהן הוא שהגבול בין כותרת סקרנית ולגיטימית לבין כותרת מניפולטיבית דק מאוד, והשיטות משתנות כל הזמן.</p><p>הצוות בנה מערכת שלא רק אומרת אם כותרת נועדה לפתות ללחוץ, אלא גם מסבירה באיזה תכסיס היא משתמשת: יצירת סקרנות, הגזמה, הפעלת רגשות, שאלה פרובוקטיבית ועוד, מתוך רשימה של עשרה תכסיסים. כדי לאמן אותה, הצוות לקח כותרות חדשות אמיתיות וביקש ממודל שפה לכתוב אותן מחדש בסגנון מפתה, בלי לשנות את העובדות.</p><p>הצוות השווה בין שתי גישות: שאלה ישירה אחת למודלי שפה גדולים כמו GPT ו-Gemini, מול תהליך בשני שלבים, שבו מודל BERT מזהה קודם אם הכותרת מפתה, ורק אחר כך מנתח אילו תכסיסים יש בה.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>חדשות</li><li>זיהוי הטעיה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אביב אלבז, ליהי נופר, תומר פורטל</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/nlp-hit-2025/clickbait" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

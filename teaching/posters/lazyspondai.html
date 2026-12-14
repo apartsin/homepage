@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">LazyspondAI</span>
       <h1>האינסטגרם עונה ללקוחות בעצמו</h1>
-      <p class="poster__hook">עסקים מקבלים באינסטגרם המון הודעות, ולא קל לדעת על איזו לענות קודם.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> בינה מלאכותית שקוראת הודעות באינסטגרם, בעברית וגם ב&quot;עברנגלית&quot;, וממיינת אותן: לקוח שמתעניין, בקשת עזרה, ספאם או סתם צ&#x27;אט. כך אפשר לענות עליהן אוטומטית.</p>
+      <div class="poster__story"><p>עסק קטן שפעיל באינסטגרם מקבל כל יום עשרות הודעות פרטיות ותגובות לסטוריז. חלקן מלקוחות שרוצים לקנות, חלקן מלקוחות שנתקעו עם בעיה, והרבה הן סתם אימוג&#x27;י, מחמאות או הודעות של בוטים. כשהכול מגיע באותה תיבה, קל לפספס דווקא את הפניות החשובות.</p><p>הצוות בנה מערכת שקוראת הודעה קצרה ומחליטה לאיזו מתוך ארבע קבוצות היא שייכת: לקוח שמתעניין במחיר או במוצר, בקשת תמיכה, ספאם, או צ&#x27;אט בלי בקשה ממשית. ההודעות כתובות בעברית מדוברת, עם סלנג, שגיאות כתיב ומילים באנגלית, ולכן המערכת אומנה במיוחד על הסגנון הזה. אחרי המיון אפשר לנתב כל הודעה לתשובה האוטומטית המתאימה.</p><p>לא היה מאגר ציבורי של הודעות כאלה בעברית, אז הצוות יצר בעזרת מודל שפה אלף הודעות מדומות שנשמעות כמו משתמשים ישראלים אמיתיים. מודל כללי שלא אומן על הסגנון הזה הצליח בקושי יותר מניחוש, ואילו המודל של הצוות מיין כמעט את כל הודעות המבחן נכון.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>צ&#x27;אטבוטים</li><li>עברית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>עמית יהושפט, אגם מרדכי</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Amityst12/NLP-IntentClassification" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

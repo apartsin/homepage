@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Patient Portal Triage</span>
       <h1>כל פנייה מגיעה למקום הנכון</h1>
-      <p class="poster__hook">פניות בפורטל המטופלים נכתבות בחופזה, עם שגיאות ובלי סדר.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמנתבת הודעות בפורטל המטופלים לטיפול המנהלי הנכון, בעזרת נתונים סינתטיים ממודל שפה מקומי.</p>
+      <div class="poster__story"><p>מטופלים כותבים למרפאה דרך פורטל באינטרנט, ולרוב בחופזה: הודעות קצרות, עם שגיאות כתיב, בלי כל הפרטים ולפעמים בסערת רגשות. הצוות המנהלי צריך לעבור על כל ההודעות ולהחליט מה דחוף ולאן להעביר כל פנייה.</p><p>הצוות בנה מערכת שקוראת כל הודעה ומפיקה כמה סימנים פשוטים: רמת דחיפות ירוקה, צהובה או אדומה, גורמי סיכון שמוזכרים בהודעה, והאם חסר מידע חשוב. לפי הסימנים האלה המערכת ממליצה לאן לנתב את הפנייה, וההחלטה עצמה נשארת תמיד בידי אדם. המערכת מיועדת לניתוב מנהלי בלבד, ולא לאבחון או לייעוץ רפואי.</p><p>את הודעות האימון יצר מודל שפה קטן שרץ מקומית, בלי להסתמך על שירות ענן גדול. על ההודעות האלה אומנו שלושה מודלים קטנים, כל אחד מומחה לסימן אחד, והצוות השווה אותם גם מול מתן הוראות ישירות למודל שפה.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואה</li><li>ניתוב פניות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>דור איסטריק</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Dor444/-LLM-triage-project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

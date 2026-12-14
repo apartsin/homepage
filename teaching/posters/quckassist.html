@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">QuickAssist</span>
       <h1>תובנות משירות הלקוחות, בלי מאמץ</h1>
-      <p class="poster__hook">מוקדי שירות מקבלים המון פניות, והתובנות החשובות נקברות בהן.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת מבוססת מודל שפה שמפיקה תובנות מפניות לשירות לקוחות.</p>
+      <div class="poster__story"><p>מוקד שירות לקוחות מקבל כל יום המון פניות: חיובים כפולים, ביטולי מנוי, שינוי פרטים. כדי לענות טוב, צריך קודם להבין מה הלקוח רוצה. פנייה כמו &quot;למה חייבו אותי שוב?&quot; היא בעצם שאלה על חשבונית, ותשובה טובה צריכה להתייחס לזה.</p><p>הצוות בדק אם צ&#x27;אטבוט עונה טוב יותר כשהוא יודע מראש מה כוונת הלקוח. הוא בנה מערכת בשני שלבים: מודל אחד מזהה את סוג הפנייה, ומודל שני כותב תשובה על סמך השאלה וסוג הפנייה יחד. את התוצאות הוא השווה למודל שעונה ישירות, בלי לזהות קודם את הכוונה.</p><p>הבדיקה נעשתה על שני מאגרים של פניות שירות. את איכות התשובות מדדו גם בעזרת מודל שפה ששפט עד כמה הן מועילות, רהוטות ומתאימות. הגרסה בשני שלבים, עם שני מודלים שאומנו במיוחד, נתנה את התשובות הטובות ביותר.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>שירות לקוחות</li><li>תובנות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>שני קופייץ, ענבל בולשינסקי, אלמוג ששון, נדב מרגלית</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/shaniKupiec/QuickAssist" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

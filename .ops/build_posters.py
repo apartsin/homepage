@@ -496,7 +496,7 @@ HIT_BATCH = [
   "name": "StormSight DroneVision",
   "image": "../posters/stormsight-dronevision.jpg",
   "alt": "רחפן בגשם כבד מסמן אדם ומכונית בשדה מתחתיו",
-  "headline": "רחפן שרואה גם בגשם",
+  "headline": "רחפן שמוצא אנשים גם כשקשה לראות",
   "hook": "גשם וערפל מסתירים את מה שהמצלמה של הרחפן צריכה לראות.",
   "built": "מערכת זיהוי לרחפנים שעובדת גם בתנאי מזג אוויר קשים, כמו גשם.",
   "tags": [
@@ -1574,6 +1574,29 @@ REPOS.update({
  ]
 })
 
+# Longer "small blog post" text (100-150 words), written only from the project description and its README.
+STORIES = {
+    "stormvision": [
+        "כשמישהו נופל למים בזמן סערה, כל דקה חשובה. רחפנים כבר עוזרים לכוחות ההצלה לסרוק את הים, אבל מערכות זיהוי שלמדו על ים רגוע נכשלות כשיש גלים, קצף, גשם וערפל. ואין מאגר מוכן של תמונות רחפן מים סוער: לצלם כזה זה מסוכן, יקר, ואי אפשר לשים אנשים במים כדי לאסוף נתונים.",
+        "הצוות פתר את זה עם בינה מלאכותית יוצרת: הוא לקח תמונות רחפן של ים רגוע והפך אותן לתמונות של ים סוער, בלי לשנות את האנשים והסירות שבתמונה. על התמונות החדשות הוא אימן מערכת שמזהה שחיינים וסירות גם כשהים משתולל.",
+        "בפרויקט אחד שולבו שלושה כלים: מודל שיוצר תמונות, מודל שמפריד אובייקטים בתמונה, ומודל שמזהה אותם.",
+    ],
+    "medalert": [
+        "בדרך לבית החולים, צוות האמבולנס מדווח בקשר על המטופל. הדיווח הזה עוזר למיון להתכונן מראש: לאן להכניס את המטופל ואיזה מומחה להזעיק. אבל הדיווחים קצרים, נאמרים מהר ונבלעים ברעש הסירנות, והתמלול האוטומטי שלהם מלא שגיאות.",
+        "הצוות בנה מערכת שקוראת את הדיווח ומחליטה שני דברים: לאיזה אזור במיון להפנות את המטופל, ואיזה מומחה כדאי להזמין. את הדיווחים עצמם הצוות יצר בעזרת מודל שפה, ואז יצר מהם גם גרסאות רועשות, כמו תמלול אמיתי מתוך אמבולנס.",
+        "בלב המערכת עומד מודל שפה שאומן במיוחד על טקסט רפואי. והגילוי המעניין: המערכת עבדה הכי טוב כשאימנו אותה גם על דיווחים נקיים וגם על דיווחים רועשים. כשהורידו אחד מהם, התוצאות ירדו.",
+    ],
+    "swellsight": [
+        "לפני שיוצאים לים, גולשים בודקים את מצלמות החוף ומנסים להעריך מרחוק כמה גבוהים הגלים, מאיזה כיוון הם מגיעים ואיך הם נשברים. זה לוקח זמן, דורש ניסיון, וכל גולש מעריך קצת אחרת.",
+        "הצוות בנה מערכת שצופה בסרטונים ממצלמות החוף שכבר קיימות, ומחזירה מדידות ברורות: גובה הגל, הכיוון שלו וסוג השבירה. לצד כל תשובה היא מציגה גם עד כמה היא בטוחה בה, כדי שהגולש יוכל להחליט בעצמו.",
+        "בדרך הצוות שילב מודלים מתקדמים של ראייה ממוחשבת, יצר נתוני אימון נוספים, ובנה אפליקציה שלמה עם אתר ושרת שאפשר להריץ. את מאגר הנתונים הצוות שיתף, וכל אחד יכול לנסות את המערכת במחברת אונליין.",
+    ],
+}
+
+# The other posters' stories live in poster_stories.json (same format: slug -> 3 paragraphs).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "poster_stories.json"), encoding="utf-8") as _f:
+    STORIES.update(json.load(_f))
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -1625,6 +1648,9 @@ TEMPLATE = """<!DOCTYPE html>
   .poster__hook {{ margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }}
   .poster__built {{ margin: 0; font-size: 1.02rem; line-height: 1.5; }}
   .poster__built strong {{ color: var(--deep); }}
+  .poster__story {{ display: grid; gap: 8px; }}
+  .poster__story p {{ margin: 0; font-size: 1rem; line-height: 1.55; }}
+  .poster__story p:first-child {{ color: var(--muted); font-size: 1.04rem; }}
   .poster__tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }}
   .poster__tags li {{
     padding: 5px 11px; border-radius: 999px;
@@ -1651,8 +1677,7 @@ TEMPLATE = """<!DOCTYPE html>
     <div class="poster__body">
       <span class="poster__name">{name}</span>
       <h1>{headline}</h1>
-      <p class="poster__hook">{hook}</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> {built}</p>
+      {body}
       <ul class="poster__tags">{tags}</ul>
       <p class="poster__credit">בנו את הפרויקט: <b>{students}</b><br>{course}, {where}<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b>{repo_html}</p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
@@ -1669,7 +1694,11 @@ def build(p):
     tags = "".join(f"<li>{html.escape(t)}</li>" for t in p["tags"])
     repo = REPOS.get(p["slug"])
     repo_html = ('<br><a class="poster__repo" href="' + html.escape(repo[1], quote=True) + '" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>' + repo[0] + "</bdi></a>") if repo else ""
-    return TEMPLATE.format(tags=tags, repo_html=repo_html, accent=track["accent"], soft=track["soft"], deep=track["deep"],
+    if p["slug"] in STORIES:
+        body = '<div class="poster__story">' + "".join("<p>" + html.escape(x) + "</p>" for x in STORIES[p["slug"]]) + "</div>"
+    else:
+        body = '<p class="poster__hook">' + esc["hook"] + '</p>\n      <p class="poster__built"><strong>מה הם בנו:</strong> ' + esc["built"] + "</p>"
+    return TEMPLATE.format(tags=tags, repo_html=repo_html, body=body, accent=track["accent"], soft=track["soft"], deep=track["deep"],
                            course_href=track["course_href"], **esc)
 
 
@@ -1725,68 +1754,106 @@ def facets(p):
 
 
 INDEX = """<!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he-IL" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פוסטרים: מה סטודנטים בונים בקורסי הבינה המלאכותית במכון הטכנולוגי חולון</title>
-<meta name="description" content="פוסטרים קצרים בשפה פשוטה על פרויקטים של סטודנטים בקורסי Hands-On AI Science, עם סינון לפי קורס, טכנולוגיה ותחום.">
-<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  * {{ box-sizing: border-box; }}
-  body {{ margin: 0; padding: 24px 16px 48px; background: #f6f5f1; color: #17202b; font-family: "Assistant", "Segoe UI", Arial, sans-serif; }}
-  .wrap {{ max-width: 1160px; margin: 0 auto; }}
-  h1 {{ margin: 0 0 6px; font: 800 clamp(1.6rem, 5vw, 2.3rem)/1.15 "Heebo", sans-serif; }}
-  .lead {{ margin: 0 0 18px; color: #4d5763; font-size: 1.05rem; }}
-  .fwrap {{ background: #fff; border-radius: 18px; box-shadow: 0 8px 22px rgba(23,32,43,0.06); }}
-  .fwrap summary {{ cursor: pointer; padding: 12px 16px; font: 800 1rem/1.2 "Heebo", sans-serif; color: #0b4f4a; }}
-  .fwrap summary b {{ color: #fff; background: #0f766e; border-radius: 999px; padding: 1px 8px; font-size: 0.85rem; margin-inline-start: 6px; }}
-  .fwrap summary b:empty {{ display: none; }}
-  .filters {{ padding-top: 0 !important; box-shadow: none !important; background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: 0 8px 22px rgba(23,32,43,0.06); display: grid; gap: 10px; }}
-  .group {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }}
-  .group h2 {{ margin: 0 0 0 8px; min-width: 92px; font: 800 0.95rem/1.2 "Heebo", sans-serif; color: #4d5763; }}
-  .chip {{ border: 1px solid #d9dbd6; background: #fbfaf6; color: #17202b; border-radius: 999px; padding: 5px 11px; font: 600 0.92rem/1.2 "Assistant", sans-serif; cursor: pointer; }}
-  .chip span, .chip small {{ unicode-bidi: isolate; }}
-  .chip small {{ color: #7a838c; font-weight: 600; margin-inline-start: 6px; }}
-  .chip:hover {{ border-color: #0f766e; }}
-  .chip[aria-pressed="true"] {{ background: #0f766e; border-color: #0f766e; color: #fff; }}
-  .chip[aria-pressed="true"] small {{ color: #d5efe9; }}
-  .chip:disabled {{ opacity: 0.38; cursor: default; }}
-  .chip.big {{ font-size: 1.02rem; }}
-  .bar {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 2px 12px; color: #4d5763; }}
-  .reset {{ border: 0; background: none; color: #0f766e; font: 700 0.95rem "Assistant", sans-serif; cursor: pointer; text-decoration: underline; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }}
-  .tile {{ position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 8px 22px rgba(23,32,43,0.08); }}
-  .tile[hidden] {{ display: none; }}
-  .tile img {{ display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }}
-  .tile div {{ padding: 10px 12px 12px; display: grid; gap: 5px; }}
-  .tile em {{ justify-self: start; direction: ltr; font: 700 0.75rem/1 "Assistant", sans-serif; font-style: normal; color: #0b4f4a; background: #e6f4f1; padding: 4px 8px; border-radius: 999px; }}
-  .tile.language em {{ color: #26297a; background: #ecedfb; }}
-  .tile strong {{ font: 700 1.04rem/1.3 "Heebo", sans-serif; }}
-  .tile span {{ font-size: 0.85rem; color: #6a737c; }}
-  .tile:hover strong, .tile:focus-visible strong {{ color: #0f766e; }}
-  .peek {{ position: absolute; top: 10px; inset-inline-start: 10px; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.92); color: #0b4f4a; box-shadow: 0 3px 10px rgba(23,32,43,0.22); font-style: normal; transition: transform 0.15s ease, background 0.15s ease; }}
-  .peek:hover {{ background: #0f766e; color: #fff; transform: scale(1.08); }}
-  .pop {{ direction: ltr; position: fixed; z-index: 1000; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 22px 60px rgba(23,32,43,0.32); opacity: 0; visibility: hidden; transition: opacity 0.15s ease; pointer-events: none; }}
-  .pop.is-open {{ opacity: 1; visibility: visible; }}
-  .pop iframe {{ border: 0; display: block; transform-origin: 0 0; }}
-  .empty {{ padding: 30px; text-align: center; color: #4d5763; }}
-  footer {{ margin-top: 24px; font-size: 0.9rem; color: #4d5763; }}
-  footer a {{ color: inherit; }}
-  @media (max-width: 600px) {{ .group h2 {{ min-width: 100%; margin: 4px 0 0; }} }}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <meta name="description" content="פוסטרים קצרים על פרויקטים של סטודנטים בקורסי Hands-On AI Science במכון הטכנולוגי חולון, עם סינון לפי טכנולוגיה, תחום, קורס ושנה.">
+  <title>פוסטרים של פרויקטים: מכון טכנולוגי חולון | סשה אפארצין</title>
+  <link rel="stylesheet" href="../../shared/site-shell.css">
+  <link rel="stylesheet" href="../../shared/unified-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/poster-modal.css?v=1">
+  <style>
+  .pg {{ font-family: "Assistant", "Segoe UI", Arial, sans-serif; color: #17202b; margin-top: clamp(16px, 2.4vw, 24px); }}
+  .pg *, .pg *::before, .pg *::after {{ box-sizing: border-box; }}
+  .pg .fwrap {{ background: #fff; border-radius: 18px; box-shadow: 0 8px 22px rgba(23,32,43,0.06); }}
+  .pg .fwrap summary {{ cursor: pointer; padding: 12px 16px; font: 800 1rem/1.2 "Heebo", sans-serif; color: #0b4f4a; }}
+  .pg .fwrap summary b {{ color: #fff; background: #0f766e; border-radius: 999px; padding: 1px 8px; font-size: 0.85rem; margin-inline-start: 6px; }}
+  .pg .fwrap summary b:empty {{ display: none; }}
+  .pg .filters {{ padding-top: 0 !important; box-shadow: none !important; background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: 0 8px 22px rgba(23,32,43,0.06); display: grid; gap: 10px; }}
+  .pg .group {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }}
+  .pg .group h2 {{ margin: 0 0 0 8px; min-width: 92px; font: 800 0.95rem/1.2 "Heebo", sans-serif; color: #4d5763; }}
+  .pg .chip {{ border: 1px solid #d9dbd6; background: #fbfaf6; color: #17202b; border-radius: 999px; padding: 5px 11px; font: 600 0.92rem/1.2 "Assistant", sans-serif; cursor: pointer; }}
+  .pg .chip span, .pg .chip small {{ unicode-bidi: isolate; }}
+  .pg .chip small {{ color: #7a838c; font-weight: 600; margin-inline-start: 6px; }}
+  .pg .chip:hover {{ border-color: #0f766e; }}
+  .pg .chip[aria-pressed="true"] {{ background: #0f766e; border-color: #0f766e; color: #fff; }}
+  .pg .chip[aria-pressed="true"] small {{ color: #d5efe9; }}
+  .pg .chip:disabled {{ opacity: 0.38; cursor: default; }}
+  .pg .chip.big {{ font-size: 1.02rem; }}
+  .pg .bar {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 2px 12px; color: #4d5763; }}
+  .pg .reset {{ border: 0; background: none; color: #0f766e; font: 700 0.95rem "Assistant", sans-serif; cursor: pointer; text-decoration: underline; }}
+  .pg .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }}
+  .pg .tile {{ position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 8px 22px rgba(23,32,43,0.08); }}
+  .pg .tile[hidden] {{ display: none; }}
+  .pg .tile .media {{ position: relative; display: block; }}
+  .pg .tile img {{ display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }}
+  .pg .tile div {{ padding: 10px 12px 12px; display: grid; gap: 5px; }}
+  .pg .tile em {{ justify-self: start; direction: ltr; font: 700 0.75rem/1 "Assistant", sans-serif; font-style: normal; color: #0b4f4a; background: #e6f4f1; padding: 4px 8px; border-radius: 999px; }}
+  .pg .tile.language em {{ color: #26297a; background: #ecedfb; }}
+  .pg .tile strong {{ font: 700 1.04rem/1.3 "Heebo", sans-serif; }}
+  .pg .tile div span {{ font-size: 0.85rem; color: #6a737c; }}
+  .pg .tile:hover strong, .pg .tile:focus-visible strong {{ color: #0f766e; }}
+  .pg .empty {{ padding: 30px; text-align: center; color: #4d5763; }}
+  @media (max-width: 600px) {{ .pg .group h2 {{ min-width: 100%; margin: 4px 0 0; }} }}
+  .pg .pg-foot {{ margin-top: 24px; font-size: 0.9rem; color: #4d5763; }}
+  .pg .pg-foot a {{ color: inherit; }}
+  </style>
 </head>
-<body>
-<div class="wrap">
-  <h1>מה סטודנטים בונים בקורסי הבינה המלאכותית</h1>
-  <p class="lead">{count} פרויקטים אמיתיים של סטודנטים במכון הטכנולוגי חולון (HIT), מהקורסים של ד"ר אלכסנדר (סשה) אפארצין.</p>
-  <details class="fwrap" id="fwrap"><summary>סינון לפי נושא <b id="nsel"></b></summary><section class="filters" id="filters" aria-label="סינון"></section></details>
-  <div class="bar"><span id="status" aria-live="polite"></span><button class="reset" id="reset" type="button">ניקוי הבחירה</button></div>
-  <main class="grid" id="grid">{tiles}</main>
-  <p class="empty" id="empty" hidden>אין פוסטרים שמתאימים לכל הבחירות. נסו להסיר אחת מהן.</p>
-  <footer>Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">כל הפרויקטים של הסטודנטים</a></footer>
-</div>
+<body class="apartsin-shell-active" data-site-section="teaching">
+  <div class="apartsin-shell">
+    <aside class="apartsin-shell__sidebar">
+      <a class="apartsin-shell__brand" href="../../index.html">Alexander (Sasha) Apartsin</a>
+      <div class="apartsin-shell__divider"></div>
+      <nav class="apartsin-shell__nav">
+        <a href="../../index.html">About</a>
+        <a href="../../research/research-focus.html">Research</a>
+        <a href="../overview.html">Teaching</a>
+        <a href="../../work/overview.html">Building</a>
+        <a href="../../work/innovation-overview.html">Innovations</a>
+        <a href="../../writing/overview.html">Writing</a>
+      </nav>
+    </aside>
+    <div class="apartsin-shell__content">
+      <main class="apartsin-shell__main">
+        <section class="apartsin-page-header apartsin-page-header--standard">
+          <h1 class="apartsin-sr-only">פוסטרים של פרויקטים</h1>
+          <div class="apartsin-page-header__top">
+            <nav class="apartsin-page-header__crumbs" aria-label="פירורי לחם">
+              <a href="../../index.html">בית</a>
+              <span aria-hidden="true">/</span>
+              <a href="../overview.html">הוראה</a>
+              <span aria-hidden="true">/</span>
+              <a href="../hands-on-ai-science-courses-student-projects-he.html">פרויקטים של סטודנטים</a>
+              <span aria-hidden="true">/</span>
+              <strong>פוסטרים</strong>
+            </nav>
+          </div>
+          <div style="display: flex; gap: clamp(16px, 3vw, 24px); align-items: flex-start; margin-top: clamp(16px, 2.4vw, 24px);">
+            <figure style="flex: 0 0 clamp(80px, 12vw, 120px); margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--site-border);">
+              <img src="../../assets/heroes/teaching-hos-student-projects.png" alt="" style="display: block; width: 100%; object-fit: cover;">
+            </figure>
+            <p class="apartsin-page-header__lede" style="margin: 0; flex: 1;">מה סטודנטים בונים בקורסי הבינה המלאכותית: {count} פרויקטים אמיתיים של סטודנטים במכון הטכנולוגי חולון (HIT), מהקורסים של ד"ר אלכסנדר (סשה) אפארצין.</p>
+          </div>
+        </section>
+        <div class="pg">
+          <details class="fwrap" id="fwrap"><summary>סינון לפי נושא <b id="nsel"></b></summary><section class="filters" id="filters" aria-label="סינון"></section></details>
+          <div class="bar"><span id="status" aria-live="polite"></span><button class="reset" id="reset" type="button">ניקוי הבחירה</button></div>
+          <div class="grid" id="grid">{tiles}</div>
+          <p class="empty" id="empty" hidden>אין פוסטרים שמתאימים לכל הבחירות. נסו להסיר אחת מהן.</p>
+          <p class="pg-foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">כל הפרויקטים של הסטודנטים</a></p>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script defer src="../../shared/unified-enhance.js"></script>
+  <script defer src="../../shared/site-shell.js"></script>
+  <script defer src="../../shared/poster-modal.js?v=1"></script>
 <script>
 (function () {{
   var GROUPS = [["tech", "טכנולוגיה"], ["area", "תחום"], ["course", "קורס"], ["year", "שנה"]];
@@ -1842,29 +1909,12 @@ INDEX = """<!DOCTYPE html>
     GROUPS.forEach(function (g) {{ if (sel[g[0]].length) q.set(g[0], sel[g[0]].join(",")); }});
     var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
   }}
-  if (window.matchMedia("(hover: hover)").matches) {{
-    var pop = document.createElement("div"); pop.className = "pop"; pop.setAttribute("aria-hidden", "true");
-    var fr = document.createElement("iframe"); fr.width = 460; fr.height = 800; fr.tabIndex = -1; fr.title = "תצוגה מקדימה"; pop.appendChild(fr);
-    document.body.appendChild(pop);
-    var hideT = null;
-    tiles.forEach(function (t) {{
-      var peek = t.querySelector(".peek");
-      peek.addEventListener("mouseenter", function () {{
-        clearTimeout(hideT);
-        var href = t.getAttribute("href");
-        if (fr.getAttribute("src") !== href) fr.setAttribute("src", href);
-        var sc = Math.min(0.62, (innerHeight - 24) / 800, (innerWidth - 24) / 460);
-        var w = Math.round(460 * sc), h = Math.round(800 * sc);
-        fr.style.transform = "scale(" + sc + ")"; pop.style.width = w + "px"; pop.style.height = h + "px";
-        var r = peek.getBoundingClientRect();
-        var left = r.left - w - 10; if (left < 12) left = r.right + 10;
-        left = Math.max(12, Math.min(left, innerWidth - w - 12));
-        pop.style.left = left + "px"; pop.style.top = Math.max(12, Math.min(r.top - 20, innerHeight - h - 12)) + "px";
-        pop.classList.add("is-open");
-      }});
-      peek.addEventListener("mouseleave", function () {{ hideT = setTimeout(function () {{ pop.classList.remove("is-open"); }}, 80); }});
+  tiles.forEach(function (t) {{
+    t.querySelector(".poster-badge").addEventListener("click", function (e) {{
+      e.preventDefault(); e.stopPropagation();
+      window.PosterModal.open(t.getAttribute("href"));
     }});
-  }}
+  }});
   document.getElementById("reset").addEventListener("click", function () {{ GROUPS.forEach(function (g) {{ sel[g[0]] = []; }}); apply(); }});
   apply();
 }})();
@@ -1881,8 +1931,8 @@ def build_index():
         f = json.dumps(facets(p), ensure_ascii=False)
         tiles.append(
             f'<a class="tile {p["track"]}" href="./{p["slug"]}.html" data-f="{html.escape(f, quote=True)}">'
-            f'<img src="{html.escape(p["image"])}" alt="" loading="lazy"><i class="peek" title="תצוגה מקדימה של הפוסטר" aria-hidden="true"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><rect x=\"7.6\" y=\"5.2\" width=\"8.8\" height=\"5.6\" rx=\"1\" fill=\"currentColor\"/><path d=\"M7.8 13.6h8.4M7.8 16.4h5.6\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg></i><div><em>{html.escape(p["name"])}</em>'
-            f'<strong>{html.escape(p["headline"])}</strong><span>{html.escape(p["course"])}</span></div></a>')
+            f'<span class="media"><img src="{html.escape(p["image"])}" alt="" loading="lazy"><button type="button" class="poster-badge"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"7.6\" y=\"5.2\" width=\"8.8\" height=\"5.6\" rx=\"1\" fill=\"currentColor\"/><path d=\"M7.8 13.6h8.4M7.8 16.4h5.6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span>פוסטר</span></button></span><div><em>{html.escape(p["name"])}</em>'
+            f'<strong>{html.escape(p["headline"])}</strong><span>פרויקט גמר {"ב" if p["course"].startswith("סדנת") else "בקורס "}{html.escape(p["course"])}</span></div></a>')
     path = os.path.join(OUT, "index.html")
     out = INDEX.format(tiles="".join(tiles), count=len(hit))
     assert "—" not in out and "–" not in out

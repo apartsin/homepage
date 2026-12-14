@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SpecExtract</span>
       <h1>מדף נתונים עבה לכרטיס ברור</h1>
-      <p class="poster__hook">דף נתונים של רכיב אלקטרוני הוא עשרות עמודים, והמהנדס צריך כמה נתונים.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת מבוססת מודל שפה שקוראת דפי נתונים ומדריכים טכניים של רכיבים אלקטרוניים ומחלצת את המאפיינים העיקריים שלהם.</p>
+      <div class="poster__story"><p>דף נתונים של רכיב אלקטרוני יכול להשתרע על עשרות עמודים, והנתונים החשובים בו מפוזרים בטבלאות צפופות: שם המאפיין, ערך מינימלי, טיפוסי ומקסימלי, יחידות ותנאי מדידה. מהנדס שצריך להשוות בין רכיבים רבים מבזבז זמן רב בחיפוש ידני.</p><p>הצוות בנה מערכת שקוראת קובץ PDF של דף נתונים ומחזירה רשימה מסודרת של המאפיינים והערכים שלהם. כדי ללמד את המודל בלי לתייג ידנית אלפי מסמכים, הצוות בנה מפעל שמייצר דפי נתונים מדומים של שמונה סוגי רכיבים, ולכל דף נוצרת אוטומטית גם התשובה הנכונה. על הדפים האלה אומן מודל שפה שמזהה בטקסט את המאפיינים ואת הקשרים ביניהם.</p><p>התובנה המרכזית: על דפים מדומים המודל כמעט מושלם, אבל על דפי נתונים אמיתיים הביצועים נמוכים יותר, כי קבצי PDF אמיתיים מבולגנים: תאים מתמזגים, רווחים לא אחידים ומילים נשברות. הצוות הראה שנתוני אימון נקיים מדי עלולים להיות רחוקים מהמציאות.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>אלקטרוניקה</li><li>חילוץ מידע</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>ניב סבן</b><br>סדנת יישומי מודלי שפה, מכון טכנולוגי חולון, 2025/26<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/HITProjects/SyntheticTextData/tree/main/embedded" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

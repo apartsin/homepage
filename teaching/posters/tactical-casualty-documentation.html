@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Casualty Documentation</span>
       <h1>מקשר רועש לטופס נפגע מסודר</h1>
-      <p class="poster__hook">בשדה הקרב הדיווח בקשר מהיר ורועש, ותיעוד הנפגע חייב להיות מדויק.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמחלצת נתוני נפגעים לטופס 101 מתוך תמלולי קשר רועשים בעברית, ומשווה בין מודלים מאומנים למודלים בלי אימון.</p>
+      <div class="poster__story"><p>חובש שמטפל בפצוע בשטח צריך גם לתעד את הטיפול בטופס 101: מה קרה, מה מצב הפצוע ואילו טיפולים ניתנו. בתנאים כאלה לא תמיד יש זמן לכתוב, והמידע עובר בעיקר בקשר, בדיווחים מהירים ומקוטעים. חלק מהפרטים הולכים לאיבוד בדרך לבית החולים.</p><p>הצוות בנה מערכת שמקבלת תמלול של שיחת קשר בעברית וממלאת ממנו טופס מסודר עם עשרים שדות. התמלולים כוללים רעשים, קטיעות, סלנג צבאי ותיקונים תוך כדי דיבור. כלל חשוב: כשפרט לא נאמר בבירור, המערכת כותבת &quot;לא ידוע&quot; ולא מנחשת. מאחר שאין תמלולים אמיתיים זמינים, הצוות יצר תמלולים מדומים בעזרת מודל שפה.</p><p>הצוות השווה בין מודל שפה גדול בלי אימון, מודל קטן שאומן לכתוב את הטופס, ומודל עברי שאומן לבחור תשובה לכל שדה. המודל העברי השיג את התוצאה הטובה ביותר בסך הכול, אבל המודלים שכותבים טקסט הצליחו יותר בהעתקת מספרים מדויקים, כמו רמת החמצן בדם.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואה צבאית</li><li>עברית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>רותם בלן, אלי טיטייבסקי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/TheEliyahu/Tactical-NLP-Documentation-Reconstruction" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

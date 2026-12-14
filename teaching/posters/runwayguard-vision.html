@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">RunwayGuard Vision</span>
       <h1>מסלול נקי, המראה בטוחה</h1>
-      <p class="poster__hook">חפץ קטן או כתם על מסלול ההמראה יכולים לסכן מטוס שלם.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ראייה ממוחשבת שמזהה חפצים זרים וזיהום על מסלולי ההמראה בשדות תעופה.</p>
+      <div class="poster__story"><p>על מסלול המראה אסור שיהיו מכשולים. כתם שמן, גוש קרח או בור באספלט יכולים לסכן מטוס בזמן המראה או נחיתה. כדי ללמד מחשב לזהות סכנות כאלה צריך הרבה תמונות שבהן כל סכנה מסומנת, ותמונות כאלה קשות ויקרות להשגה.</p><p>הצוות יצר את התמונות בעצמו. קודם תוכנה פשוטה ציירה מסלול: אספלט, שולי דשא או עפר וסימני צמיגים. אחר כך היא הוסיפה צורה גסה במקום שנבחר מראש, ומודל של בינה מלאכותית יוצרת הפך אותה לשלולית שמן, לגוש קרח או לבור שנראים אמיתיים. על התמונות האלה אומן מודל YOLO שמזהה את הסכנות.</p><p>הטריק החכם: המיקום של כל סכנה נקבע עוד לפני שהתמונה נוצרה, ולכן הסימון שלה ידוע מראש ומדויק, בלי שאף אדם יצטרך לסמן תמונות ביד. הצוות גם גילה שבורות קשים יותר לזיהוי משמן וקרח, ושהמודל מתבלבל לפעמים בין קרח לבין מרקמים של הרקע.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>תעופה</li><li>בטיחות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>יורי מטיאש, אופק איגוד, הדר לבסקי</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/YuriMatyash/Runway_Foreign_Object_Detection-GenAI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

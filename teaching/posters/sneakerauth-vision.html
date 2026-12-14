@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SneakerAuth Vision</span>
       <h1>מקורי או זיוף? ה-AI בודק את הנעל</h1>
-      <p class="poster__hook">נעלי מותג מזויפות נראות היום כמעט כמו האמיתיות.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ראייה ממוחשבת שבודקת אם נעל מותג מקורית, לפי פרטים חזותיים קטנים.</p>
+      <div class="poster__story"><p>זיופים של נעלי מותג נעשים טובים יותר ויותר, וקשה להבדיל בין זיוף איכותי לבין המוצר המקורי. כדי לאמן מחשב לזהות זיופים צריך הרבה תמונות של נעליים מזויפות, אבל תמונות כאלה כמעט לא מתועדות.</p><p>הצוות התמקד בלוגו של הנעל. הוא חתך את הלוגו מתמונות של נעליים מקוריות, ובעזרת מודל של בינה מלאכותית יוצרת יצר ממנו גרסאות מזויפות: חלקן עם שינויים עדינים במרקם ובפרטים, וחלקן עם טעויות בולטות, כמו שגיאת כתיב בשם המותג. על התמונות המקוריות והמזויפות יחד אומן מודל שמכריע אם הלוגו אמיתי או מזויף.</p><p>בדרך הצוות נתקל בבעיה מעניינת: המודל למד בהתחלה שתמונה באיכות נמוכה פירושה זיוף, במקום לבחון את הלוגו עצמו. הפתרון היה להוסיף טשטוש ורעש גם לתמונות המקוריות, וכך לאלץ את המודל להסתכל על צורת הלוגו ועל מה שכתוב בו.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>אופנה</li><li>קניות ברשת</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>עמית מיצמכר, טל מיצמכר, דני גורודניצקי</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/DaniGorodnitskiy/Detecting-Fake-Branded-Footwear" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

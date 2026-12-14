@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">C-Section Triage</span>
       <h1>אחרי הלידה, ההודעה הדחופה מגיעה ראשונה</h1>
-      <p class="poster__hook">אחרי ניתוח קיסרי יולדות שולחות הרבה הודעות, וחלקן דורשות תגובה מהירה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שממיינת הודעות של יולדות אחרי ניתוח קיסרי לפי החומרה הרפואית, ומשווה בין כמה סוגים של מודלי שפה.</p>
+      <div class="poster__story"><p>אחרי ניתוח קיסרי, יולדות שולחות לצוות הרפואי הודעות רבות. רוב ההודעות עוסקות בעניינים שגרתיים, אבל חלקן מתארות סימנים שדורשים תגובה מיידית, כמו דימום חזק או קוצר נשימה. האתגר הוא לזהות את ההודעות הדחופות מהר, מתוך כל השאר.</p><p>הצוות בנה מערכת שממיינת את ההודעות בשני שלבים, לפי שיטת מיון מקובלת ברפואה דחופה. בשלב הראשון היא מפרידה בין הודעות שגרתיות להודעות דחופות. בשלב השני היא מדרגת את ההודעות הדחופות לפי רמת החומרה. המיון בשני שלבים עוזר, כי ההודעות הדחופות הן מיעוט, ומערכת רגילה נוטה לפספס אותן.</p><p>הצוות השווה שלוש גישות: מודל שאומן מראש על טקסטים רפואיים, רשת שנבנתה מאפס, ומודל שפה גדול שקיבל רק הוראות, בלי אימון נוסף. כל הגישות נבחנו על אותן הודעות, כדי שההשוואה תהיה הוגנת.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואת נשים</li><li>טריאז&#x27;</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>נועה גלנטי, עמית סברי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/1600noa/C-SecSeverity" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

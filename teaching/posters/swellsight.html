@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SWELLSight</span>
       <h1>מודדים את הגלים מתוך סרטון גלישה</h1>
-      <p class="poster__hook">גולשים רוצים לדעת מה הים מציע, אבל קשה להעריך גלים בעין.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ראייה ממוחשבת שצופה בסרטוני גלישה ומעריכה אוטומטית את התכונות החשובות של הגלים, כמו הגובה שלהם.</p>
+      <div class="poster__story"><p>לפני שיוצאים לים, גולשים בודקים את מצלמות החוף ומנסים להעריך מרחוק כמה גבוהים הגלים, מאיזה כיוון הם מגיעים ואיך הם נשברים. זה לוקח זמן, דורש ניסיון, וכל גולש מעריך קצת אחרת.</p><p>הצוות בנה מערכת שצופה בסרטונים ממצלמות החוף שכבר קיימות, ומחזירה מדידות ברורות: גובה הגל, הכיוון שלו וסוג השבירה. לצד כל תשובה היא מציגה גם עד כמה היא בטוחה בה, כדי שהגולש יוכל להחליט בעצמו.</p><p>בדרך הצוות שילב מודלים מתקדמים של ראייה ממוחשבת, יצר נתוני אימון נוספים, ובנה אפליקציה שלמה עם אתר ושרת שאפשר להריץ. את מאגר הנתונים הצוות שיתף, וכל אחד יכול לנסות את המערכת במחברת אונליין.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>ניתוח וידאו</li><li>גלישה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>סם סוטיל, אליה זכאי, שלו אציס</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ShalevAtsis/SwellSight" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

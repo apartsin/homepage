@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">EmotiSupport</span>
       <h1>שומעים את הרגש בקריאת השירות</h1>
-      <p class="poster__hook">לקוח מתוסכל כותב אחרת, וצוות התמיכה צריך לזהות את זה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמזהה רגשות בהודעות לתמיכה טכנית ובשיחות עם לקוחות.</p>
+      <div class="poster__story"><p>לקוח מתוסכל כותב אחרת מלקוח רגוע, גם כשהבעיה הטכנית זהה. צוות תמיכה שמקבל פניות רבות לא תמיד מבחין בזמן מי כועס, מי מבולבל ומי צריך יחס מיוחד.</p><p>הצוות בנה מערכת שמנתחת הודעות לתמיכה טכנית ותיעוד של שיחות עם לקוחות, ומזהה את הרגשות שעולים מהן.</p><p>כך אפשר להבין לא רק מה הבעיה, אלא גם איך הלקוח מרגיש, ולהגיב בהתאם. זו דוגמה לשימוש במודלי שפה כדי לקרוא את מה שמסתתר בין המילים.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>שירות לקוחות</li><li>זיהוי רגשות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>ליאור צביאלי, יוני ליבמן, יובל רזניק</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/tomeratia11/medsum-presentation/tree/main" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

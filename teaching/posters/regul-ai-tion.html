@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">RegulAItion</span>
       <h1>עוזרים לפקיד הבנק לעמוד בכללים</h1>
-      <p class="poster__hook">פקיד בנק צריך להחליט מהר אם בקשה של לקוח עומדת בכל הדרישות.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת תומכת החלטה שעוזרת לפקידי בנק לקבוע אם בקשה של לקוח עומדת בדרישות הרגולציה.</p>
+      <div class="poster__story"><p>פקיד בנק צריך לדעת אם בקשה של לקוח עומדת בכללי הרגולציה. הכללים צפופים, משתנים ומפוזרים בין מסמכים רבים. מודל שפה כללי לא באמת מכיר אותם, ועלול פשוט להמציא כלל שלא קיים.</p><p>הצוות בנה מערכת שמבוססת על חוזרים רשמיים של בנק ישראל. כשהפקיד שואל שאלה, המערכת מוצאת קודם את הקטעים הרלוונטיים בחוזרים, ורק אז מודל השפה עונה. התשובה כוללת הכרעה (כן, לא, או אין מספיק מידע), ציטוט מהמקור, שם החוזר ומספר העמוד, והסבר קצר.</p><p>כדי ללמד את המודל להודות כשאין לו תשובה, הצוות הכניס לאימון גם שאלות שהתשובה עליהן לא מופיעה במסמכים. כך המודל למד לענות &quot;אין מידע&quot; במקום לנחש. הצוות גם השווה בין מודל כללי לבין מודל שהתמחה בטקסטים משפטיים.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>בנקאות</li><li>תמיכה בהחלטות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אוהד ביטון, מיכאל נפתלישן, יוסי אוקרופירידזה</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ohadbitton1/Banking-Regulation-QA" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

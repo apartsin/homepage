@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Semantic API Diagnosis</span>
       <h1>מוצאים טעויות בבקשות לשרת</h1>
-      <p class="poster__hook">בקשה לשרת יכולה להיות תקינה בצורה, ושגויה במשמעות.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מבחן מבוקר שמאבחן שגיאות במשמעות של בקשות API, ישירות מתוך תיאור הממשק בשפה טבעית.</p>
+      <div class="poster__story"><p>אפליקציות מדברות זו עם זו באמצעות בקשות לשרת. בקשה יכולה להיראות תקינה לגמרי, עם כל השדות הנכונים, ועדיין להיות שגויה במשמעות. למשל, בקשה להחזר כספי גבוה מהסכום ששולם במקור. קשה לאתר שגיאות כאלה, כי הכלל מופיע רק בתיאור המילולי של השירות.</p><p>הצוות בנה מאגר מבחן מבוקר לבעיה הזו. כל דוגמה כוללת תיאור של השירות, את הכללים שלו במילים, ואת הבקשה עצמה. המודל צריך לקבוע אם הבקשה תקינה, איזו שגיאה יש בה ועד כמה היא חמורה. את השגיאות שתל הצוות בעצמו, כך שהתשובה הנכונה ידועה תמיד.</p><p>כדי לבדוק אם מודל באמת מבין ולא רק משנן, חלק מסוגי השירותים, כמו קביעת תורים רפואיים והרשמה לקורסים, הוסתרו לגמרי בזמן האימון. הצוות גם בדק מה קורה כשמוחקים את הכללים מהטקסט, כדי לוודא שהמודל באמת נשען עליהם.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>פיתוח תוכנה</li><li>איתור באגים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>שלי זינו, לינוי עזרא</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ShelyZ307/semantic-api-diagnosis" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

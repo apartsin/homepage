@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">BioChem CropShield</span>
       <h1>מה פגע בצמח? ה-AI יודע להבחין</h1>
-      <p class="poster__hook">כשעלים נפגעים, חקלאים צריכים לדעת מה הסיבה כדי לטפל נכון.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמנתחת תמונות של עלים וצמחים ומבחינה בין נזק שנגרם מחומרים כימיים לבין נזקים מסוג אחר.</p>
+      <div class="poster__story"><p>כשעלה של צמח מצהיב או משחים, החקלאי צריך לדעת מה גרם לכך. מחלה של פטריות או חיידקים דורשת טיפול אחד, ונזק מחומרי ריסוס או מדשן עודף דורש טיפול אחר לגמרי. טעות באבחון פירושה טיפול מיותר ויבול שנפגע.</p><p>הצוות בנה מערכת שמסתכלת על תמונה של עלה ומבחינה בין נזק כימי לבין מחלה. הקושי: כמעט אין תמונות של נזק כימי שאפשר ללמוד מהן. לכן הצוות השתמש בבינה מלאכותית יוצרת. הוא לקח תמונות של עלי עגבנייה בריאים ו&quot;צייר&quot; עליהם סימני כוויה והצהבה, בלי לשנות את צורת העלה.</p><p>את המודל בחן הצוות על תמונות אמיתיות מהשדה בלבד, ולא על תמונות מיוצרות. בנוסף, המערכת מציגה על כל תמונה באילו אזורים בעלה המודל התמקד, כדי לוודא שהוא מסתכל על סימני הנזק ולא על הרקע.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>חקלאות חכמה</li><li>אבחון צמחים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אדיר בוקרה, אהרוני כהן, עדן צ&#x27;רקצ&#x27;י</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/adirboccara/Plant-AI-Doctor" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">ArtifactSense</span>
       <h1>תופסים תקלות במצלמה מתוך התמונה עצמה</h1>
-      <p class="poster__hook">כשחיישן במצלמה מתקלקל, התמונות יוצאות פגומות, ולא תמיד ברור למה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמזהה בתמונה פגמים שנוצרו מתקלה בחיישן או בעיבוד התמונה. הפרויקט נעשה בשיתוף Samsung.</p>
+      <div class="poster__story"><p>כשחיישן במצלמה מתקלקל, או כשיש תקלה בתוכנה שמעבדת את התמונה, מופיעים בתמונה פגמים: כתמים, קווים שבורים או צבעים שגויים. בבקרת איכות צריך לאתר אותם מהר, ולרוב אין תמונה תקינה להשוות אליה.</p><p>הצוות בנה, בשיתוף Samsung, מערכת שמסתפקת בתמונה אחת בלבד. מודל ראשון סורק את התמונה בחלקים קטנים ומסמן איפה יש חשד לפגם. שלב סינון משאיר רק את המקומות הבולטים, ומודל שני קובע איזה סוג פגם נמצא בכל אחד מהם.</p><p>המערכת בנויה לעבוד גם על תמונות ענקיות. בתמונה של כחמישים מגה־פיקסל המודל הראשון בודק כחצי מיליון חלקים בפחות משתי דקות, על מחשב עם כרטיס גרפי. כך אפשר לשלב אותה בתהליך בדיקת האיכות של מצלמות.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>איכות תמונה</li><li>שיתוף עם התעשייה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אברהם לינוי, יונון זרוק, בועז עטיה</b><br>סדנת ראייה ממוחשבת, מכון טכנולוגי חולון, 2025/26<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Snafuzila/Samsung-Artifact-Detection/tree/main" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

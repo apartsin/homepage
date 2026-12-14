@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">EduAspect Insight</span>
       <h1>מה הסטודנטים באמת אומרים על הקורס</h1>
-      <p class="poster__hook">ביקורת על קורס מערבבת הכול: המרצה, העומס, המבחן והחומר.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמנתחת ביקורות של סטודנטים על קורסים ומפרקת אותן להערכות מפורטות לפי נושא.</p>
+      <div class="poster__story"><p>ביקורת של סטודנט על קורס היא בדרך כלל תערובת: המרצה היה מצוין, אבל המבחן לא הוגן והעומס כבד מדי. ציון כללי של חיובי או שלילי מפספס את כל זה, ומי שרוצה לשפר את הקורס לא יודע במה לגעת.</p><p>הצוות בנה מערכת שמפרקת כל ביקורת לנושאים ומזהה את היחס לכל נושא בנפרד, למשל איכות המרצה, הוגנות המבחן, העומס, בהירות ההסברים או חומרי הלימוד. בסך הכול המערכת מבחינה בין עשרה היבטים של חוויית הלימוד.</p><p>כדי לאמן אותה, הצוות יצר מאגר של כ-6,000 ביקורות בעזרת מודל שפה שרץ על מחשב מקומי, בלי תשלום לשירות חיצוני. כל ביקורת נכתבה בשני שלבים, טיוטה ואחריה ליטוש, באחד משישה סגנונות כתיבה, מניתוח מסודר ועד התפרצות של תסכול. בסוף נוספו שגיאות כתיב וסלנג, כדי שהטקסט ייראה כמו ביקורת אמיתית.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>חינוך</li><li>ניתוח ביקורות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>גיא יוגב</b><br>סדנת יישומי מודלי שפה, מכון טכנולוגי חולון, 2025/26<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/HITProjects/SyntheticTextData/tree/main/edu" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">UnBIASed</span>
       <h1>מנקים הטיות מבינה מלאכותית</h1>
-      <p class="poster__hook">מודלי שפה עלולים ללמוד הטיות מהנתונים ולהעביר אותן הלאה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מחקר שמזהה ומפחית הטיות במשימות שבהן מודל צריך להסיק מסקנה מתוך טקסט.</p>
+      <div class="poster__story"><p>מודלי שפה לומדים מטקסטים שכתבו אנשים, ולכן עלולים לאמץ גם את ההטיות שלהם. למשל, כשמשפט באנגלית מספר על עורך דין או על כבאי בלי לציין מגדר, מודל עלול להסיק שמדובר בגבר או באישה רק לפי המקצוע. הנחות כאלה עלולות להזיק כשהמודל משמש במערכות אמיתיות.</p><p>הצוות בנה תהליך בשני שלבים. בשלב הראשון מודל בודק זוג משפטים ומזהה אם המשפט השני מייחס מגדר שלא נובע מהמשפט הראשון. בשלב השני מודל שפה כותב מחדש את המשפטים המוטים, כך שבסך הכול גברים ונשים יופיעו באופן מאוזן. לצורך האימון הצוות יצר מאגר של אלפי זוגות משפטים מסומנים.</p><p>ממצא מעניין: מודל קטן יחסית שאומן במיוחד למשימה זיהה הטיות טוב יותר ממודלי GPT גדולים שקיבלו את המשימה בלי אימון. כדי למדוד את ההטיה לפני התיקון ואחריו, הצוות בדק עד כמה כל משפט קרוב במשמעותו למילים &quot;גבר&quot; ו&quot;אישה&quot;.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>הוגנות</li><li>אתיקה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>נטע רובינסון, שי יפת, קטרין זבליאנוב, אריאל סופר</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Neta-Robinzon-Butbul/UnBIASed" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

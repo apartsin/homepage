@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Virtual Care Assistant</span>
       <h1>עין נוספת על מטופלים בבית</h1>
-      <p class="poster__hook">בטיפול בבית, שינוי קטן במצב המטופל יכול להיות סימן לבעיה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> עוזר טיפול וירטואלי שמזהה בזמן שינויים משמעותיים במצב של מטופלים בטיפול ביתי, כדי לאפשר התערבות מוקדמת.</p>
+      <div class="poster__story"><p>באשפוז בית אין רופא או אחות ליד המיטה כל הזמן. שינוי קטן במצב המטופל יכול להיות סימן ראשון להידרדרות, וככל שמזהים אותו מוקדם יותר, אפשר להתערב בזמן.</p><p>הצוות בנה עוזר וירטואלי שמשלב שני סוגי מידע: תיאור חופשי של התסמינים, במילים של המטופל, ושינויים במדדים כמו דופק, קצב נשימה, חום ולחץ דם. מתוך המידע הזה הוא קובע אם מצב המטופל ללא שינוי, משתפר או מידרדר. את נתוני האימון הצוות יצר באופן סינתטי, בעזרת מודל שפה וקוד שמדמה מקרים אופייניים של טיפול בבית.</p><p>הממצא המרכזי: השילוב בין הטקסט למדדים נתן תוצאות טובות יותר מכל אחד מהם לבד. הצוות השווה כמה סוגי מודלים, והטוב ביותר חיבר ניתוח פשוט של מילים עם מודל שמתאים לנתונים בטבלה.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>טיפול ביתי</li><li>רפואה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>גבריאל מאור, שי ששון</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/gabriellem28/LLM-project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

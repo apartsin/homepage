@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">RAG Injection Guard</span>
       <h1>חוסמים ניסיונות להטעות את הצ&#x27;אטבוט</h1>
-      <p class="poster__hook">מסמך זדוני אחד יכול לגרום לצ&#x27;אטבוט לענות תשובות מסוכנות.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> הגנה שמזהה וחוסמת מתקפות הטעיה והזרקת הוראות, עוד לפני שהן מגיעות למודל השפה שעונה למשתמש.</p>
+      <div class="poster__story"><p>צ&#x27;אטבוטים רבים עונים על שאלות בעזרת מאגר מסמכים: לפני שהם עונים, הם מחפשים במאגר את הקטעים הרלוונטיים ביותר ובונים מהם תשובה. אבל אם מישהו מצליח להכניס למאגר מסמכים מזויפים, הצ&#x27;אטבוט עלול לבנות את התשובה על מידע מטעה, בלי לדעת.</p><p>הצוות בחן מתקפה ערמומית: קטעי טקסט שנראים רלוונטיים מאוד לשאלה, משתמשים באותן מילים ובאותם שמות, אבל לא מכילים את התשובה האמיתית. הקטעים האלה לא כוללים שום הוראה זדונית גלויה, ולכן קשה לסנן אותם. כהגנה, הצוות הוסיף שלב שבודק כל קטע ביחס לשאלה עצמה ומדרג מחדש את התוצאות, לפני שהן מגיעות למודל שעונה.</p><p>הקטעים המזויפים תפסו את המקום הראשון בתוצאות החיפוש כמעט בכל השאלות שהותקפו, בכל סוגי מנועי החיפוש שנבדקו. ההגנה החזירה חלק מהמידע האמיתי, אבל לא את כולו, כי מה שכבר נדחק מרשימת המועמדים לא חוזר. המסקנה: אי אפשר לסמוך רק על מודל השפה, וצריך להגן כבר בשלב החיפוש.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>אבטחת מידע</li><li>צ&#x27;אטבוטים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>ליאור ינבו, נדב יצחקי</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Lioryanwo/rag-injection-guard" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

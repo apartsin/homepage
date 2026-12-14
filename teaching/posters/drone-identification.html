@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Drone Identification</span>
       <h1>רחפן או ציפור? עד איפה המצלמה מבחינה</h1>
-      <p class="poster__hook">רחפן רחוק בשמיים יכול להיראות כמו ציפור או מטוס.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מחקר שבודק עד איזה גודל ומרחק אפשר לזהות רחפנים, ואיך רעש, טשטוש ומצב השמיים משפיעים על הזיהוי.</p>
+      <div class="poster__story"><p>רחפן שטס רחוק בשמיים נראה לפעמים כמו כמה פיקסלים בלבד, ומשם קצרה הדרך לבלבל אותו עם ציפור או מטוס. מערכות זיהוי מקבלות בדרך כלל ציון אחד כללי, אבל הציון הזה לא מגלה מתי בדיוק הן נכשלות: כשהרחפן קטן מדי, כשהתמונה מטושטשת, או כשציפור עוברת בפריים.</p><p>הצוות בנה מבחן מבוקר. הוא אסף תמונות אמיתיות של רחפנים, ציפורים ומטוסים, גזר אותם מהרקע והדביק אותם על תמונות של שמיים, בגדלים שונים, עם רעש וטשטוש בדרגות שונות ועם סוגי רקע שונים. כך נוצרו אלפי תמונות, ולכל אחת ידוע בדיוק מה יש בה ובאילו תנאים צולמה. על המאגר הזה נבדקו שלושה מודלים מוכרים לזיהוי עצמים.</p><p>הממצא המרכזי: מודל שמוצא הכי הרבה רחפנים יכול גם &quot;לראות&quot; רחפנים בכל ציפור ומטוס. לכן הצוות ממליץ לבדוק תמיד גם התרעות שווא. גודל הרחפן בתמונה התגלה כגורם המשפיע ביותר על הזיהוי.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>רחפנים</li><li>אבטחה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>מיכל לאופר</b><br>מודלים גנרטיביים עמוקים, אוניברסיטת בר-אילן, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/michallaufer/Synthetic-Stress-Testing-for-Skyborne-Drone-Identification" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

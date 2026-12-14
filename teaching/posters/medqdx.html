@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">MedQDx</span>
       <h1>מתאמנים לחשוב כמו רופאים</h1>
-      <p class="poster__hook">סטודנטים לרפואה צריכים הרבה תרגול כדי ללמוד לחשוב כמו רופאים.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> כלי למידה מבוסס בינה מלאכותית יוצרת, שנועד לחזק את החשיבה הקלינית של הלומדים.</p>
+      <div class="poster__story"><p>מטופל שמגיע לרופא כמעט אף פעם לא מספר הכול מיד. הרופא צריך לשאול את השאלות הנכונות, אחת אחרי השנייה, עד שהתמונה מתבהרת. מודלי שפה כבר משמשים ככלי עזר לאבחון, אבל בדרך כלל בודקים אותם על מקרים שבהם כל המידע כבר מונח לפניהם.</p><p>הצוות בנה סביבת תרגול ובדיקה שמדמה את אי הוודאות הזו. מודל שפה אחד משחק את המטופל, ומודל אחר משחק את הרופא. הרופא מקבל רק כמחצית מהתסמינים, ובכל סבב שואל שאלה אחת, מקבל תשובה ומציע אבחנה. אחרי שלושה סבבים בודקים עד כמה האבחנות התקרבו למחלה האמיתית.</p><p>את מקרי המטופלים הצוות יצר בעזרת מודל שפה, על בסיס מאגר ציבורי שמקשר בין תסמינים למחלות. לכל מקרה נכתבו שלוש גרסאות: עם כל התסמינים, עם כשמונים אחוז מהם ועם כמחצית. כך אפשר לראות איך כמות המידע ההתחלתית משפיעה על הדרך לאבחנה.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>חינוך רפואי</li><li>למידה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>מאי ורטהיים, מאיה קמחי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/MaiWert/MedQDx" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

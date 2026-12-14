@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>רחפן שרואה גם בגשם</title>
+<title>רחפן שמוצא אנשים גם כשקשה לראות</title>
 <meta name="description" content="גשם וערפל מסתירים את מה שהמצלמה של הרחפן צריכה לראות.">
-<meta property="og:title" content="רחפן שרואה גם בגשם">
+<meta property="og:title" content="רחפן שמוצא אנשים גם כשקשה לראות">
 <meta property="og:description" content="גשם וערפל מסתירים את מה שהמצלמה של הרחפן צריכה לראות.">
 <meta property="og:image" content="../../assets/posters/stormsight-dronevision.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -74,9 +77,8 @@
     <figure class="poster__media"><img src="../../assets/posters/stormsight-dronevision.jpg" alt="רחפן בגשם כבד מסמן אדם ומכונית בשדה מתחתיו"></figure>
     <div class="poster__body">
       <span class="poster__name">StormSight DroneVision</span>
-      <h1>רחפן שרואה גם בגשם</h1>
-      <p class="poster__hook">גשם וערפל מסתירים את מה שהמצלמה של הרחפן צריכה לראות.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת זיהוי לרחפנים שעובדת גם בתנאי מזג אוויר קשים, כמו גשם.</p>
+      <h1>רחפן שמוצא אנשים גם כשקשה לראות</h1>
+      <div class="poster__story"><p>רחפנים יכולים לעזור לכוחות הצלה לחפש אנשים במקומות שקשה להגיע אליהם. אבל כשיש עשן כבד משריפה או מזג אוויר קשה, המצלמה של הרחפן כמעט לא רואה, ומערכות זיהוי רגילות מתבלבלות.</p><p>הצוות בנה מערכת זיהוי לרחפנים שמתמקדת בשריפות יער: היא מסמנת בתמונה אש, עשן ובעיקר אנשים. אין כמעט צילומים אמיתיים של אנשים שלכודים בשריפה, ולכן הצוות יצר מאגר משלו: תוכנה שמוסיפה אש ועשן לתמונות של יער נקי, ותמונות נוספות שנוצרו בבינה מלאכותית יוצרת. המאגר כולל גם עונות ומזג אוויר שונים, כמו שלג.</p><p>בתמונה של שריפה, אדם הוא פרט קטן מול הרבה אש ועשן. לכן הצוות לימד את המערכת לתת עדיפות לאנשים, ובתוצאה הסופית הם מסומנים מעל כל השאר כדי שלא יוסתרו. ואכן, את האנשים המודל זיהה הכי טוב.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>רחפנים</li><li>מזג אוויר</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>רחל שדה, יובל פרי, שקד חורש</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/RachelBSade/drone-for-your-safety-GenAI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

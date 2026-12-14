@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SameRoom</span>
       <h1>אותו חדר, גם אחרי שינוי מלא</h1>
-      <p class="poster__hook">שתי תמונות של אותו חדר יכולות להיראות שונות לגמרי: זווית אחרת, תאורה אחרת, ריהוט אחר.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמזהה אם שתי תמונות מציגות את אותו חדר, גם כשהזווית, התאורה והעיצוב השתנו.</p>
+      <div class="poster__story"><p>שתי תמונות של אותו חדר יכולות להיראות כמו שני חדרים שונים: ספה חדשה, שטיח אחר, צמחים שנוספו או נעלמו. ובכל זאת, לפעמים חשוב לדעת שמדובר באותו מקום, למשל כדי לחשוף מודעות מזויפות באתרי נדל&quot;ן ובאתרי השכרת דירות לחופשה.</p><p>הצוות בנה מערכת שמקבלת תמונה של חדר ומוצאת במאגר את כל התמונות האחרות של אותו חדר. המערכת לומדת להתעלם מרהיטים ומקישוטים, ולהתמקד במה שלא זז: קירות, חלונות, דלתות, רצפה ותקרה. כל תמונה הופכת לייצוג מספרי, ותמונות של אותו חדר נמצאות קרובות זו לזו.</p><p>לא היה מאגר מוכן של חדרים זהים בעיצובים שונים, אז הצוות יצר אחד. בעזרת בינה מלאכותית יוצרת נוצרו עשר גרסאות לכל אחת מאלף תמונות חדרים אמיתיות, שבהן הוחלפו הרהיטים והחפצים, בזמן שמבנה החדר וזווית המצלמה נשארו בדיוק כמו שהיו.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>זיהוי מקומות</li><li>השוואת תמונות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>ארקדי דוקטורוביץ&#x27;, אליה מירסון</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ArkadiDoktor/RooMatch" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

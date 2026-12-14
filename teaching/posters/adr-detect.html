@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">ADR Detect</span>
       <h1>מוצאים תופעות לוואי בתוך הרשומה הרפואית</h1>
-      <p class="poster__hook">תופעת לוואי של תרופה מוזכרת לפעמים בשורה אחת, באמצע סיכום ארוך.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת לעיבוד שפה שמזהה תופעות לוואי של תרופות בתוך טקסטים קליניים.</p>
+      <div class="poster__story"><p>תרופות עוזרות, אבל לפעמים הן גורמות גם לתופעות לוואי. מידע כזה מופיע לא פעם במשפט אחד בתוך מאמר רפואי, או בביקורת שמטופל כתב ברשת על תרופה שקיבל, וקל לפספס אותו. זיהוי אוטומטי שלו יכול לעזור לשמור על בטיחות המטופלים.</p><p>הצוות בנה מערכת שקוראת משפט ומחליטה אם מתוארת בו תופעת לוואי של תרופה. הוא השווה בין שתי גישות: מודלי שפה גדולים שמקבלים רק הוראה, לפעמים עם כמה דוגמאות, לעומת מודלים שהופכים כל משפט לייצוג מספרי ומאמנים עליו מסווג פשוט. הנתונים הגיעו משני מאגרים ציבוריים: משפטים ממאמרים רפואיים וביקורות של מטופלים על תרופות פסיכיאטריות.</p><p>כמה תובנות מעניינות: מודלי GPT הגיעו לתוצאות הטובות ביותר, אבל לא כל מודל שפה עקף את הגישה הקלאסית. בניגוד למה שמצפים, הוספת דוגמאות להוראה לא תמיד עזרה, ולפעמים אפילו פגעה בתוצאות. גם שינוי קטן בניסוח ההוראה שינה את התוצאות באופן ניכר.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>בטיחות תרופות</li><li>רשומות רפואיות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>נווה ניסן, ניקול פוליאק</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Navehni/LLM-CaseMirror-Project.git" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

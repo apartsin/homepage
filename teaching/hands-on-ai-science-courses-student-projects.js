@@ -306,68 +306,25 @@
     .slice(0, 80);
 
 
-  // ---- Poster icon with hover preview ----
+  // ---- "פוסטר" badge: opens the project's poster full screen ----
   const POSTER_SET = new Set(window.STUDENT_POSTERS || []);
   const POSTER_ALIAS = { RegulAItion: 'regul-ai-tion' };
   const posterSlug = (t) => POSTER_ALIAS[t] || String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const POSTER_W = 460, POSTER_H = 800;
-  let posterPop = null, posterHideTimer = null;
-  function getPosterPop() {
-    if (posterPop) return posterPop;
-    posterPop = document.createElement('div');
-    posterPop.className = 'sp-poster-pop';
-    posterPop.setAttribute('aria-hidden', 'true');
-    const frame = document.createElement('iframe');
-    frame.title = IS_HE ? 'פוסטר הפרויקט' : 'Project poster';
-    frame.setAttribute('tabindex', '-1');
-    frame.width = POSTER_W; frame.height = POSTER_H;
-    posterPop.appendChild(frame);
-    posterPop.addEventListener('mouseenter', () => clearTimeout(posterHideTimer));
-    posterPop.addEventListener('mouseleave', hidePoster);
-    document.body.appendChild(posterPop);
-    return posterPop;
-  }
-  function showPoster(icon) {
-    clearTimeout(posterHideTimer);
-    const pop = getPosterPop();
-    const frame = pop.firstChild;
-    if (frame.getAttribute('src') !== icon.href) frame.setAttribute('src', icon.href);
-    const scale = Math.min(0.62, (window.innerHeight - 24) / POSTER_H, (window.innerWidth - 24) / POSTER_W);
-    const w = Math.round(POSTER_W * scale), h = Math.round(POSTER_H * scale);
-    frame.style.transform = 'scale(' + scale + ')';
-    pop.style.width = w + 'px'; pop.style.height = h + 'px';
-    const r = icon.getBoundingClientRect();
-    let left = r.right + 10;
-    if (left + w > window.innerWidth - 12) left = r.left - w - 10;
-    left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
-    let top = Math.max(12, Math.min(r.top - 20, window.innerHeight - h - 12));
-    pop.style.left = left + 'px'; pop.style.top = top + 'px';
-    pop.classList.add('is-open');
-  }
-  function hidePoster() {
-    clearTimeout(posterHideTimer);
-    posterHideTimer = setTimeout(() => { if (posterPop) posterPop.classList.remove('is-open'); }, 120);
-  }
   function addPosterIcon(article, title, displayTitle) {
     const slug = posterSlug(title);
     if (!POSTER_SET.has(slug)) return;
-    const a = document.createElement('a');
-    a.className = 'sp-poster-icon';
-    a.href = 'posters/' + slug + '.html';
-    a.target = '_blank';
-    a.rel = 'noopener';
-    const label = IS_HE ? 'פוסטר הפרויקט' : 'Project poster';
-    a.setAttribute('aria-label', label + ': ' + displayTitle);
-    a.title = label;
-    a.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.6" y="5.2" width="8.8" height="5.6" rx="1" fill="currentColor"/><path d="M7.8 13.6h8.4M7.8 16.4h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-    if (window.matchMedia('(hover: hover)').matches) {
-      a.addEventListener('mouseenter', () => showPoster(a));
-      a.addEventListener('mouseleave', hidePoster);
-      a.addEventListener('focus', () => showPoster(a));
-      a.addEventListener('blur', hidePoster);
-    }
+    const url = 'posters/' + slug + '.html';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'poster-badge';
+    btn.setAttribute('aria-label', 'פוסטר: ' + displayTitle);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.6" y="5.2" width="8.8" height="5.6" rx="1" fill="currentColor"/><path d="M7.8 13.6h8.4M7.8 16.4h5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>פוסטר</span>';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (window.PosterModal) window.PosterModal.open(url); else window.open(url, '_blank', 'noopener');
+    });
     const media = article.querySelector('.content-card__media');
-    if (media) media.appendChild(a); else article.prepend(a);
+    if (media) media.appendChild(btn); else article.prepend(btn);
   }
 
   const cards = projects.map((project) => {

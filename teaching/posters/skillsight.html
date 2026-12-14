@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SkillSight</span>
       <h1>רואים כישורים שלא כתובים במפורש</h1>
-      <p class="poster__hook">מועמד יכול להיות מנהיג מצוין, בלי לכתוב את המילה מנהיגות בקורות החיים.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמזהה כישורים בקורות חיים גם כשהם לא מופיעים כמילות מפתח, בניגוד לכלים מסורתיים.</p>
+      <div class="poster__story"><p>מערכות לסינון קורות חיים מחפשות בדרך כלל מילות מפתח. מי שכתב שבנה שירות רשת עם הרשאות משתמשים אולי לא כתב במפורש &quot;תכנון ממשקים&quot;, ועלול להיפסל למרות שיש לו את הכישור. כך מועמדים מתאימים נופלים בין הכיסאות.</p><p>הצוות בנה מערכת שקוראת תיאור ניסיון בטקסט חופשי ומזהה אילו כישורים מופיעים בו. לכל כישור היא מציינת אם הוא כתוב במפורש או משתמע מההקשר. כדי לאמן אותה, הצוות יצר מאגר טקסטים בעזרת מודל שפה: קודם נבחרו כישורים ונקבע לכל אחד אם יופיע במפורש או במרומז, ורק אחר כך המודל כתב טקסט שמתאים לתוכנית.</p><p>הצוות השווה שתי דרכים: מודל שמזהה את כל הכישורים בבת אחת, ומודל שבודק כל צמד של טקסט וכישור בנפרד. את המודלים המאומנים הצוות שיתף באופן פתוח באתר Hugging Face.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>קריירה</li><li>גיוס עובדים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>יונתן אלמן, מיכאל קובלצ&#x27;וק, רוני פדלון</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/RoniF24/explicit-implicit-skill-extraction" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

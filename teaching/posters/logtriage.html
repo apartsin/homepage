@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">LogTriage</span>
       <h1>מסבירים למה החנות באוויר נפלה</h1>
-      <p class="poster__hook">כשחנות מקוונת קורסת, אלפי שורות לוג מסתירות את הסיבה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מודל שהופך לוגים גולמיים של חנות מקוונת לסיכום מסודר: סיבת התקלה, השירות שנפגע, החומרה והפעולה המומלצת.</p>
+      <div class="poster__story"><p>כשתשלום בחנות מקוונת נכשל, הרבה שירותים קטנים מאחורי הקלעים כותבים הודעות ליומני המערכת, הלוגים. המהנדסים צריכים להבין מהר מה קרה: מה גרם לתקלה, איזה שירות נפגע, כמה זה חמור ומה עושים. החיפוש בין שורות הלוג לוקח זמן יקר.</p><p>הצוות בנה מערכת שקוראת קטע לוג ומחזירה סיכום מסודר עם חמש תשובות: סיבת התקלה, השירות שנפגע, רמת החומרה, הפעולה המומלצת, וגם השורות בלוג שמהן נובעת המסקנה. כך המהנדס יכול לבדוק בעצמו על מה המערכת התבססה. את נתוני האימון הצוות יצר בעזרת מודל שפה, ובדק אותם כדי לוודא שהם מגוונים ושהתשובה לא כתובה בהם מילה במילה.</p><p>הצוות השווה בין שיטות פשוטות לניתוח טקסט, מודל שפה גדול ומודל קטן שאומן במיוחד. סיבת התקלה והשירות שנפגע התגלו כקלים יחסית לזיהוי, ואילו רמת החומרה הייתה השאלה הקשה ביותר לכל השיטות.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>מסחר מקוון</li><li>תחזוקת מערכות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אור זוקה</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/OrZuka/logtriage-nlp-project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

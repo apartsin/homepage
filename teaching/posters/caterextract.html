@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">CaterExtract</span>
       <h1>מהתכתבות ארוכה להזמנה מסודרת</h1>
-      <p class="poster__hook">סגירת אירוע עם קייטרינג עוברת עשרות מיילים, והפרטים מתפזרים.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמנתחת שרשורי מיילים בין לקוחות לספקי קייטרינג ומחלצת אוטומטית את פרטי ההזמנה.</p>
+      <div class="poster__story"><p>סגירת אירוע עם ספק קייטרינג עוברת בדרך כלל בהתכתבות ארוכה. המחיר משתנה, מספר האורחים מתעדכן, ופרטים כמו כשרות, בר או מדיניות ביטול מוזכרים בדרך אגב במיילים שונים. בסוף קשה לדעת מה בדיוק סוכם, ולחלץ את זה ביד לוקח זמן וקל לטעות.</p><p>הצוות בנה מערכת שקוראת שרשור מיילים שלם ומפיקה ממנו טופס הזמנה מסודר: סוג האירוע, המחיר הסופי, מספר האורחים, האם המחיר כולל מע&quot;מ, כשרות, סוג התפריט ועוד. כדי לאמן ולבדוק אותה, הצוות יצר בעזרת מודל שפה אלף שרשורים סינתטיים, ולכל אחד את התשובות הנכונות.</p><p>הצוות השווה ארבע גישות: מודל שפה בלי דוגמאות, מודל שפה עם דוגמה אחת, מודל קטן שאומן במיוחד למשימה, וכלי שמחפש שמות וערכים בטקסט. המודל המאומן הציג את הביצועים היציבים ביותר, והכלי שמחפש ערכים בלבד התקשה להבין מה סוכם בסוף המשא ומתן.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>אירועים</li><li>חילוץ מידע</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>ארקדי דוקטורוביץ&#x27;, גיא יוגב, חן מנדלבאום</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ArkadiDoktor/NLP-project" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

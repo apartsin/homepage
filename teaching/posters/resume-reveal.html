@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">Resume Reveal</span>
       <h1>כמה ניסיון באמת יש למועמד?</h1>
-      <p class="poster__hook">קורות חיים לא תמיד מראים את הוותק והמנהיגות האמיתיים של המועמד.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שקוראת קורות חיים ומזהה את רמת הוותק האמיתית של המועמד.</p>
+      <div class="poster__story"><p>מגייסים קוראים מאות קורות חיים, וקשה לדעת מהם מה רמת הניסיון האמיתית של המועמד. אותו תפקיד יכול להיכתב בצורה צנועה אצל אחד ומנופחת אצל אחר, והמיון הידני איטי ונוטה לטעויות.</p><p>הצוות בנה מערכת שמקבלת את טקסט קורות החיים יחד עם שם התפקיד, ומסווגת את המועמד לאחת משלוש רמות: ג&#x27;וניור, ביניים או בכיר. השילוב בין השניים חשוב: שם התפקיד נותן הקשר, וקורות החיים מספרים את הסיפור המלא. הצוות השווה בין כמה גישות: מודל סטטיסטי פשוט, מודלי שפה שאומנו על הנתונים, ומודל שפה גדול שקיבל רק הוראות בלי אימון.</p><p>את המאגר הצוות הרכיב משלושה מקורות: קורות חיים שנאספו מהרשת, קורות חיים שנוצרו בעזרת בינה מלאכותית, וסינון ידני. מודל השפה RoBERTa, שאומן על הנתונים, הגיע לדיוק הגבוה ביותר, ועקף גם את המודל הגדול שלא אומן.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>קריירה</li><li>גיוס עובדים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>מתן כהן, שירה שני, עדן מנחם</b><br>מודלי שפה גדולים וסוכנים, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/matancohen1205/ResumaAnalyzerNLP" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

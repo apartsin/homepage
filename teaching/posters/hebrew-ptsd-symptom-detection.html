@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">PTSD Detection</span>
       <h1>מזהים סימני פוסט-טראומה בטקסט בעברית</h1>
-      <p class="poster__hook">סימנים של פוסט-טראומה מופיעים לפעמים בשפה יומיומית, לפני שמישהו מבקש עזרה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת בעברית שמזהה תסמינים של PTSD בטקסט צבאי לא רשמי, בעזרת נתונים סינתטיים ומודל עברית מכוונן.</p>
+      <div class="poster__story"><p>סימנים של פוסט טראומה מופיעים לפעמים בשפה יומיומית, בהודעת ווטסאפ, בפוסט או ביומן אישי, הרבה לפני שמישהו פונה לעזרה. אצל מי ששירת בצבא הם נכתבים לא פעם בסלנג צבאי, שמערכות רגילות לא מבינות.</p><p>הצוות בנה מערכת שקוראת טקסט קצר בעברית ומזהה בו סימנים לשמונה תסמינים מוכרים, לפי ההגדרות המקצועיות: זיכרונות חודרניים, הימנעות, דריכות יתר, הפרעות שינה, כעס, קהות רגשית, אשמה ופגיעה בתפקוד. המערכת לומדת גם לזהות טקסטים שרק נשמעים דומים, למשל עייפות רגילה, ולא לסמן אותם. בלב המערכת מודל שפה שאומן מראש על עברית, והצוות התאים אותו למשימה.</p><p>כדי לשמור על פרטיות, הנתונים נוצרו בעזרת מודל שפה ולא נאספו מאנשים אמיתיים. הצוות בדק אם הטקסטים נשמעים אמיתיים: מודל שפה שהתבקש להבחין בינם לבין פוסטים אמיתיים הצליח כמעט כמו בניחוש מקרי. בנוסף, שני אנשים תייגו את הטקסטים בנפרד כדי לבדוק עד כמה הם מסכימים.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>בריאות הנפש</li><li>עברית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>מאור שרון, רותם חג&#x27;בי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/ROTEM-1212/Combat-Trauma-NLP-maor-rotem-" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

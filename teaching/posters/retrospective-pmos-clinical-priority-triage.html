@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">PMOS Triage</span>
       <h1>מנתבים בבטחה הודעות של מטופלות</h1>
-      <p class="poster__hook">הודעה בפורטל המטופלים יכולה להיות שאלה פשוטה, או סימן לבעיה דחופה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת תומכת החלטה שממיינת הודעות בפורטל המטופלים בנושא PMOS בעזרת מודלי שפה, עם שכבות בטיחות לניתוב בטוח.</p>
+      <div class="poster__story"><p>מטופלות עם PMOS, התסמונת שנקראה בעבר PCOS, שולחות לא מעט הודעות דרך פורטל המטופלים. רוב ההודעות שגרתיות, אבל חלקן עלולות להעיד על בעיה דחופה. הצוות הרפואי צריך לזהות אותן מהר, בלי להחמיץ מקרה חמור ובלי לטבוע בהתראות שווא.</p><p>הצוות בנה מערכת שקוראת כל הודעה, יחד עם גיל המטופלת וההיסטוריה הרפואית שלה, ומדרגת אותה לפי רמת דחיפות: נמוכה, בינונית או גבוהה. בבסיס המערכת מודל שפה שאומן על טקסטים רפואיים. כשהמודל לא בטוח מספיק, או כשמופיעים סימני אזהרה, ההודעה עוברת לשלב נוסף שבו צ&#x27;אטבוט שואל את המטופלת שאלות הבהרה לפני ההחלטה הסופית.</p><p>הנתונים נוצרו בעזרת מודל שפה: שלושת אלפים מקרים מדומים, עם הודעות בסגנונות שונים, מנומסים, מעורפלים או חרדים. בניסויים על הנתונים האלה, שכבת הבטיחות תיקנה טעויות של המודל הבסיסי בלי לקלקל החלטות נכונות, ולא החמיצה אף מקרה דחוף.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואה</li><li>טריאז&#x27;</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אלינה קפלוביץ&#x27;, ויקטוריה גולוביצקי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/AlinaKapelovich/Retrospective-PMOS-Clinical-Priority-Triage-Using-LLMs" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

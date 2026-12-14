@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">VibeWatch</span>
       <h1>שמים לב כשמישהו ברשת לא בסדר</h1>
-      <p class="poster__hook">לפעמים הסימן הראשון למצוקה מופיע בפוסט ברשת החברתית.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמנתחת פוסטים ברשתות החברתיות כדי לזהות סימנים מוקדמים של מצוקה.</p>
+      <div class="poster__story"><p>אנשים רבים משתפים ברשתות החברתיות מחשבות ורגשות שלא תמיד היו אומרים בקול. לפעמים, בין השורות של פוסט קצר, אפשר לזהות סימנים מוקדמים של מצוקה נפשית, וזיהוי מוקדם יכול לעזור להגיע בזמן למי שזקוק לתמיכה.</p><p>הצוות בנה מערכת שקוראת משפט קצר, כמו פוסט או הודעה, ומזהה איזה מצב רגשי או נפשי עולה ממנו. לשם כך אוחדו ונוקו כמה מאגרים ציבוריים, ויחד הם כוללים יותר מ-53 אלף משפטים מתויגים.</p><p>הצוות השווה בין שמונה שיטות, מכלים קלאסיים ופשוטים ועד מודלי שפה מודרניים. גרסה קלה ומהירה של BERT, שנקראת DistilBERT, השיגה את התוצאות הטובות ביותר. כדי להבין איפה המערכת עדיין טועה, הצוות בדק גם אילו מצבים היא נוטה לבלבל ביניהם.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>בריאות הנפש</li><li>רשתות חברתיות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>דודי סעדיה, שחר סדון, שנל אסולין</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/shanelds/Analyzing-Mental-Health-Text-Classification-for-Mental-Health-Conditions.git" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

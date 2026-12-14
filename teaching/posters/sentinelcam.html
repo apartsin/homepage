@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SentinelCam</span>
       <h1>מצלמת גוף שמזהה נשק בזמן</h1>
-      <p class="poster__hook">לשוטר או למאבטח, שנייה של התרעה מוקדמת יכולה לשנות הכול.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ראייה ממוחשבת שמזהה כלי ירייה וסכינים בצילומים ממצלמות גוף.</p>
+      <div class="poster__story"><p>שוטרים ומאבטחים רבים עונדים מצלמות גוף, אבל אף אחד לא יכול לצפות בשעות של צילומים. זיהוי אוטומטי של נשק יכול לעזור להבין מהר יותר מה קורה בשטח, וגם לנתח אירועים בדיעבד.</p><p>הצוות בנה מערכת שמזהה כלי ירייה וסכינים בתמונות ממצלמות גוף ומסמנת אותם בתמונה. האתגר היה מחסור בנתונים: תמונות כאלה נדירות, ולצילום ממצלמת גוף יש מראה מיוחד, עם עדשה רחבה שמעוותת את התמונה, טשטוש מתנועה ורעש בתאורה חלשה.</p><p>בהתחלה הצוות ניסה ליצור את התמונות בבינה מלאכותית יוצרת, אבל המודל התקשה למקם נשק בצורה משכנעת בסצנות לא שגרתיות. לכן הצוות בחר בדרך פשוטה יותר: הדבקה של תמונות נשק על רקעים מגוונים, ואחריה עיבוד שמחקה את המראה של מצלמת גוף. השילוב בין תמונות אמיתיות לתמונות האלה שיפר מאוד את הזיהוי לעומת הגרסה הראשונה.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>ביטחון</li><li>בטיחות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>אביב הלר, אפיק סויסה, חן גוליאן</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/hengolyan/Weapons-detection-from-body-cam-GenAI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

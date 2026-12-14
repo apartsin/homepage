@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">DeramaSense</span>
       <h1>בדיקה ראשונה לשומה, מתוך תמונה</h1>
-      <p class="poster__hook">רוב השומות לא מסוכנות, אבל חשוב לזהות מוקדם את אלה שכן.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת ראייה ממוחשבת שמסווגת שומות בעור לפי רמת הסיכון לממאירות, מתוך תמונות מוגדלות של העור.</p>
+      <div class="poster__story"><p>רוב השומות בעור אינן מסוכנות, אבל חשוב מאוד לזהות מוקדם את אלה שכן. מערכות ממוחשבות לבדיקת שומות לומדות מאוספי תמונות גדולים, אלא שברוב האוספים האלה יש בעיקר תמונות של עור בהיר. כתוצאה מכך, הן עלולות לטעות יותר אצל אנשים בעלי עור כהה.</p><p>הצוות בנה מערכת שמסווגת שומות לפי רמת הסיכון מתוך תמונות מוגדלות של העור, וטיפל בבעיית הגיוון כך: הוא הפריד כל שומה מהרקע שלה, יצר בעזרת בינה מלאכותית יוצרת מרקמים של עור כהה, ושילב את השומה המקורית בתוך הרקע החדש. כך נשמר המראה הרפואי של השומה, ורק גוון העור השתנה.</p><p>הצוות השווה בין שני מודלים זהים: אחד שלמד רק מהתמונות המקוריות, ואחד שלמד גם מהתמונות החדשות. בבדיקה שכללה תמונות של עור כהה, המודל השני זיהה טוב יותר שומות מסוכנות. המסקנה פשוטה: נתונים מגוונים יותר הופכים את הכלי להוגן ובטוח יותר.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>בריאות העור</li><li>אבחון מוקדם</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>שיר מולקנדוב, אפיק חביב, רומי יוסף</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/AfikHaviv/DermaSense" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

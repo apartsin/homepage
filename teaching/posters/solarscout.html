@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">SolarScout</span>
       <h1>מוצאים את המקום הנכון לפאנל סולארי</h1>
-      <p class="poster__hook">לא כל גג מתאים לפאנלים סולאריים, ולא כל מקום על הגג מתאים באותה מידה.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמסתכלת על תמונה של גגות ומציעה איפה כדאי להציב פאנלים. היא למדה לבד, בלי דוגמאות מסומנות: מודל יוצר &quot;מחק&quot; פאנלים מתמונות, והיא למדה להחזיר אותם.</p>
+      <div class="poster__story"><p>חברות שמתקינות פאנלים סולאריים רוצות לדעת על אילו גגות כדאי להציע התקנה, ואיפה בדיוק על הגג הפאנלים יתאימו. לבדוק את זה ידנית, גג אחרי גג, לוקח הרבה זמן. כדי ללמד מחשב לעשות את זה צריך דוגמאות של גג ריק לצד המיקום הנכון לפאנלים, ומאגר כזה פשוט לא קיים.</p><p>הצוות הפך את הבעיה: הוא לקח תצלומי אוויר של גגות שכבר יש עליהם פאנלים, ונתן למודל יוצר למחוק את הפאנלים ולהשאיר גג נקי. כך נוצרו אלפי זוגות של גג &quot;ריק&quot; ומיקום הפאנלים האמיתי עליו, ועליהם אומנה מערכת שלומדת לדמיין איפה פאנלים היו מתאימים, בלי שאף אדם סימן תמונה אחת.</p><p>כדי לוודא שההצעות הגיוניות, הצוות הוסיף מודל נפרד שמזהה פאנלים ובודק את התוצאות. הוא גם בדק מה קורה כשעוברים לתצלומי אוויר של ספק אחר, גילה שהמערכת מתקשה כשהתמונות נראות אחרת, וניסה כמה שיטות לחזק אותה.</p></div>
       <ul class="poster__tags"><li>בינה מלאכותית יוצרת</li><li>ראייה ממוחשבת</li><li>אנרגיה סולארית</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>דנית אבוקסיס שיפמן, דוד לוין</b><br>מודלים גנרטיביים עמוקים, אוניברסיטת בר-אילן, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/davidlevinwork/SolarScout" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

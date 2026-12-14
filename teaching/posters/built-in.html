@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">BUILT IN</span>
       <h1>מה השתנה בתוכנית הדירה?</h1>
-      <p class="poster__hook">שתי גרסאות של תוכנית קומה נראות כמעט זהות, ושינוי קטן יכול להיות קריטי.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמשווה בין שתי גרסאות של אותה תוכנית קומה ומזהה שינויים מבניים, בעזרת ראייה ממוחשבת וגאומטריה.</p>
+      <div class="poster__story"><p>מי שקונה דירה מקבל לפעמים כמה גרסאות של תוכנית הדירה. ההבדלים ביניהן יכולים להיות קטנים לעין אבל משמעותיים, כמו כיור או אסלה שנעלמו מהתוכנית. אנשי מקצוע יודעים לזהות שינויים כאלה, אבל רוב הקונים לא, וזה עלול להוביל לסיכונים כספיים ומשפטיים.</p><p>הצוות בנה מערכת שמקבלת שתי גרסאות של אותה תוכנית, מזהה בכל אחת את הפריטים, כמו כיורים, כיריים, אסלות, דלתות וארונות, ומתאימה ביניהם. לפי ההתאמה היא מחליטה אם השינוי מהותי, למשל הסרת כיור, או שולי, כמו הוספת ארון, ומסמנת על התוכנית מה השתנה.</p><p>כדי ללמד את המערכת, הצוות ייצר בעצמו זוגות של &quot;לפני ואחרי&quot;: מודל אחד זיהה פריטים בתוכניות אמיתיות, מודל אחר הפריד אותם במדויק מהרקע, ותוכנה מחקה, הוסיפה או החליפה אותם. הצוות כיוון את המערכת כך שתעדיף להתריע גם על שינוי קטן, ובלבד שלא תחמיץ שינוי מהותי.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>אדריכלות</li><li>השוואת תמונות</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>לירן אייכנבוים, אפיק אהרון, עדי חיים</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/AdiHaim22/built-in_GenAI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

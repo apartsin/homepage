@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">MedAlert</span>
       <h1>המיון יודע מה מגיע, עוד לפני האמבולנס</h1>
-      <p class="poster__hook">בדרך לבית החולים, צוות האמבולנס מדווח בקשר, והדיווח לא תמיד ברור.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת מבוססת מודל שפה שמנתחת דיווחים קוליים רועשים של צוותי חירום לפני ההגעה, וממליצה לאיזה אזור במיון להפנות את המטופל ואיזה מומחה להזמין.</p>
+      <div class="poster__story"><p>בדרך לבית החולים, צוות האמבולנס מדווח בקשר על המטופל. הדיווח הזה עוזר למיון להתכונן מראש: לאן להכניס את המטופל ואיזה מומחה להזעיק. אבל הדיווחים קצרים, נאמרים מהר ונבלעים ברעש הסירנות, והתמלול האוטומטי שלהם מלא שגיאות.</p><p>הצוות בנה מערכת שקוראת את הדיווח ומחליטה שני דברים: לאיזה אזור במיון להפנות את המטופל, ואיזה מומחה כדאי להזמין. את הדיווחים עצמם הצוות יצר בעזרת מודל שפה, ואז יצר מהם גם גרסאות רועשות, כמו תמלול אמיתי מתוך אמבולנס.</p><p>בלב המערכת עומד מודל שפה שאומן במיוחד על טקסט רפואי. והגילוי המעניין: המערכת עבדה הכי טוב כשאימנו אותה גם על דיווחים נקיים וגם על דיווחים רועשים. כשהורידו אחד מהם, התוצאות ירדו.</p></div>
       <ul class="poster__tags"><li>מודלי שפה</li><li>רפואה דחופה</li><li>בינה מלאכותית ברפואה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>נופר רפאלי, מיטל גרסי</b><br>מודלי שפה גדולים ברפואה, מכון טכנולוגי חולון, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/nofarGIT1/medalert-llm-ems-voice-ed-classification" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

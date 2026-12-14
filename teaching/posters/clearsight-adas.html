@@ -49,6 +49,9 @@
   .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
   .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
   .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
   .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .poster__tags li {
     padding: 5px 11px; border-radius: 999px;
@@ -75,8 +78,7 @@
     <div class="poster__body">
       <span class="poster__name">ClearSight ADAS</span>
       <h1>הרכב ממשיך לראות גם כשהמצלמה מלוכלכת</h1>
-      <p class="poster__hook">בוץ, אבק, טיפות גשם ושלג על המצלמה יכולים לעוור את מערכות הבטיחות ברכב.</p>
-      <p class="poster__built"><strong>מה הם בנו:</strong> רכיב למערכות סיוע לנהג שממשיך לזהות בצורה אמינה את מה שנמצא על הכביש, גם כשהעדשה מכוסה בלכלוך או בטיפות.</p>
+      <div class="poster__story"><p>מערכות סיוע לנהג נשענות על מצלמה קטנה שמביטה על הכביש. אבל מספיק קצת בוץ, אבק, טיפות גשם או שלג על העדשה, והמערכת מתקשה לזהות מכוניות והולכי רגל. הסיבה היא שהמערכות האלה לומדות בעיקר מתמונות נקיות, ולאסוף הרבה תמונות אמיתיות דרך עדשה מלוכלכת זו עבודה קשה ואיטית.</p><p>הצוות פתר את זה בעזרת בינה מלאכותית יוצרת. הוא יצר מרקמים של בוץ, כתמים יבשים וטיפות גשם, בנה מסכות שמחקות את הדרך שבה לכלוך מתפזר על עדשה אמיתית, והלביש אותם על תמונות נקיות ממאגר נסיעה מוכר. כך נוצר מאגר של אלפי תמונות מלוכלכות, ועליו אומן מחדש מודל זיהוי מהיר בשם YOLO.</p><p>על תמונות דרך עדשה מלוכלכת, המודל שאומן מחדש זיהה מכוניות, משאיות והולכי רגל טוב בהרבה מהמודל המקורי, עם פחות פספוסים ופחות טעויות. וכל זה בלי לצלם ידנית אפילו תמונה מלוכלכת אחת.</p></div>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>רכב חכם</li><li>בטיחות בדרכים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>יובל רובין, שחף לוי, גיא יוגב</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/yuvalrubinil/Robust-ADAS-Synthetic-Augmentation" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
