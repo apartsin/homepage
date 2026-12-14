@@ -432,84 +432,18 @@
   const types = Array.from(new Set(cards.map((card) => card.dataset.courseType || "").filter(Boolean))).sort();
 
 
-  /* Multi-choice dropdown: replaces a <select> with a button and a checkbox list.
-     An empty selection means "all". */
-  const openPanels = [];
-  function closeAll(except) {
-    openPanels.forEach((m) => { if (m !== except) m.close(); });
-  }
-  function makeMulti(selectEl, values, toLabel) {
-    const allLabel = (selectEl.options[0] && selectEl.options[0].textContent) || "All";
-    const selected = new Set();
-    const wrap = document.createElement("div");
-    wrap.className = "multi-filter";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "multi-filter__button";
-    button.setAttribute("aria-haspopup", "true");
-    button.setAttribute("aria-expanded", "false");
-    const panel = document.createElement("div");
-    panel.className = "multi-filter__panel";
-    panel.hidden = true;
-    const boxes = values.map((value) => {
-      const row = document.createElement("label");
-      row.className = "multi-filter__option";
-      const box = document.createElement("input");
-      box.type = "checkbox";
-      box.value = value;
-      box.addEventListener("change", () => {
-        if (box.checked) selected.add(value); else selected.delete(value);
-        refresh();
-        applyFilters();
-      });
-      const text = document.createElement("span");
-      text.textContent = toLabel(value);
-      row.append(box, text);
-      panel.appendChild(row);
-      return box;
-    });
-    function refresh() {
-      const chosen = values.filter((v) => selected.has(v));
-      if (chosen.length === 0) button.textContent = allLabel;
-      else if (chosen.length <= 2) button.textContent = chosen.map(toLabel).join(", ");
-      else button.textContent = `${chosen.length} selected`;
-      button.classList.toggle("is-active", chosen.length > 0);
-      boxes.forEach((b) => { b.checked = selected.has(b.value); });
-    }
-    const api = {
-      selected,
-      open() { closeAll(api); panel.hidden = false; button.setAttribute("aria-expanded", "true"); },
-      close() { panel.hidden = true; button.setAttribute("aria-expanded", "false"); },
-      set(list) { selected.clear(); list.forEach((v) => { if (values.includes(v)) selected.add(v); }); refresh(); },
-      matches(cardValues) { return selected.size === 0 || cardValues.some((v) => selected.has(v)); }
-    };
-    button.addEventListener("click", (e) => {
-      e.preventDefault();
-      if (panel.hidden) api.open(); else api.close();
-    });
-    wrap.addEventListener("click", (e) => e.stopPropagation());
-    wrap.append(button, panel);
-    selectEl.hidden = true;
-    selectEl.insertAdjacentElement("afterend", wrap);
-    openPanels.push(api);
-    refresh();
-    return api;
-  }
-  document.addEventListener("click", () => closeAll(null));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(null); });
-
-  const yearFilter = makeMulti(yearSelect, years, (v) => v);
-  const institutionFilter = makeMulti(institutionSelect, institutions, (v) => institutionLabels[v] || labelFromSlug(v));
-  const semesterFilter = makeMulti(semesterSelect, semesters, (v) => semesterLabels[v] || labelFromSlug(v));
-  const typeFilter = makeMulti(typeSelect, types, (v) => typeLabels[v] || labelFromSlug(v));
+  const MF = window.MultiFilter;
+  const yearFilter = MF.create(yearSelect, years, (v) => v, () => applyFilters());
+  const institutionFilter = MF.create(institutionSelect, institutions, (v) => institutionLabels[v] || labelFromSlug(v), () => applyFilters());
+  const semesterFilter = MF.create(semesterSelect, semesters, (v) => semesterLabels[v] || labelFromSlug(v), () => applyFilters());
+  const typeFilter = MF.create(typeSelect, types, (v) => typeLabels[v] || labelFromSlug(v), () => applyFilters());
 
   /* URL presets: ?year=2026,2025&institution=...&semester=...&type=... */
   const params = new URLSearchParams(window.location.search);
-  const listParam = (name, norm) => (params.get(name) || "").split(",").map((v) => norm(v.trim())).filter(Boolean);
-  yearFilter.set(listParam("year", (v) => v));
-  institutionFilter.set(listParam("institution", (v) => v));
-  semesterFilter.set(listParam("semester", normalizeSemester));
-  typeFilter.set(listParam("type", (v) => v.toLowerCase()));
+  yearFilter.set(MF.listParam(params, "year"));
+  institutionFilter.set(MF.listParam(params, "institution"));
+  semesterFilter.set(MF.listParam(params, "semester", normalizeSemester));
+  typeFilter.set(MF.listParam(params, "type", (v) => v.toLowerCase()));
 
   function updateStatus(visibleCount) {
     status.textContent = `Showing ${visibleCount} of ${cards.length} offerings`;
@@ -533,7 +467,7 @@
 
   resetBtn.addEventListener("click", () => {
     [yearFilter, institutionFilter, semesterFilter, typeFilter].forEach((m) => m.set([]));
-    closeAll(null);
+    MF.closeAll();
     applyFilters();
   });
 

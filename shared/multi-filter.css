@@ -1,0 +1,76 @@
+/* Multi-choice filter dropdown (see shared/multi-filter.js).
+   Pages can set --multi-filter-height and --multi-filter-bg. */
+.multi-filter {
+  position: relative;
+}
+
+.multi-filter__button {
+  position: relative;
+  width: 100%;
+  height: var(--multi-filter-height, 40px);
+  border: 1px solid var(--site-border);
+  border-radius: 10px;
+  background: var(--multi-filter-bg, #fff);
+  color: var(--site-text);
+  padding-block: 0;
+  padding-inline: 10px 30px;
+  font: 600 0.84rem/1 "Manrope", "Segoe UI", sans-serif;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.multi-filter__button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 12px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.multi-filter__button.is-active {
+  border-color: rgba(17, 75, 122, 0.45);
+  color: #114b7a;
+}
+
+.multi-filter__panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  inset-inline-start: 0;
+  min-width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--site-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(20, 31, 48, 0.14);
+}
+
+.multi-filter__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  color: var(--site-text);
+  font: 600 0.84rem/1.2 "Manrope", "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.multi-filter__option:hover {
+  background: rgba(17, 75, 122, 0.07);
+}
+
+.multi-filter__option input {
+  margin: 0;
+  accent-color: #114b7a;
+}

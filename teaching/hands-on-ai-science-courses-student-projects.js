@@ -526,59 +526,46 @@
     });
   const allCourses = Array.from(new Set(cards.map((card) => card.dataset.courseTitle).filter(Boolean))).sort();
 
-  appendOptions(typeSelect, allTypes, optionLabelFromSlug);
-  appendOptions(institutionSelect, allInstitutions, tr);
-  if (termSelect) appendOptions(termSelect, allTerms, trTerm);
-  if (courseSelect) appendOptions(courseSelect, allCourses, tr);
+  /* Multi-choice filters (shared/multi-filter.js); an empty selection means all. */
+  const MF = window.MultiFilter;
+  const onFilterChange = () => applyFilters();
+  const typeFilter = MF.create(typeSelect, allTypes, optionLabelFromSlug, onFilterChange);
+  const institutionFilter = MF.create(institutionSelect, allInstitutions, tr, onFilterChange);
+  const termFilter = termSelect ? MF.create(termSelect, allTerms, trTerm, onFilterChange) : null;
+  const courseFilter = courseSelect ? MF.create(courseSelect, allCourses, tr, onFilterChange) : null;
+  const filters = [typeFilter, institutionFilter, termFilter, courseFilter].filter(Boolean);
 
+  /* URL presets accept one or several comma-separated values: ?term=2026 Spring,2025 Fall */
   const params = new URLSearchParams(window.location.search);
-  const presetType = String(params.get('type') || '').trim().toLowerCase();
-  const presetInstitution = String(params.get('institution') || '').trim();
-  const presetTerm = String(params.get('term') || '').trim();
-  const presetCourse = String(params.get('course') || '').trim();
-
-  if (presetType && allTypes.includes(presetType)) {
-    typeSelect.value = presetType;
-  }
-  if (presetInstitution && allInstitutions.includes(presetInstitution)) {
-    institutionSelect.value = presetInstitution;
-  }
-  if (presetTerm && termSelect && allTerms.includes(presetTerm)) {
-    termSelect.value = presetTerm;
-  }
-  if (presetCourse && courseSelect && allCourses.includes(presetCourse)) {
-    courseSelect.value = presetCourse;
-  }
+  typeFilter.set(MF.listParam(params, 'type', (v) => v.toLowerCase()));
+  institutionFilter.set(MF.listParam(params, 'institution'));
+  if (termFilter) termFilter.set(MF.listParam(params, 'term'));
+  if (courseFilter) courseFilter.set(MF.listParam(params, 'course'));
 
   function syncUrl() {
     // Reflect the current filter state into the URL query string so the page
     // is deep-linkable (share this URL, land on the same view).
     const url = new URL(window.location.href);
-    const set = (key, value) => {
-      if (value && value !== 'all') url.searchParams.set(key, value);
+    const set = (key, filter) => {
+      const chosen = filter ? filter.values() : [];
+      if (chosen.length) url.searchParams.set(key, chosen.join(','));
       else url.searchParams.delete(key);
     };
-    set('type', typeSelect.value);
-    set('institution', institutionSelect.value);
-    if (termSelect) set('term', termSelect.value);
-    if (courseSelect) set('course', courseSelect.value);
+    set('type', typeFilter);
+    set('institution', institutionFilter);
+    set('term', termFilter);
+    set('course', courseFilter);
     // Preserve any existing hash (deep link to a specific card).
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
   }
 
   function applyFilters() {
-    const type = typeSelect.value;
-    const institution = institutionSelect.value;
-    const term = termSelect ? termSelect.value : 'all';
-    const course = courseSelect ? courseSelect.value : 'all';
     let visible = 0;
-
     cards.forEach((card) => {
-      const typeMatch = type === 'all' || card.dataset.type === type;
-      const institutionMatch = institution === 'all' || card.dataset.institution === institution;
-      const termMatch = term === 'all' || card.dataset.term === term;
-      const courseMatch = course === 'all' || card.dataset.courseTitle === course;
-      const match = typeMatch && institutionMatch && termMatch && courseMatch;
+      const match = typeFilter.matches(card.dataset.type)
+        && institutionFilter.matches(card.dataset.institution)
+        && (!termFilter || termFilter.matches(card.dataset.term))
+        && (!courseFilter || courseFilter.matches(card.dataset.courseTitle));
       card.hidden = !match;
       if (match) {
         visible += 1;
@@ -591,15 +578,9 @@
     syncUrl();
   }
 
-  [typeSelect, institutionSelect, termSelect, courseSelect].filter(Boolean).forEach((selectEl) => {
-    selectEl.addEventListener('change', applyFilters);
-  });
-
   resetBtn.addEventListener('click', () => {
-    typeSelect.value = 'all';
-    institutionSelect.value = 'all';
-    if (termSelect) termSelect.value = 'all';
-    if (courseSelect) courseSelect.value = 'all';
+    filters.forEach((f) => f.set([]));
+    MF.closeAll();
     applyFilters();
   });
 
@@ -640,10 +621,7 @@
     const target = document.getElementById(targetHash);
     if (target && target.classList.contains('student-project-card')) {
       // Clear any filter that would hide the linked card so it is always visible.
-      typeSelect.value = 'all';
-      institutionSelect.value = 'all';
-      if (termSelect) termSelect.value = 'all';
-      if (courseSelect) courseSelect.value = 'all';
+      filters.forEach((f) => f.set([]));
       applyFilters();
       setTimeout(() => {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
