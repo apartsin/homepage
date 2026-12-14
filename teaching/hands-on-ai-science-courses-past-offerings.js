@@ -100,6 +100,7 @@
     const article = document.createElement("article");
     article.className = "content-card content-card--collection";
     article.dataset.years = item.years || "";
+    article.dataset.semester = semestersFromText(item.desc || "").join(",");
     article.dataset.institution = item.institution || "";
     article.dataset.courseType = item.type || "";
 
