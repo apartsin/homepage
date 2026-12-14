@@ -308,7 +308,7 @@
 
   // ---- "פוסטר" badge: opens the project's poster full screen ----
   const POSTER_SET = new Set(window.STUDENT_POSTERS || []);
-  const POSTER_ALIAS = { RegulAItion: 'regul-ai-tion' };
+  const POSTER_ALIAS = Object.assign({ RegulAItion: 'regul-ai-tion' }, window.STUDENT_POSTER_ALIAS || {});
   const posterSlug = (t) => POSTER_ALIAS[t] || String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   function addPosterIcon(article, title, displayTitle) {
     const slug = posterSlug(title);

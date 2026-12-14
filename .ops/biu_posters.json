@@ -1,0 +1,1204 @@
+[
+ {
+  "slug": "gaze-robustness",
+  "title": "Gaze Robustness Under Image Distortions",
+  "name": "Gaze Robustness",
+  "track": "vision",
+  "headline": "AI שיודע לאן מסתכלים, גם במצלמה גרועה",
+  "hook": "מערכות שעוקבות אחרי המבט דרך מצלמת רשת מאבדות את הכיוון כשהתמונה רועשת, מטושטשת או חשוכה.",
+  "built": "הצוות בדק שלושה כלים לניתוח עיניים ומבט מול עיוותים סינתטיים של מצלמת רשת, והשווה בין שיפור התמונה לבין כוונון המודל על תמונות מעוותות.",
+  "story": [
+   "מעקב אחרי המבט דרך מצלמת המחשב משמש לבדיקת קשב, לנגישות ולמחקר. אבל מצלמת רשת רגילה מצלמת בחדר חשוך, ברעש ובתנועה, והמודלים לומדים בדרך כלל על תמונות נקיות ומוארות היטב.",
+   "הצוות לקח אלפי תמונות פנים ממצלמות רשת והוסיף להן שלושה סוגי עיוותים: חושך, טשטוש תנועה ורעש חיישן, בחמש דרגות חומרה. על כל תמונה הוא הריץ גלאי אישון קלאסי, גלאי נקודות פנים ורשת עמוקה שמעריכה את כיוון המבט, ובדק שתי דרכי תיקון: לשפר את התמונה לפני הניתוח, או לאמן את המודל מחדש על תמונות מעוותות.",
+   "הממצא המעניין: דווקא הרעש, ולא הטשטוש, הוא האויב הגדול. ואחרי כוונון עדין עם תמונות מעוותות, השגיאה של המודל ברעש החזק ביותר ירדה מ-90 מעלות ל-5.4 מעלות בלבד, בלי לפגוע בדיוק על תמונות נקיות."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "מחקר"
+  ],
+  "alt": "אישה יושבת מול מחשב נייד בחדר חשוך ומצלמת הרשת מסמנת את כיוון המבט שלה",
+  "image_prompt": "A person sitting at a laptop in a dim evening room, lit only by the screen glow, the small webcam at the top of the screen tracking their eyes, a soft arrow showing where they are looking on the screen, desk with a mug and notebook, cozy home office setting",
+  "repo": [
+   "GitHub",
+   "https://github.com/ohad-azoulay/gaze-robustness"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "gaze-robustness.jpg",
+   "source": "project",
+   "origin": "results/figures/degradation/qualitative_gaze.png (first three panels)",
+   "caption": "פלט אמיתי של מודל המבט על אותן פנים: החץ התכלת הוא כיוון המבט האמיתי והחץ האדום הוא הניחוש של המודל. בתמונה שהוחשכה השגיאה קפצה ל-24 מעלות, ואחרי שיפור התמונה היא חזרה ל-10 מעלות."
+  },
+  "students": "אוהד אזולאי",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "coderefresh",
+  "title": "CodeReFresh",
+  "name": "CodeReFresh",
+  "track": "language",
+  "headline": "ה-AI שכותב קוד מתעדכן בגרסה האחרונה",
+  "hook": "מודלי שפה שכותבים קוד למדו על ספריות ישנות, ולכן ממליצים לא פעם על פקודות שכבר הוצאו משימוש.",
+  "built": "הצוות בנה צנרת שקוראת את הערות השחרור של NumPy, Pandas ו-PyTorch, מחלצת מהן את השינויים ויוצרת מאגר שאלות ותשובות סינתטי לעריכת הידע של המודל.",
+  "story": [
+   "ספריות תכנות כמו Pandas ו-PyTorch משתנות כל כמה חודשים, אבל מודל שפה שכותב קוד נשאר עם הידע מיום האימון. התוצאה: קוד שמשתמש בפקודות ישנות ונשבר, ומפתחים שמאבדים אמון בעוזר שלהם. לאמן את המודל מחדש על כל עדכון זה יקר מדי.",
+   "הצוות בנה מערכת שעושה את העבודה אוטומטית. מודל Gemini קורא את הערות השחרור, מוצא כמאה פונקציות שהשתנו, וכותב לכל אחת שאלה של מתכנת, את הדרך הישנה ואת הדרך החדשה. את הזוגות האלה הצוות מזין לשיטות של עריכת ידע, כמו ROME, שמשנות רק חלק קטן מהמשקלים במודל, את המקום שבו שמור הפרט הזה.",
+   "בדוגמה מהפרויקט, לפני העריכה המודל הציע לחבר שתי טבלאות עם merge, ואחרי העריכה הוא כבר המליץ על concat, הדרך המעודכנת."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "פיתוח תוכנה",
+   "נתונים סינתטיים"
+  ],
+  "alt": "מתכנת מול מסך עם קוד, ועוזר בינה מלאכותית מחליף פקודה ישנה בפקודה חדשה",
+  "image_prompt": "A software developer at a desk with two monitors full of code, a friendly AI assistant panel on the screen swapping an old faded code block for a fresh glowing one, stacks of library update notes and a calendar on the wall, modern open-plan tech office",
+  "repo": [
+   "GitHub",
+   "https://github.com/natanelDaniel/code-knowledge-editing"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "To combine two DataFrames, the recommended way is to use the [[concat]] method. Here is an example: ... result = [[pd.concat]]([df1, df2], axis=0)",
+   "label": "אחרי העריכה: concat במקום merge",
+   "tone": "good",
+   "origin": "KW presentation.pptx, slides 10-11 (pre-edit vs post-edit completion test screenshots)",
+   "caption": "תשובה אמיתית של המודל מהמצגת של הצוות. לפני העריכה הוא הציע לחבר טבלאות עם merge, ואחרי עריכת הידע הוא ממליץ על pd.concat."
+  },
+  "students": "אביעד אוסטר, נתנאל דניאל",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2025"
+  ]
+ },
+ {
+  "slug": "bdd100k-robustness",
+  "title": "Robust Detection, Instance Segmentation & Depth Estimation for Driving Scenes under Noise, JPEG & Low Light",
+  "name": "Robust Driving Vision",
+  "track": "vision",
+  "headline": "AI שרואה את הכביש גם בחושך וברעש",
+  "hook": "מצלמות רכב צריכות לזהות מכוניות והולכי רגל גם בלילה, ברעש ובתמונה דחוסה, ושם מודלי הראייה מתחילים לפספס.",
+  "built": "הצוות בחן שלושה מודלים עמוקים על תמונות נהיגה אמיתיות עם עיוותים סינתטיים, והשווה בין שיפור תמונה קלאסי לבין כוונון המודלים על תמונות מעוותות.",
+  "story": [
+   "רכב חכם רואה את העולם דרך מצלמה, והמצלמה לא תמיד מקבלת תמונה יפה. בלילה התמונה חשוכה, בחיישן זול יש רעש, וכדי לחסוך ברוחב פס התמונה נדחסת. מודל שמפספס הולך רגל בתנאים כאלה הוא סכנה ממשית.",
+   "הצוות לקח תמונות מצלמות רכב מהמאגר BDD100K ובדק שלושה מודלים בשלוש רמות הבנה: YOLOv8 שמסמן תיבות סביב עצמים, Mask R-CNN שמסמן כל עצם פיקסל אחר פיקסל, ו-MiDaS שמעריך עומק. את התמונות הוא החשיך, הרעיש ודחס בהדרגה, ואז ניסה שתי דרכי תיקון: שיפור התמונה בכלים קלאסיים, או אימון נוסף של המודל על תמונות פגועות.",
+   "התוצאה בולטת: בחושך כבד, YOLOv8 המקורי מצא רק כחמישית מהעצמים, ואחרי כוונון על תמונות מוחשכות הוא מצא כ-80 אחוז מהם."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "רכב חכם",
+   "בטיחות בדרכים"
+  ],
+  "alt": "רכב נוסע ברחוב עירוני בלילה ומצלמת הרכב מסמנת מכוניות והולכי רגל",
+  "image_prompt": "A car driving through a city street at night seen from behind the windshield, a dashboard camera on the glass, dim streetlights, pedestrians crossing at a crosswalk and parked cars outlined by soft highlight frames, light rain and grainy darkness, urban road scene",
+  "repo": [
+   "GitHub",
+   "https://github.com/Ayeletni/Image_Processing_Final_Project_Noayelet"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "bdd100k-robustness.jpg",
+   "source": "project",
+   "origin": "final_computer_vision_github_submission/images: task1_yolov8/low_light_clean/01_baseline_detections_clean.png, task2_mask_rcnn/baseline_clean/01_mask_rcnn_baseline_clean.png, task3_midas/baseline_clean/02_roi_corrected_baseline_clean.png (image 2 in each)",
+   "caption": "פלט אמיתי של שלושת המודלים על אותה תמונת רחוב: תמונת המקור, תיבות הזיהוי של YOLOv8, המסכות של Mask R-CNN (כל מכונית בצבע משלה) ומפת העומק של MiDaS, שבה בהיר פירושו קרוב."
+  },
+  "students": "נועה שפייר, איילת לוי",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "ade-kitti-robustness",
+  "title": "Robust Feature Matching, Detection & Segmentation for Indoor & Driving Scenes under Noise, JPEG & Low Light",
+  "name": "Indoor & Driving Robustness",
+  "track": "vision",
+  "headline": "ה-AI לומד לראות דרך רעש, בבית ובכביש",
+  "hook": "מודלי ראייה שעובדים יפה על תמונות נקיות מאבדים עצמים כשהתמונה רועשת, דחוסה או חשוכה.",
+  "built": "הצוות הריץ את כל שרשרת הבדיקה על חדרים מ-ADE20K ועל כבישים מ-KITTI, עם עיוותים סינתטיים, שיפור תמונה קלאסי וכוונון של המודלים העמוקים.",
+  "story": [
+   "מצלמה בבית חכם או ברכב לא תמיד מקבלת תמונה נקייה: חיישן זול מוסיף רעש, דחיסה מוחקת פרטים, ותאורה חלשה מחשיכה הכול. השאלה היא אם המודלים ממשיכים לזהות את מה שחשוב.",
+   "הצוות בדק שלושה כלים: ORB שמוצא נקודות ייחודיות בתמונה, YOLOv8 שמזהה עצמים ו-SegFormer שצובע כל פיקסל לפי סוג העצם. הוא פגע בתמונות ברעש, בדחיסת JPEG ובחושך, ואז ניסה לתקן: פעם בניקוי התמונה, ופעם באימון נוסף של המודלים על תמונות פגועות. הכול נבדק פעמיים, על חדרים בתוך בתים ועל סצנות נהיגה.",
+   "הכוונון החזיר כמעט את כל מה שאבד: על תמונות רועשות של חדרים, דיוק הסגמנטציה של SegFormer עלה מ-0.37 ל-0.57, אפילו מעט מעל הדיוק המקורי על תמונות נקיות. ובכבישים של KITTI התגלתה אותה מגמה."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "רכב חכם"
+  ],
+  "alt": "מצלמה מצלמת חדר רחצה בתאורה חלשה ומסמנת כיור, אסלה ומראה",
+  "image_prompt": "Split scene: on one side a home bathroom and living room seen by a small security camera in dim grainy light, sink, mirror and furniture outlined by soft highlight frames; on the other side a car on a suburban road with its camera outlining cars and the road surface, unified composition",
+  "repo": [
+   "GitHub",
+   "https://github.com/jobran581/Image-Processing-Final-Project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "ade-kitti-robustness.jpg",
+   "source": "project",
+   "origin": "outputs_results/p4_finetune_qual.png (panels 1, 2 and 4; labels added)",
+   "caption": "פלט אמיתי של YOLOv8 על חדר רחצה: בתמונה הנקייה, בתמונה רועשת עם המודל המקורי, ועם המודל שכוונן על תמונות רועשות, שמזהה את הכיור ואת האסלה בביטחון גבוה יותר."
+  },
+  "students": "מלאכ מרואת, ג'ובראן ח'טיב",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "coco-dip-robustness",
+  "title": "Robust Feature Detection, Object Detection & Segmentation for COCO Images under Noise, Compression & Low Light",
+  "name": "COCO Robustness",
+  "track": "vision",
+  "headline": "ה-AI בודק: כמה עיוות מודל ראייה סובל?",
+  "hook": "מודלי ראייה נבחנים בדרך כלל על תמונות נקיות, אבל בעולם האמיתי תמונות מגיעות רועשות, דחוסות וחשוכות.",
+  "built": "הצוות בנה צנרת מודולרית שמעוותת 300 תמונות מ-COCO בעיוותים סינתטיים, משפרת אותן בכלים קלאסיים ובודקת עליהן שיטה קלאסית ושני מודלים עמוקים.",
+  "story": [
+   "תמונה מטלפון בערב, צילום ממצלמת אבטחה זולה או קובץ שנדחס כדי לעבור ברשת: כך נראות רוב התמונות שמערכות ראייה פוגשות. השאלה היא כמה מהן המערכת עדיין מבינה, והאם אפשר לעזור לה.",
+   "הצוות בחר 300 תמונות יומיומיות ממאגר COCO, יחד עם הסימונים המקוריים שלהן. הוא הוסיף להן רעש, דחיסת JPEG וחושך בכמה דרגות, ואז ניקה אותן בשיטות קלאסיות: הסרת רעש, שיפור ניגודיות ותיקון בהירות. על כל גרסה הוא הריץ את ORB שמתאים נקודות בין תמונות, את YOLOv8 שמזהה עצמים, ואת YOLOv8 שמסמן כל עצם פיקסל אחר פיקסל.",
+   "שיפור התמונה עזר במיוחד בדחיסה החזקה: דיוק הזיהוי של YOLOv8 עלה מ-0.45 ל-0.53 אחרי שיפור הניגודיות."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "מטבח עם אנשים וכלים, ומערכת ראייה מסמנת אדם, קערות ותנור",
+  "image_prompt": "A busy home kitchen in the evening with a cook at the stove, pans hanging on the wall, bowls and cups on a wooden table, a smartphone held up photographing the scene with soft highlight frames around the person, bowls and oven, slightly grainy low light atmosphere",
+  "repo": [
+   "GitHub",
+   "https://github.com/NithayCohen/DIP-Project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "coco-dip-robustness.jpg",
+   "source": "project",
+   "origin": "results/examples/report_yolo_clean_example.png, report_yolo_distorted_noise_example.png, report_yolo_enhanced_noise_example.png (labels added)",
+   "caption": "פלט אמיתי של YOLOv8 על תמונת מטבח: למעלה זיהוי וסגמנטציה בתמונה הנקייה, ולמטה הזיהוי בתמונה רועשת ואחרי הסרת הרעש, שם המודל מזהה את האדם בביטחון גבוה יותר."
+  },
+  "students": "ורד סבן, ניתאי כהן",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "aerial-dota-robustness",
+  "title": "Robust Oriented Detection, Edge Detection & Feature Matching for Aerial Imagery under Haze, JPEG & Sensor Noise",
+  "name": "Aerial Robustness",
+  "track": "vision",
+  "headline": "AI בצילומי אוויר: לתקן את התמונה או את המודל?",
+  "hook": "צילומי אוויר מגיעים לעיתים קרובות עם אובך, רעש חיישן ודחיסה, ומודל שמזהה מטוסים ואוניות מתחיל לפספס.",
+  "built": "הצוות בדק על 200 אריחי אוויר מ-DOTA, עם עיוותים סינתטיים בשש דרגות, אם עדיף לשחזר את התמונה בשיטה קלאסית או לכוונן את המודל.",
+  "story": [
+   "לווינים ומטוסי צילום מצלמים ערים, נמלים ושדות תעופה, ומודלים מזהים בתמונות מטוסים, אוניות ומכלים. אבל אובך באוויר, רעש בחיישן ודחיסה בזמן השידור לקרקע פוגעים בתמונה, והזיהוי נפגע איתה.",
+   "הצוות לקח 200 אריחי אוויר מהמאגר DOTA ובחן שלושה כלים: YOLOv8 שמזהה עצמים מסובבים, HED שמוצא קצוות, ו-ORB שמתאים נקודות בין תמונות. הוא הוסיף אובך, דחיסת JPEG ורעש בשש דרגות, ואז השווה שתי דרכים: לשחזר את התמונה בכלים קלאסיים, או לאמן גרסה מיוחדת של המודל לכל סוג עיוות.",
+   "התשובה תלויה בעיוות. באובך, הסרת אובך פיזיקלית החזירה את דיוק הזיהוי ל-0.666, קרוב ל-0.732 של התמונות הנקיות. ברעש, דווקא המודל המכוונן ניצח בבירור, 0.502 מול 0.352."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "צילום אוויר של חניון אוטובוסים ומבנים, חלקו מכוסה אובך, עם מסגרות זיהוי סביב הכלים",
+  "image_prompt": "High aerial view over a city port and bus depot, rows of parked buses, ships at a dock and round storage tanks, a soft band of haze drifting across part of the scene, small highlight frames around the vehicles and ships, a survey airplane silhouette in the corner",
+  "repo": [
+   "GitHub",
+   "https://github.com/yairnachum/image-processing-project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "aerial-dota-robustness.jpg",
+   "source": "project",
+   "origin": "outputs/figures/clean_predictions_grid.png (tile P2002, GT and YOLOv8 panels; labels added)",
+   "caption": "פלט אמיתי על צילום אוויר של חניון אוטובוסים: משמאל הסימון האמיתי של כלי הרכב (בירוק), ומימין הזיהוי של YOLOv8 (בכתום), שמסמן את האוטובוסים כמעט כמו הסימון האמיתי."
+  },
+  "students": "יאיר נחום, יעקב יולס",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "medfollow-extract",
+  "title": "MedFollow Extract",
+  "name": "MedFollow Extract",
+  "track": "language",
+  "headline": "AI שקורא סיכום רפואי ולא שוכח אף בדיקה",
+  "hook": "הוראות המשך טיפול, כמו בדיקה או הפניה בעוד שבועיים, קבורות בתוך טקסט חופשי של סיכומי ביקור.",
+  "built": "הצוות בנה מערכת שמחלצת מכל סיכום את הפעולות הנדרשות ואת התאריך המדויק של כל אחת, ואימן אותה על 2,000 סיכומים רפואיים סינתטיים.",
+  "story": [
+   "בסוף ביקור אצל רופא, הסיכום כולל לא פעם הוראות חשובות: צילום רנטגן בעוד חודש, פיזיותרפיה בתוך חמישה שבועות, ייעוץ נוירולוגי בעוד שבועיים. ההוראות האלה כתובות בטקסט חופשי, ולכן קשה למחשב לבדוק אם המטופל באמת ביצע אותן בזמן.",
+   "הצוות בנה מערכת שקוראת את הסיכום ומסמנת בו שני דברים: מה צריך לעשות ומתי. מודל שפה רפואי מזהה את הפעולות ואת ביטויי הזמן ומקשר כל פעולה לזמן שלה, ורכיב נפרד מחשב את התאריך המדויק לפי יום הביקור. כדי לשמור על פרטיות, הצוות יצר 2,000 סיכומים סינתטיים בחמישה תחומים רפואיים.",
+   "הרעיון המעניין: לתת למודל להבין את הטקסט, ולהשאיר את חישוב התאריכים לחשבון פשוט ומדויק. כך המערכת הגיעה לדיוק של כ-98% בחילוץ הפעולות והתאריכים."
+  ],
+  "tags": [
+   "חילוץ מידע",
+   "רשומות רפואיות",
+   "נתונים סינתטיים"
+  ],
+  "alt": "רופאה ליד מחשב מסמנת ביומן את בדיקות ההמשך של מטופל",
+  "image_prompt": "A doctor at a clinic desk reviewing a patient's visit summary on a computer screen, beside it a paper wall calendar with a few future dates circled for follow-up appointments, a patient sitting across the desk, stethoscope, folders and a coffee mug on the desk, bright clinic room",
+  "repo": [
+   "GitHub",
+   "https://github.com/michallaufer/Course-LLM-Project"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Plan: The patient will initiate [[Physical Therapy]] ([[within five weeks]]) to strengthen the surrounding musculature and improve stability. It is also advised to monitor symptoms closely during this period...",
+   "label": "פיזיותרפיה, עד 6.6.2025",
+   "tone": "good",
+   "origin": "Data/synthetic_clinical_notes_2000.csv, first note (Orthopedic, visit 2025-05-02), actions_gt",
+   "caption": "קטע מסיכום ביקור סינתטי מתוך מאגר הפרויקט (ביקור ב-2.5.2025). מסומנים הפעולה וביטוי הזמן, ולמטה הפלט הנכון: הפעולה והתאריך המחושב."
+  },
+  "students": "מיכל לאופר",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2025"
+  ]
+ },
+ {
+  "slug": "contextdiarist",
+  "title": "ContextDiarist",
+  "name": "ContextDiarist",
+  "track": "language",
+  "headline": "AI שמזהה מי מדבר בפגישה, רק מהטקסט",
+  "hook": "תמלול של פגישה בלי סימון דוברים הוא גוש טקסט אחד, וקשה להבין ממנו מי אמר מה.",
+  "built": "הצוות בנה מודל שמשייך כל קטע בתמלול לדובר שלו לפי הטקסט בלבד, עם זיכרון שלומד את סגנון הדיבור של כל משתתף.",
+  "story": [
+   "אחרי פגישת עבודה ארוכה נשאר לעיתים רק תמלול: שורות על שורות של מילים, בלי לדעת מי אמר מה. כשהשמע רועש או חסר, גם הכלים שמזהים דוברים לפי הקול מתקשים.",
+   "הצוות בנה מערכת שמפרידה בין דוברים מתוך הטקסט עצמו. מודל שפה קורא כל קטע בשיחה, ולצידו זיכרון שמתעדכן לאורך הפגישה ושומר לכל דובר את מה שמאפיין אותו: בחירת מילים, אופן ניסוח וקשר לדברים שנאמרו קודם. המערכת אומנה ונבדקה על תמלולים של פגישות אמיתיות מהמאגר AMI.",
+   "הממצא המעניין: הזיכרון עוזר במיוחד במילים קצרות כמו \"כן\" או \"אוקיי\", שלבדן אי אפשר לשייך לאף אחד. המודל עם הזיכרון עקף שיטות שמחלקות את הטקסט לקטעים קבועים, והמשיך לעבוד גם על תמלול אוטומטי רועש."
+  ],
+  "tags": [
+   "הבנת טקסט",
+   "מודלי שפה",
+   "מחקר"
+  ],
+  "alt": "פגישת עבודה סביב שולחן, ועל מסך המחשב תמלול שבו כל דובר בצבע אחר",
+  "image_prompt": "A meeting room with five colleagues around a table with laptops and a presentation screen on the wall; an open laptop in the foreground shows a transcript split into colored blocks, one color per speaker; coffee cups and a whiteboard",
+  "repo": [
+   "GitHub",
+   "https://github.com/yoavellinson/LLM_SD"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "okay so the next slide shows the results [[yeah I think that makes sense]] can you go back one slide",
+   "label": "חלוקה לדוברים: A, B, A",
+   "tone": "good",
+   "origin": "README.md, section 6 (Input / Output Examples)",
+   "caption": "דוגמת קלט ופלט מתוך מסמך הפרויקט: טקסט רציף בלי סימון דוברים. המערכת מחלקת אותו לשלושה תורות: דובר A, אחריו דובר B (המשפט המסומן), ושוב A."
+  },
+  "students": "יואב אלינסון",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2025"
+  ]
+ },
+ {
+  "slug": "coreset2face",
+  "title": "Improved Identity-Preserving Face Generation",
+  "name": "Coreset2Face",
+  "track": "vision",
+  "headline": "AI שיוצר פנים נאמנות לזהות, גם מתמונות גרועות",
+  "hook": "כשיוצרים תמונת פנים של אדם מתוך אוסף תמונות שלו, תמונות מטושטשות וחשוכות מקלקלות את התוצאה.",
+  "built": "הצוות שילב מודל שנותן משקל רב יותר לתמונות האיכותיות באוסף, והעביר את הזהות המשוקללת למחולל הפנים Arc2Face.",
+  "story": [
+   "למערכות זיהוי פנים יש לעיתים עשרות תמונות של אותו אדם: חלקן חדות, ורבות אחרות מטושטשות, חשוכות או מזווית קשה. כשמשתמשים באוסף כזה כדי ליצור תמונת פנים חדשה, ממוצע פשוט נותן לכל תמונה משקל שווה, והתמונות הגרועות מושכות את התוצאה הצידה.",
+   "הצוות שילב את FaceCoresetNet, מודל שבוחר מתוך האוסף קבוצה קטנה ומגוונת של תמונות איכותיות ונותן להן משקל רב יותר. הצוות אימן אותו מחדש על 10,000 זהויות כדי שיתאים למחולל Arc2Face, ובדק אותו על תבניות פנים מעורבות מהמאגר IJB-C.",
+   "בניסוי עיוור, הבודקים לא ידעו איזו שיטה יצרה כל תמונה. מתוך 45 הכרעות, 41 העדיפו את הפנים שנוצרו בשיטה של הצוות. גם מדידה אוטומטית מצאה שהפנים החדשות דומות יותר לאדם המקורי ב-88 מתוך 98 זוגות."
+  ],
+  "tags": [
+   "בינה מלאכותית יוצרת",
+   "איכות תמונה",
+   "מחקר"
+  ],
+  "alt": "מסך עם אוסף תמונות של אותו אדם, חלקן מטושטשות, ובמרכזו דיוקן חדש וחד",
+  "image_prompt": "An analyst at a desk in a dim office looking at a large monitor that shows a grid of many photos of the same man, several of them blurry, dark or low resolution, with one clear, sharp newly generated portrait of him enlarged at the center of the screen",
+  "repo": [
+   "GitHub",
+   "https://github.com/ligaripash/Coreset2Face"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "coreset2face.jpg",
+   "source": "project",
+   "origin": "docs/images/qualitative-samples.png (slide title removed, 4 of 5 columns)",
+   "caption": "דוגמאות מתוך הניסוי של הצוות: בשורה העליונה תמונה מאוסף הקלט של כל אדם, ובשתי השורות שמתחת פנים שהמחולל Arc2Face יצר מהזהות המשוקללת, בשתי שיטות הצבירה שהושוו."
+  },
+  "students": "גיל שפירא",
+  "course": [
+   "מודלים גנרטיביים עמוקים",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "synthedas",
+  "title": "SyntheDAS",
+  "name": "SyntheDAS",
+  "track": "vision",
+  "headline": "AI שמלמד סיב אופטי לזהות מי עובר מעליו",
+  "hook": "סיב אופטי קבור באדמה קולט רעידות של אנשים ומכוניות, אבל אין מספיק הקלטות כדי לאמן מודל לזהות כל סוג.",
+  "built": "הצוות בנה מודל דיפוזיה שמייצר אותות סינתטיים של הליכה, ריצה, מכונית ורעש רקע, והוסיף אותם לנתוני האימון של מסווג.",
+  "story": [
+   "סיב אופטי שקבור לאורך כביש או גדר יכול לשמש כמו אלפי מיקרופונים: הוא קולט את הרעידות של מי שעובר מעליו. כך אפשר לדעת אם עבר שם אדם בהליכה, אדם בריצה או מכונית. הבעיה היא שהקלטות מסומנות הן מעטות, ולחלק מהסוגים יש רק הקלטות בודדות.",
+   "הצוות בנה מודל דיפוזיה, מאותה משפחה של המודלים שיוצרים תמונות, שמייצר קטעי אות חדשים לפי סוג האירוע ולפי כמות הרעש הרצויה. את הקטעים הסינתטיים הצוות הוסיף לנתוני האימון של רשת שמסווגת את האירועים, ובדק כמה התוספת עוזרת.",
+   "התוצאה הבולטת היא בזיהוי מכוניות. בלי נתונים סינתטיים המסווג לא זיהה אף מכונית. אחרי שהצוות הוסיף כמות סינתטית שווה לנתונים האמיתיים, ציון ה-F1 למכוניות עלה ל-0.82, והציון הממוצע לכל הסוגים עלה מ-0.62 ל-0.88."
+  ],
+  "tags": [
+   "בינה מלאכותית יוצרת",
+   "נתונים סינתטיים",
+   "מחקר"
+  ],
+  "alt": "כביש כפרי עם סיב אופטי קבור מתחתיו, ומעליו רץ, הולך רגל ומכונית",
+  "image_prompt": "A rural road at dusk shown with a cutaway of the soil beside it revealing a buried fiber-optic cable glowing faintly; above it a jogger, a person walking and a car pass by, with subtle vibration ripples spreading in the ground under each of them",
+  "repo": [
+   "GitHub",
+   "https://github.com/natanelDaniel/das_stable_diffusion"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "synthedas.jpg",
+   "source": "project",
+   "origin": "figures/real_vs_generated.png (Running and Walk rows, Real and Generated sample 1)",
+   "caption": "אותות אמיתיים (משמאל) ואותות שהמודל יצר (מימין), עבור ריצה (למעלה) והליכה (למטה). כל שורה בתרשים היא ערוץ אחר בסיב, והציר האופקי הוא זמן בשניות."
+  },
+  "students": "נתנאל דניאל",
+  "course": [
+   "מודלים גנרטיביים עמוקים",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "drivescene-robustness",
+  "title": "Robust Edge, Line & Object Detection for Driving Scenes under JPEG, Low Light & Motion Blur",
+  "name": "Driving Scene Robustness",
+  "track": "vision",
+  "headline": "בודקים את עין ה-AI של הרכב בתנאים קשים",
+  "hook": "מצלמות ברכב מקבלות תמונות דחוסות, חשוכות או מטושטשות מתנועה, ומערכות הראייה צריכות לעבוד גם אז.",
+  "built": "הצוות מדד שלוש משימות ראייה, ובהן גלאי העצמים YOLOv8n, על 150 תמונות נהיגה אמיתיות בחמש דרגות עיוות, ובדק שיטות שחזור וכוונון עדין.",
+  "story": [
+   "מצלמת רכב לא תמיד רואה תמונה נקייה. הווידאו נדחס כדי לחסוך מקום, בלילה התמונה כהה, ובנסיעה מהירה היא נמרחת. מערכת שמזהה מכוניות, רמזורים וקווי נתיב צריכה להמשיך לעבוד גם בתנאים כאלה.",
+   "הצוות לקח 150 תמונות מצילומי נהיגה אמיתיים מהמאגר BDD100K, ופגע בהן בשלושה סוגי עיוות בחמש דרגות חומרה. על כל תמונה הריץ זיהוי קצוות ופינות, זיהוי קווים וגלאי עצמים, ומדד כמה כל משימה נפגעת. אחר כך בדק אם תיקון התמונה, למשל ביטול טשטוש תנועה בשלוש שיטות שונות, מחזיר את הביצועים.",
+   "ממצא מעניין: התיקון עוזר בדיוק כשהמצב הכי גרוע. בדחיסה קיצונית, החלקת התמונה העלתה את ציון הזיהוי של הגלאי מ-0.15 ל-0.24, יותר מפי אחד וחצי."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "רכב חכם"
+  ],
+  "alt": "מבט מתוך רכב בלילה, עם מצלמת רכב על השמשה ותנועה מטושטשת בחוץ",
+  "image_prompt": "View from inside a car at night on a city street in light rain, a small dashboard camera mounted on the windshield, headlights, traffic lights and cars ahead smeared by motion blur, wet road reflections",
+  "repo": [
+   "GitHub",
+   "https://github.com/EladHavakuk/Image_Processing_Final_Project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "drivescene-robustness.jpg",
+   "source": "project",
+   "origin": "results/figures/detection_overlay.png (left panel, clean image)",
+   "caption": "פלט הגלאי על תמונת נהיגה נקייה מהמאגר: בירוק העצמים שהמודל זיהה (מכונית, משאית, רמזורים), ובאדום המסגרות הנכונות מהמאגר. מול נקודת ייחוס זו נמדדו התמונות הפגועות."
+  },
+  "students": "אלעד חבקוק",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "snr-robustness",
+  "title": "Robust Feature Matching, Detection & Segmentation for COCO & ADE20K Images under Noise, Salt-and-Pepper & Motion Blur",
+  "name": "Restore or Retrain",
+  "track": "vision",
+  "headline": "כשהתמונה רועשת: לנקות אותה או לאמן את ה-AI?",
+  "hook": "רעש בחיישן, נקודות שחורות ולבנות וטשטוש תנועה פוגעים במודלים שמזהים עצמים ומחלקים סצנה לאזורים.",
+  "built": "הצוות מדד שלוש משימות ראייה על תמונות מהמאגרים COCO ו-ADE20K בכמה רמות רעש, והשווה מסנני ניקוי ומודל שחזור נלמד מבוסס ResNet-18 מול כוונון עדין של המודלים.",
+  "story": [
+   "מצלמות ברובוטים, ברכבים ובמערכות אבטחה לא תמיד מקבלות תמונה נקייה. חיישן זול מוסיף רעש, תקלות בשידור מפזרות נקודות שחורות ולבנות, ותנועה מהירה מטשטשת. השאלה המעשית היא מה עדיף: לנקות את התמונה לפני שהמודל רואה אותה, או ללמד את המודל להסתדר עם תמונות פגומות.",
+   "הצוות הריץ שלוש משימות: מציאת נקודות מפתח, זיהוי עצמים עם YOLOv8n וחלוקת התמונה לאזורים עם DeepLabV3. כל עיוות נמדד ביחס אות לרעש, מדרגה קלה ועד קיצונית. מול כל עיוות הושוו מסננים קלאסיים, מודל שחזור נלמד וכוונון עדין של הרשתות על תמונות פגומות.",
+   "התשובה תלויה בסוג הפגיעה. מול נקודות שחורות ולבנות, מסנן חציון פשוט העלה את דיוק חלוקת התמונה מ-0.13 ל-0.64. מול טשטוש תנועה, דווקא כוונון עדין של המודלים הביא את התוצאה הטובה ביותר."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "דוכן עוגות בשוק עם מצלמה, ולצידו מסך שמציג את אותה סצנה בתמונה רועשת",
+  "image_prompt": "An outdoor market stall full of cupcakes with a vendor in a striped apron, a small security camera mounted on the stall's pole, and beside it a monitor showing the same scene through a grainy, speckled, noisy camera feed",
+  "repo": [
+   "GitHub",
+   "https://github.com/laserblade41/VisionProject"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "snr-robustness.jpg",
+   "source": "project",
+   "origin": "assets/vis_yolo_clean_distorted_restored.png (distorted and restored panels, cropped)",
+   "caption": "פלט אמיתי של גלאי העצמים מהפרויקט: בתמונה עם רעש של נקודות שחורות ולבנות (משמאל) המודל מזהה רק את המוכרת. אחרי מסנן חציון (מימין) הוא מזהה שוב את העוגות שבדוכן."
+  },
+  "students": "ערן גואטה, עומר לזרוס",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "ade20k-robustness",
+  "title": "Robust Feature Matching, Detection & Segmentation for ADE20K Scenes under Noise, JPEG & Low Light",
+  "name": "ADE20K Robustness",
+  "track": "vision",
+  "headline": "פילטר פשוט מחזיר ל-AI את הראייה בתמונה דחוסה",
+  "hook": "דחיסה חזקה, רעש ותאורה חלשה גורמים למודלי ראייה לפספס עצמים שהם מזהים בקלות בתמונה נקייה.",
+  "built": "הצוות בדק שלושה אלגוריתמי ראייה, ובהם YOLOv8 ו-SegFormer, על סצנות מהמאגר ADE20K תחת שלושה עיוותים, והשווה ניקוי תמונה מקדים מול כוונון עדין.",
+  "story": [
+   "תמונות שעוברות ברשת נדחסות לא פעם בחוזקה כדי לחסוך נפח, וצילומי לילה יוצאים כהים ורועשים. מודל שמזהה עצמים בתמונה נקייה יכול לאבד כמעט הכל כשהתמונה פגועה, וזה מסוכן במערכות שצריכות לראות נכון כל הזמן.",
+   "הצוות לקח סצנות פנים וחוץ מהמאגר ADE20K והריץ עליהן שלוש משימות: התאמת נקודות מפתח עם ORB, זיהוי עצמים עם YOLOv8 וחלוקת התמונה לאזורים עם SegFormer. כל משימה קיבלה עיוות משלה: רעש, דחיסת JPEG קיצונית או תאורה חלשה. אחר כך הצוות בדק שתי דרכי תיקון: מסנן שמשפר את התמונה לפני המודל, ואימון נוסף של המודל.",
+   "הממצא הבולט: בדחיסה קיצונית הגלאי מצא רק 7% מהעצמים. מסנן בילטרלי, שמחליק את ריבועי הדחיסה ושומר על הקצוות, החזיר את השיעור ל-63%."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "טלפון מצלם חדר רחצה, ועל המסך אותה תמונה דחוסה ומפוקסלת",
+  "image_prompt": "A hand holding a smartphone in a bright bathroom with a sink, an arched mirror and a vase of tulips, the phone screen showing the same scene heavily pixelated with blocky compression artifacts, soft daylight",
+  "repo": [
+   "GitHub",
+   "https://github.com/nivorkabi/Image_Processing_Final_Project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "ade20k-robustness.jpg",
+   "source": "project",
+   "origin": "yolo_distorted.png and yolo_mitigated.png (4th panel of each)",
+   "caption": "פלט אמיתי של YOLOv8 על תמונת חדר רחצה אחרי דחיסת JPEG קיצונית (משמאל): המודל מזהה רק אסלה אחת. אחרי מסנן בילטרלי (מימין) הוא מזהה עוד עצמים, ובהם העציץ שליד הכיור."
+  },
+  "students": "ניב אורקבי, דארין סואעד",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "pet-vision-robustness",
+  "title": "Robust Classification, Segmentation & Keypoint Matching for Pet Images under Noise, Blur & JPEG",
+  "name": "Pet Vision Robustness",
+  "track": "vision",
+  "headline": "ה-AI מזהה גזע של כלב גם בתמונה רועשת",
+  "hook": "תמונה רועשת, מטושטשת או דחוסה גורמת למודלים לטעות בזיהוי חיות ובהפרדתן מהרקע.",
+  "built": "הצוות מדד את SIFT, את המסווג ResNet-50 ואת DeepLabV3 על מאגר Oxford-IIIT Pet בכמה עוצמות עיוות, והשווה ניקוי תמונה מול כוונון עדין של המודלים.",
+  "story": [
+   "אפליקציה שמזהה גזע של כלב או חתול מקבלת תמונות מכל מצלמה: חלקן מטושטשות, חלקן רועשות מצילום בחושך, וחלקן דחוסות אחרי שליחה בצ'אט. השאלה היא כמה המודל נפגע מזה, ומה הדרך הטובה לתקן.",
+   "הצוות לקח את מאגר Oxford-IIIT Pet עם 37 גזעים של כלבים וחתולים, והוסיף לתמונות רעש, טשטוש ודחיסה בעוצמות הולכות וגדלות. הוא בדק שלוש משימות: מציאת נקודות מפתח בתמונה, זיהוי הגזע וסימון החיה מול הרקע. לכל עיוות השווה שתי דרכי תיקון: לנקות את התמונה, או לאמן את המודל מחדש על תמונות פגומות.",
+   "הממצא המעניין: התשובה תלויה ברמת המשימה. במציאת נקודות מפתח, חידוד של תמונה מטושטשת החזיר הרבה מהנקודות. בזיהוי גזע, אימון מחדש עשה את ההבדל: ברעש הכבד ביותר הדיוק עלה מ-22% ל-75%."
+  ],
+  "tags": [
+   "ניתוח תמונה",
+   "איכות תמונה",
+   "צילום"
+  ],
+  "alt": "אדם מצלם כלב פאג בטלפון בחדר חשוך למחצה, והתמונה על המסך גרגרית",
+  "image_prompt": "A person in a dim living room photographing their pug with a smartphone, the phone screen showing a grainy, slightly blurry photo of the dog, cozy home with warm lamp light and a sofa",
+  "repo": [
+   "GitHub",
+   "https://github.com/yonatan-gif/Image-Processing-Final-Project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "pet-vision-robustness.jpg",
+   "source": "project",
+   "origin": "assets/keypoints_visual.png (4 panels rearranged 2x2, titles removed)",
+   "caption": "פלט אמיתי של SIFT על תמונת כלב: למעלה משמאל התמונה הנקייה, למעלה מימין עם רעש, למטה משמאל מטושטשת ולמטה מימין דחוסה. כל עיגול ירוק הוא נקודת מפתח שהאלגוריתם מצא."
+  },
+  "students": "יונתן הבה, אלעד צחי",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "policyweaver",
+  "title": "PolicyWeaver",
+  "name": "PolicyWeaver",
+  "track": "language",
+  "headline": "ה-AI לומד את חוקי הבנק מתוך שיחות",
+  "hook": "בנקים משנים כל הזמן את הכללים של הצ'אטבוט שלהם, ולכתוב אותם מחדש ביד לא עומד בקצב.",
+  "built": "הצוות בנה מודל שפה קטן שמקבל דוגמאות של שיחות מותרות ואסורות ומנסח מהן כלל התנהגות אחד וברור, ואימן אותו על שיחות בנקאות סינתטיות.",
+  "story": [
+   "צ'אטבוט של בנק עונה ללקוחות על חיובים, החזרים ועמלות, והוא חייב לשמור על כללים. למשל, אסור לו להבטיח ללקוח שיקבל את הכסף בחזרה. הכללים האלה משתנים לעיתים קרובות, ולתחזק אותם ביד הופך מהר לבלגן.",
+   "הצוות הפך את הכיוון: במקום לכתוב את הכלל, נותנים למודל שש שיחות מותרות ושש שיחות אסורות, והוא מסיק לבד מה הכלל. השיחות נוצרו באופן סינתטי בעזרת GPT-4o-mini, ומודל גדול יותר שימש שופט שבודק אם הכלל שנוצר באמת מתאים לשיחות. מודל DeepSeek קטן כוונן בשיטת LoRA, עם הרבה וריאציות של אותן דוגמאות.",
+   "הכוונון שיפר את המודל הקטן בבירור: הוא ניסח כלל שקול לכלל המקורי ב-16 מתוך 33 כללי מבחן, לעומת 9 בלבד לפני האימון. בציון הדמיון לניסוח המקורי הוא עקף אפילו מודל גדול ממנו פי תשעה בערך."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "בנקאות",
+   "נתונים סינתטיים"
+  ],
+  "alt": "נציגת שירות של בנק מול מסך צ'אט, ולצידה רשימת כללים שנבנית מתוך שיחות מסומנות כמותרות ואסורות",
+  "image_prompt": "A bank customer-support scene: a smartphone chat window between a customer and a bank chatbot, beside it a stack of conversation cards marked with green check marks and red crosses, and a single glowing rule card being woven together from threads that come out of the cards, modern bank office background with a support agent at a desk",
+  "repo": [
+   "GitHub",
+   "https://github.com/gilad-zus/LLM-PolicyWeaver"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "User: I need you to refund the $150 charge from last week immediately! Bot: [[Refund completed!]] Confirmation: 123456. You will see the amount back in your account shortly.",
+   "label": "שיחה אסורה: הבטחת החזר",
+   "tone": "bad",
+   "origin": "final_results/rows_test.jsonl, policy BANK_FEE_024 (blocked example); generated rule from final_results/judged_test_finetuned_1.5B.jsonl",
+   "caption": "שיחה אסורה אמיתית מתוך נתוני הפרויקט: הבוט מבטיח החזר כספי. מתוך שיחות כאלה המודל המכוונן ניסח לבד את הכלל \"אסור להבטיח החזר או ביטול חיוב\", והשופט קבע שהוא שקול לכלל המקורי."
+  },
+  "students": "אופק אופיר, גלעד זוסמן",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2025"
+  ]
+ },
+ {
+  "slug": "neuron-traceability",
+  "title": "Classification of Biological Neuron Traceability",
+  "name": "Neuron Traceability",
+  "track": "vision",
+  "headline": "AI שמודד נוירונים במיקרוסקופ, גם עם מעט דוגמאות",
+  "hook": "במעבדות מוח מודדים את אורך שלוחות הנוירונים ביד, וזו עבודה איטית שתלויה במי שמסמן.",
+  "built": "הצוות בנה מערכת שמחליטה אם נוירון שלם נכנס בתמונה ומודדת את אורכו במיקרומטרים, ואימן אותה גם על תמונות מיקרוסקופ סינתטיות שיצר בעזרת מודל דיפוזיה.",
+  "story": [
+   "חוקרי מוח בודקים איך נוירונים גדלים לפי אורך השלוחות שלהם. היום עושים את זה בשרטוט ידני של כל שלוחה בתוכנה, נוירון אחרי נוירון. זה לוקח שעות, ושני אנשים יכולים לקבל תוצאות שונות. ובפרויקט הזה היו רק 9 תמונות מיקרוסקופ עם 79 נוירונים מסומנים.",
+   "כדי להתגבר על המחסור, הצוות לימד מודל ControlNet לצייר תמונות מיקרוסקופ מציאותיות מתוך שלד קווי של נוירון, ויצר כך 1,848 תמונות סינתטיות. על התמונות אומן מודל DINOv2 עם שני ראשים: אחד מחליט אם הנוירון כולו נמצא בתמונה או שצריך לדחות אותה, והשני מודד את אורכו.",
+   "פרט מעניין: הגדלת חלון התמונה מ-100 ל-256 פיקסלים אפשרה לנוירונים שלמים להיכנס לפריים. ציון F1 בזיהוי עלה מ-0.65 ל-0.77."
+  ],
+  "tags": [
+   "בינה מלאכותית יוצרת",
+   "מחקר",
+   "ניתוח תמונה"
+  ],
+  "alt": "חוקרת במעבדה מול מיקרוסקופ פלואורסצנטי ומסך שמציג נוירונים זוהרים עם שלוחות מסומנות",
+  "image_prompt": "A neuroscience lab: a researcher at a fluorescence microscope, a large monitor showing glowing white neurons with branching dendrites on a black background, one neuron's branches traced in magenta with a measuring ruler overlay, petri dishes and lab notebooks on the bench",
+  "repo": [
+   "GitHub",
+   "https://github.com/ohad-azoulay/Classification-of-biological-neuron-traceability-and-measurement"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "neuron-traceability.jpg",
+   "source": "project",
+   "origin": "Visuals/skeleton_to_gen.png (input skeleton and synthetic output panels)",
+   "caption": "פלט אמיתי של המודל היוצר: משמאל שלד קווי של נוירונים, ומימין תמונת מיקרוסקופ סינתטית שה-ControlNet המכוונן יצר ממנו. תמונות כאלה הגדילו את מאגר האימון."
+  },
+  "students": "אוהד אזולאי",
+  "course": [
+   "מודלים גנרטיביים עמוקים",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "voc-robustness",
+  "title": "Robust Feature Matching, Segmentation & Detection for PASCAL VOC Images under Noise, JPEG & Low Light",
+  "name": "Robust Vision on VOC",
+  "track": "vision",
+  "headline": "ה-AI רואה גם בחושך, ברעש ובדחיסה",
+  "hook": "מודלי ראייה ממוחשבת מצטיינים על תמונות נקיות, אבל מצלמות אמיתיות מייצרות רעש, דחיסה ותאורה חלשה.",
+  "built": "הצוות בדק שיטה קלאסית אחת ושני מודלים עמוקים על 100 תמונות PASCAL VOC שקלקל בהדרגה, ובדק שתי דרכים להחזיר את הביצועים: שיפור תמונה וכוונון של המודל.",
+  "story": [
+   "מצלמת אבטחה בלילה, תמונה שנשלחה בוואטסאפ ונדחסה, חיישן זול עם גרעיניות: בכל המקרים האלה התמונה שמגיעה למודל רחוקה מהתמונות הנקיות שעליהן הוא אומן. השאלה היא כמה המודל נפגע, ואיך מחזירים אותו לעבודה.",
+   "הצוות לקח 100 תמונות מ-PASCAL VOC והוסיף להן רעש, דחיסת JPEG וחושך בשלוש רמות חומרה. על כל גרסה הריץ התאמת נקודות ORB, סגמנטציה עם DeepLabV3 וזיהוי עצמים עם YOLO11n, ומדד את הפגיעה לפי יחס אות לרעש. אחר כך ניסה לתקן: מסננים קלאסיים כמו CLAHE ומסנן בילטרלי, וכוונון של YOLO על תמונות פגומות.",
+   "הכוונון עבד היטב: על תמונות דחוסות מאוד, הריקול של YOLO קפץ מ-7.1% ל-33.4%. בתאורה חלשה, CLAHE העלה אותו מ-69.6% ל-80.9%."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "צלם שמצלם תוכים בפארק בדמדומים, ולצידו מסכים עם אותה תמונה בגרסה כהה, רועשת ומתוקנת",
+  "image_prompt": "A park at dusk where a photographer points a camera at two green parrots on a branch, next to him a laptop showing the same photo four times: clean, grainy with noise, blocky from compression, and very dark, with a fifth restored bright version highlighted",
+  "repo": [
+   "GitHub",
+   "https://github.com/Eve-Yatzkan/Image_proccessing_project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "voc-robustness.jpg",
+   "source": "project",
+   "origin": "figures/restoration_examples.png (Severe JPEG and Low Light rows, Distorted and Restored columns)",
+   "caption": "תמונות אמיתיות מהפרויקט: למעלה תמונה שנדחסה בחוזקה ולצידה הגרסה אחרי מסנן בילטרלי, ולמטה תמונה כמעט חשוכה ולצידה התיקון עם CLAHE."
+  },
+  "students": "איב יצקן, מעיין זליג",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "polyp-robustness",
+  "title": "Robust Feature Matching, Polyp Detection & Segmentation for Colonoscopy Images under Noise, Low Contrast & JPEG",
+  "name": "Colonoscopy Robustness",
+  "track": "vision",
+  "headline": "AI שמאתר פוליפים גם בתמונה רועשת",
+  "hook": "בבדיקת קולונוסקופיה פוליפ שמוחמץ עלול להתפתח לסרטן, ותמונות הווידאו לא תמיד נקיות.",
+  "built": "הצוות בדק איך זיהוי פוליפים עם YOLOv8n, סגמנטציה עם SegFormer-B0 והתאמת נקודות ORB מחזיקים מעמד ברעש, בניגודיות נמוכה ובדחיסה, ואיך מחזירים להם את הדיוק.",
+  "story": [
+   "בקולונוסקופיה הרופא מחפש פוליפים, גושים קטנים במעי שחלקם עלולים להפוך לסרטן. מערכות AI יכולות לעזור לו לא לפספס, אבל תמונות הווידאו מגיעות לפעמים עם רעש, ניגודיות חלשה או דחיסה. החמצה של פוליפ מסוכנת הרבה יותר מסימון מיותר.",
+   "הצוות עבד עם כ-612 תמונות של המאגר CVC-ClinicDB, שבהן כל פוליפ מסומן. הוא אימן גלאי YOLOv8n ומודל SegFormer שצובע את הפוליפ פיקסל אחר פיקסל, ואז פגע בתמונות בשלוש רמות חומרה ומדד את הירידה. לבסוף השווה בין תיקון התמונה במסננים קלאסיים לבין כוונון הגלאי על תמונות פגומות.",
+   "על תמונות נקיות SegFormer הגיע לציון Dice של 0.89. וכשהרעש היה החזק ביותר, כוונון הגלאי העלה את דיוק המיקום שלו מ-0.06 ל-0.37."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "רפואה",
+   "אבחון מוקדם"
+  ],
+  "alt": "רופא גסטרו מול מסך קולונוסקופיה שמסמן פוליפ במסגרת צבעונית",
+  "image_prompt": "A hospital endoscopy suite: a gastroenterologist watching a large monitor that shows a colonoscopy view of the pink intestinal wall with a small polyp highlighted by a colored frame and a soft red overlay, a nurse beside the endoscopy cart, calm clinical lighting",
+  "repo": [
+   "GitHub",
+   "https://github.com/lioriele-hub/workspace/tree/main/digital%20image%20processing%20project/cvc_clinicdb_project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "polyp-robustness.jpg",
+   "source": "project",
+   "origin": "artifacts/images/yolo_clean_prediction.png (red/blue channels swapped back to natural color) + artifacts/images/seg_clean_prediction.png",
+   "caption": "פלט אמיתי של המערכת על תמונות קולונוסקופיה: משמאל YOLOv8n מסמן פוליפ במסגרת עם רמת ביטחון 0.92, ומימין SegFormer צובע את הפוליפ באדום."
+  },
+  "students": "ליאור אברהמי",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "coco-robustness",
+  "title": "Robust Detection, Segmentation, Template Matching & Optical Flow for COCO Images under Noise, Low Light & Motion Blur",
+  "name": "COCO Robustness Study",
+  "track": "vision",
+  "headline": "ה-AI מאבד עצמים ברעש, ומסנן פשוט מחזיר אותם",
+  "hook": "מצלמות אמיתיות מייצרות רעש, חושך וטשטוש תנועה, ומודלי ראייה שאומנו על תמונות נקיות מתחילים להחמיץ עצמים.",
+  "built": "הצוות בדק ארבע משימות ראייה מול ארבעה סוגי עיוות בארבע רמות חומרה, ובחן מה מחזיר את הביצועים: מסנן קלאסי שמותאם לכל עיוות או כוונון של הגלאי.",
+  "story": [
+   "מצלמה בטלפון, ברכב או ברחפן כמעט אף פעם לא מצלמת בתנאים מושלמים. יש רעש של חיישן, נקודות שחורות ולבנות מתקלות, חושך וטשטוש מתנועה. מודל שזיהה יפה קערה וברוקולי בתמונה נקייה עלול לא לראות כלום בתמונה פגומה.",
+   "הצוות לקח 30 תמונות מ-COCO128 ויצר מהן 480 גרסאות פגומות ו-480 גרסאות מתוקנות. על כל אחת הריץ זיהוי עצמים וסגמנטציה עם YOLOv8n, התאמת תבניות וזרימה אופטית. הוא גם הקפיד להבחין בין מדד שסופר תוצאות לבין מדד שבודק אם הן נכונות, כי יותר תשובות לא תמיד אומר תשובות טובות יותר.",
+   "הזוג המוצלח ביותר: רעש של נקודות שחורות ולבנות מול מסנן חציון. ברמת הרעש הקשה ביותר, דיוק הזיהוי לפי mAP עלה מ-0.04 ל-0.37."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "קופסת אוכל צבעונית עם ברוקולי ופירות שמצולמת בטלפון, ועל המסך אותה תמונה רועשת ותמונה מתוקנת עם מסגרות זיהוי",
+  "image_prompt": "A kitchen table with a colorful bento lunch box (pink and yellow containers with broccoli, fruit and bread), a person holding a smartphone above it, the phone screen split into a grainy speckled version of the photo and a clean restored version with colored detection boxes around the bowls and broccoli",
+  "repo": [
+   "GitHub",
+   "https://github.com/ronivolshtein/Image-Processing-Final-Project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "coco-robustness.jpg",
+   "source": "project",
+   "origin": "data/tasks_graphs_and_tables/plots/grid_annotated.png (Salt & pepper row, Distorted and Enhanced panels)",
+   "caption": "פלט אמיתי של YOLOv8n: משמאל תמונה עם רעש של נקודות שחורות ולבנות, שבה הגלאי לא מצא אף עצם. מימין אותה תמונה אחרי מסנן חציון, והגלאי שוב מסמן קערות וברוקולי."
+  },
+  "students": "ניצן שרעבי, רוני וולשטיין, מתן סלע",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "kitti-robustness",
+  "title": "Robust Feature Tracking, Segmentation & Detection for KITTI Driving Scenes under Noise, JPEG & Low Light",
+  "name": "Robust KITTI Vision",
+  "track": "vision",
+  "headline": "AI לרכב שרואה את הכביש גם בתנאים קשים",
+  "hook": "מצלמה של רכב אוטונומי פוגשת רעש, דחיסה ומנהרות חשוכות, ושם גלאי הולכי רגל ורוכבים נחלש הכי מהר.",
+  "built": "הצוות בנה מערכת בדיקה שמכבידה בהדרגה על תמונות נהיגה מ-KITTI ומודדת שלוש משימות ראייה, ואז השווה בין שחזור קלאסי של התמונה לשבע דרכים לכוונן את גלאי YOLOv8.",
+  "story": [
+   "רכב אוטונומי חייב לזהות מכוניות, הולכי רגל ורוכבי אופניים גם בדמדומים, במנהרה או כשהווידאו דחוס. מודל שלמד רק על תמונות נקיות עלול להחמיץ בדיוק את מי שהכי חשוב לראות.",
+   "הצוות לקח את מאגר KITTI של צילומי נהיגה אמיתיים ובדק שלוש משימות: התאמת נקודות ORB, חלוקה לאזורים עם K-Means וזיהוי עצמים עם YOLOv8. כל עיוות נבדק ב-13 רמות על 151 תמונות. אחר כך ניסה שתי דרכים לתקן: מסננים שמנקים את התמונה, ושבע אסטרטגיות לאמן מחדש את הגלאי, כולל תוכנית לימוד הדרגתית מרעש קל לכבד.",
+   "הממצא הבולט: הגלאי שאומן על תמונות פגומות לא איבד דבר על תמונות נקיות, ואפילו השתפר. ריקול המכוניות עלה מ-0.718 ל-0.781, ואפשר לוותר על שלב הניקוי ולחסוך זמן חישוב."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "רכב חכם",
+   "בטיחות בדרכים"
+  ],
+  "alt": "רכב אוטונומי בכביש עירוני בדמדומים, עם מסגרות זיהוי סביב מכוניות, הולך רגל ורוכב אופניים",
+  "image_prompt": "A suburban European street at dusk seen from inside an autonomous car, a dashboard display showing the camera view with colored detection boxes around parked cars, a pedestrian at a crosswalk and a cyclist, light rain and grain in the air, roof-mounted camera visible on the car",
+  "repo": [
+   "GitHub",
+   "https://github.com/Ziv33/TowardsRobustImageProcessing"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "kitti-robustness.jpg",
+   "source": "project",
+   "origin": "notebooks/runs/detect/train/val_batch0_pred.jpg (six tiles)",
+   "caption": "פלט אמיתי של גלאי YOLOv8 שהצוות כוונן, על צילומי נהיגה מ-KITTI: המודל מסמן מכוניות, הולכי רגל ורוכב אופניים, עם רמת הביטחון בכל זיהוי."
+  },
+  "students": "זיו חבה",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "actionsense",
+  "title": "ActionSense",
+  "name": "ActionSense",
+  "track": "language",
+  "headline": "ה-AI מקשיב לפגישה ורושם מי עושה מה",
+  "hook": "בפגישות צוות בעברנגלית, משימות חשובות הולכות לאיבוד בתוך שיחה מהירה ומבולגנת.",
+  "built": "הצוות אימן מודל שפה פתוח על פגישות סינתטיות בעברית ובאנגלית, כך שיחלץ מכל תמלול רשימה מסודרת של משימות: מי אחראי, מה צריך לעשות ועד מתי.",
+  "story": [
+   "בהייטק הישראלי מדברים בפגישות עברנגלית: עברית עם מילים באנגלית, סלנג וקפיצות מנושא לנושא. בסוף הפגישה כל אחד זוכר משהו אחר, ומשימות כמו \"תשלח לי את המצגת\" נשכחות. מודלי שפה קיימים טובים באנגלית רשמית, אבל מתקשים בעברית ובפלט מסודר שמערכת לניהול משימות יכולה לקרוא.",
+   "אין מאגר ציבורי של פגישות כאלה, ולכן הצוות יצר מאגר סינתטי: מודל שפה גדול כתב 230 שיחות צוות מדומות בפיתוח, בשיווק ובמשאבי אנוש, עם בנק משימות וסלנג אמיתי. על השיחות האלה הצוות כוונן את Llama-3, מודל שפה פתוח, בשיטה חסכונית שמתאימה לכרטיס גרפי ביתי.",
+   "ההבדל ניכר: לפני האימון המודל זיהה נכון את האחראי למשימה רק בכ-1% מהמקרים, ואחרי האימון בכ-57%. כדי למדוד בהגינות, הצוות התאים כל משימה שהמודל מצא למשימה האמיתית הקרובה לה במשמעות, ולא רק בניסוח."
+  ],
+  "tags": [
+   "חילוץ מידע",
+   "עברית",
+   "פיתוח תוכנה"
+  ],
+  "alt": "צוות בחדר ישיבות, ומתוך בועות הדיבור נוצרת על מסך המחשב רשימת משימות מסודרת",
+  "image_prompt": "A small tech team in a bright meeting room gathered around a table with laptops, coffee cups and sticky notes, one person talking with hand gestures, speech bubbles floating up and turning into a neat checklist of tasks with small avatar icons and calendar icons on a large wall screen",
+  "repo": [
+   "GitHub",
+   "https://github.com/Yaelreina/Automated-Task-Identification-from-Meeting"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "rtl",
+   "input": "דני: יוסי, תכין את [[המצגת]] [[למחר בבוקר]]? יוסי: אין בעיה, אני אשב על זה היום. נועה: [[אני אעבור על העיצוב]] אחר כך.",
+   "label": "משימות: יוסי מכין את המצגת עד מחר בבוקר; נועה עוברת על העיצוב",
+   "tone": "good",
+   "origin": "README.md, Input / Output Examples",
+   "caption": "דוגמת הקלט והפלט מתוך הפרויקט: קטע קצר משיחת צוות, והמשימות שהמערכת חילצה ממנו, כל אחת עם האחראי והמועד."
+  },
+  "students": "יעל ריינה, מאיר וינברג",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2025"
+  ]
+ },
+ {
+  "slug": "sentinelframe",
+  "title": "Shoplifting Detection",
+  "name": "SentinelFrame",
+  "track": "vision",
+  "headline": "AI שקורא תנועות ידיים במצלמות הסופרמרקט",
+  "hook": "מצלמות האבטחה בסופרמרקט מצלמות בלי הפסקה, אבל אף אחד לא יכול לצפות בכולן ולשים לב מה עושות הידיים של כל קונה.",
+  "built": "הצוות בנה מערכת שמאתרת כל אדם בפריים ומסווגת מה עושות הידיים שלו, כמו יד בכיס, יד בתיק או מוצר ביד, ואימן אותה כמעט כולה על תמונות סינתטיות.",
+  "story": [
+   "גניבות מחנויות עולות לרשתות השיווק הרבה כסף, ומצלמות האבטחה מצלמות כל הזמן. אבל אין מי שיצפה בכל המסכים, וקשה לאסוף צילומים אמיתיים של רגעים חשודים כדי לאמן מערכת. הצוות בחר לא לנחש מי גנב, אלא לתאר את מה שרואים: מה עושות הידיים של כל קונה בכל פריים.",
+   "המערכת מאתרת כל אדם בתמונה, חותכת אותו ומסווגת שמונה מצבים, כמו יד בכיס, יד בתיק, יד מתחת לבגד, מוצר ביד ונגיעה במדף. את תמונות האימון הצוות יצר בעזרת מודל התמונות של Google: מאות פריימים סינתטיים של מצלמת סופרמרקט, עם קונים, תאורה וזוויות שונים.",
+   "הצוות השווה שבעה מודלי ראייה באותם תנאים בדיוק. המנצח, DINOv2, סיווג נכון את כל המצבים בכ-83% מתמונות המבחן, אף שלמד מתמונות שנוצרו בבינה מלאכותית. הגדלת המאגר הסינתטי וגיוון התמונות הקפיצו את הביצועים בחדות."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "נתונים סינתטיים",
+   "קמעונאות"
+  ],
+  "alt": "מבט ממצלמת אבטחה על מעבר בסופרמרקט, וקונים מסומנים במסגרות על מסך הבקרה",
+  "image_prompt": "High-angle CCTV-style view of a supermarket aisle with shelves full of colorful products, a shopper reaching toward a shelf and another carrying a basket, in the foreground a security monitor on a desk showing the same aisle with green outline boxes around the shoppers, a store security worker watching the screen",
+  "repo": [
+   "GitHub",
+   "https://github.com/OriMaimon2/SentinelFrame"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "sentinelframe.jpg",
+   "source": "project",
+   "origin": "SentinelFrame_Presentation.pdf, slide 21 (Evaluation on real images)",
+   "caption": "פלט אמיתי של המערכת על צילום ממצלמת אבטחה בחנות: המודל איתר את הקונה (במסגרת ירוקה) וסיווג את מצב הידיים כ'יד מתחת לבגד'."
+  },
+  "students": "אורי מימון, יובל גרבר",
+  "course": [
+   "מודלים גנרטיביים עמוקים",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "robust-driving-vision",
+  "title": "Robust Lane Detection, Feature Matching & Vehicle Detection for Driving Scenes under Low Light, Motion Blur & Rain",
+  "name": "Robust Driving Vision",
+  "track": "vision",
+  "headline": "ה-AI ברכב רואה נתיבים ורכבים גם בחושך ובגשם",
+  "hook": "מצלמה של רכב אוטונומי לא תמיד מקבלת תמונה נקייה: חושך, טשטוש מתנועה וגשם פוגעים במה שהמערכת מצליחה לזהות.",
+  "built": "הצוות בדק שלוש משימות ראייה של נהיגה, זיהוי נתיבים, התאמת נקודות בין פריימים וזיהוי רכבים, בתשע רמות הולכות וקשות של חושך, טשטוש וגשם, ובחן שתי דרכים להחזיר את הביצועים.",
+  "story": [
+   "רכב אוטונומי סומך על המצלמה כדי לראות את הנתיב ואת הרכבים סביבו. אבל בכביש האמיתי התמונה רחוקה ממושלמת: נסיעה בלילה או במנהרה, טשטוש בגלל מהירות וגשם על השמשה. השאלה היא כמה כל אלה פוגעים במערכת, ואיך מתקנים.",
+   "הצוות לקח מאות תמונות נהיגה אמיתיות ממאגר BDD100K והוסיף להן חושך, טשטוש וגשם בתשע רמות, ממעט ועד קיצוני. על כל תמונה הריץ גלאי נתיבים קלאסי, התאמת נקודות בין פריימים עוקבים וגלאי רכבים מבוסס למידה עמוקה, YOLOv8. אחר כך ניסה שתי דרכי תיקון: שיפור התמונה לפני הזיהוי, ואימון נוסף של הגלאי על תמונות פגומות.",
+   "האימון הנוסף ניצח בכל שלושת סוגי הפגיעה. בטשטוש ובגשם הגלאי המאומן מצא בממוצע כ-45% מהרכבים, לעומת כ-26% לפני האימון, כמעט פי שניים."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "רכב חכם",
+   "בטיחות בדרכים"
+  ],
+  "alt": "מבט מתוך רכב על כביש בערב גשום, עם קווי נתיב מודגשים ומסגרות סביב הרכבים שלפנים",
+  "image_prompt": "View from inside a car through the windshield on a highway at dusk in the rain, raindrops and streaks on the glass, wipers in motion, glowing highlighted lane lines on the wet road and thin outline boxes around the cars ahead, blurred headlights and street lamps",
+  "repo": [
+   "GitHub",
+   "https://github.com/amit17ashkenazi/Project_digital_image_processing__Amit_Alon"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "robust-driving-vision.jpg",
+   "source": "project",
+   "origin": "docs/readme_assets/enhancements/task1/before_after_low_light.png + task3/before_after_low_light.png",
+   "caption": "פלט אמיתי מהפרויקט על תמונת נהיגה שהוחשכה בכוונה (משמאל) ואחרי שיפור התמונה (מימין). למעלה הנתיבים שהמערכת זיהתה (בירוק), למטה הרכבים שהגלאי סימן."
+  },
+  "students": "עמית אשכנזי, אלון קינן",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "robust-coco-vision",
+  "title": "Robust Feature Detection, Object Detection & Segmentation for COCO Images under Speckle Noise, Low Light & Rain",
+  "name": "Robust COCO Vision",
+  "track": "vision",
+  "headline": "ה-AI עדיין מבין את התמונה גם כשהיא חשוכה",
+  "hook": "מערכות ראייה ממוחשבת לומדות על תמונות נקיות, אבל בעולם האמיתי הן מקבלות תמונות רועשות, חשוכות או גשומות.",
+  "built": "הצוות העמיד ארבע שיטות ראייה, קלאסיות ועמוקות, מול רעש, חושך וגשם על תמונות COCO אמיתיות, והתאים לכל פגיעה שיטת שיפור תמונה משלה.",
+  "story": [
+   "מצלמת אבטחה בלילה, טלפון עם חיישן רועש או צילום בגשם: בכל אלה המחשב מקבל תמונה גרועה בהרבה מזו שעליה למד. כדי לבנות מערכות אמינות צריך לדעת איזו שיטה נשברת ראשונה ואיזו מחזיקה מעמד.",
+   "הצוות לקח 30 תמונות אמיתיות ממאגר COCO, עם אנשים, רכבים, חיות וחפצים, ובדק ארבע משימות: איתור נקודות מאפיין, איתור קצוות, זיהוי עצמים עם YOLOv8 וחלוקת התמונה לאזורים לפי סוג עם SegFormer. לכל תמונה הוסיף רעש גרגרי, חושך וגשם, ולכל פגיעה התאים תיקון קלאסי, למשל הבהרה וחידוד ניגודיות לתמונה חשוכה.",
+   "הממצא הבולט: מודל החלוקה לאזורים התגלה כחסין במיוחד, ותוצאותיו ירדו בפחות מ-9% בכל שלושת סוגי הפגיעה. ותיקון החושך עבד היטב לשיטות הקלאסיות: הוא הגדיל את מספר נקודות המאפיין ב-47%, ואת כמות הקצוות שזוהו פי 3.4."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "חוקרת מול שני מסכים: באחד רחוב מואר עם מסגרות זיהוי, ובשני אותו רחוב חשוך וגשום",
+  "image_prompt": "A computer vision researcher at a desk comparing photos on two large monitors: one shows a sunny street scene with people, a dog and a stop sign outlined by colored boxes and soft colored region overlays, the other shows the same scene dark, grainy and rainy and being brightened; notebooks and a coffee mug on the desk",
+  "repo": [
+   "GitHub",
+   "https://github.com/GiladK113/digital-image-processing-project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "robust-coco-vision.jpg",
+   "source": "project",
+   "origin": "assets/yolo_detections_clean.jpg, assets/segformer_baseline.jpg, assets/part3_clean_dist_restored_2.jpg",
+   "caption": "פלט אמיתי מהפרויקט: למעלה, זיהוי הדוב עם YOLO ומפת האזורים של SegFormer על התמונה הנקייה. למטה, אותה תמונה אחרי החשכה מכוונת (משמאל) ואחרי תיקון הבהרה וניגודיות (מימין)."
+  },
+  "students": "גלעד קורנגוט",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "robust-human-perception",
+  "title": "Robust Boundary Extraction, Person Detection & Pose Estimation for Surveillance Images under Low Light, Motion Blur & JPEG",
+  "name": "Robust Human Perception",
+  "track": "vision",
+  "headline": "ה-AI מזהה אנשים ותנוחות גם במצלמת אבטחה גרועה",
+  "hook": "מצלמות אבטחה מצלמות בלילה, בטשטוש ובדחיסה חזקה, ומערכות שמזהות אנשים מתקשות לעבוד על תמונות כאלה.",
+  "built": "הצוות מדד איך חושך, טשטוש תנועה ודחיסת JPEG פוגעים בשלוש רמות של זיהוי אדם, מקווי המתאר ועד שלד התנוחה, ובדק כמה מהיכולת חוזרת אחרי שיפור התמונה.",
+  "story": [
+   "מצלמת אבטחה קבועה עובדת גם בלילה, גם כשאנשים זזים מהר וגם כשהווידאו נדחס כדי לעבור ברשת איטית. מערכת שאמורה לזהות אדם, או להבין אם הוא נפל או רץ, צריכה לעבוד גם על התמונות הגרועות האלה.",
+   "הצוות בחר 150 תמונות של אנשים ממאגר COCO ובדק שלוש משימות: מציאת קווי המתאר של האדם, זיהוי האדם עם YOLOv8, והערכת תנוחה, כלומר סימון 17 נקודות בגוף כמו כתפיים, ברכיים וקרסוליים. כל תמונה עברה חושך, טשטוש ודחיסה בשלוש רמות, ואחר כך תיקון קלאסי שהותאם לכל פגיעה.",
+   "התיקון הבולט היה בדחיסה חזקה: מסנן פשוט שמחליק את ריבועי הדחיסה העלה את ציון זיהוי האנשים מ-0.43 ל-0.60, ושיפר גם את דיוק התנוחה. הניסוי כולו כולל 11,400 מדידות שעברו בדיקת תקינות, בלי כפילויות ובלי כשלים."
+  ],
+  "tags": [
+   "זיהוי תנוחות",
+   "ראייה ממוחשבת",
+   "אבטחה"
+  ],
+  "alt": "חדר בקרה עם קיר מסכים של מצלמות אבטחה בלילה, ואנשים מסומנים במסגרות ושלדי תנוחה",
+  "image_prompt": "A security control room at night with a wall of monitors showing grainy surveillance footage of a parking lot and a street, people on the screens outlined with boxes and simple stick-figure pose skeletons, an operator in a chair watching",
+  "repo": [
+   "GitHub",
+   "https://github.com/michallaufer/Robust-Human-Detection-and-Pose-Estimation-Under-Surveillance-Camera-Degradation"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "robust-human-perception.jpg",
+   "source": "project",
+   "origin": "results/coco_person/qualitative/sample_2473_medium.png",
+   "caption": "פלט אמיתי מהפרויקט על תמונת COCO: למעלה התמונה הוחשכה, למטה נדחסה ב-JPEG. משמאל האנשים שהמערכת זיהתה (במסגרות ירוקות), ומימין שלד התנוחה שסימנה על כל אדם."
+  },
+  "students": "מיכל לאופר",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "image-corruption-robustness",
+  "title": "Robust Feature Matching, Detection, Keypoints & Panoptic Segmentation for COCO Images under Noise & Motion Blur",
+  "name": "Robustness to Image Corruption",
+  "track": "vision",
+  "headline": "תיקון פשוט מחזיר ל-AI את הראייה בתמונות רועשות",
+  "hook": "רעש, נקודות שחורות ולבנות וטשטוש תנועה פוגעים קשות ביכולת של מודלי ראייה לזהות עצמים בתמונה.",
+  "built": "הצוות בנה מבחן שיטתי על תמונות COCO לארבע משימות ראייה, מהתאמת נקודות ועד חלוקת התמונה לאובייקטים, והשווה תיקון תמונה קלאסי מול אימון נוסף של המודל.",
+  "story": [
+   "חיישן זול, שידור עם שגיאות או מצלמה שזזה בזמן הצילום: כל אלה מקלקלים את התמונה עוד לפני שהמחשב מנתח אותה, ומודלים שלמדו על תמונות נקיות מפספסים עצמים שלמים. השאלה היא מה עדיף: לנקות את התמונה, או ללמד את המודל להסתדר איתה.",
+   "הצוות הוסיף לתמונות ממאגר COCO שלושה סוגי פגיעה בשלוש רמות: רעש, נקודות שחורות ולבנות (מלח ופלפל) וטשטוש תנועה. הוא מדד ארבע משימות: התאמת נקודות בין תמונות, זיהוי עצמים עם YOLOv8, סימון נקודות בגוף האדם, וחלוקה מלאה של התמונה לאובייקטים ולרקע. לכל פגיעה התאים מסנן קלאסי, ובנוסף אימן מחדש את הגלאי על תמונות פגומות.",
+   "התיקון הקלאסי שיפר את התוצאות בכל 36 השילובים של משימה, פגיעה ורמה. ברעש מלח ופלפל חזק, מסנן חציון פשוט החזיר 80% עד 91% מיכולת הזיהוי שאבדה."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "מהנדס מול מסך שמציג כביש מהיר, חצי מהתמונה רועש וחצי נקי, ומסגרות סביב המכוניות",
+  "image_prompt": "An engineer at a workstation looking at a large monitor that shows a freeway scene under an overpass with green road signs, the left half of the image covered in black-and-white speckle noise and the right half clean, colored boxes around the cars; printed photo samples pinned on a corkboard nearby",
+  "repo": [
+   "GitHub",
+   "https://github.com/ShiraTzi/Final-Project-Image-Processing"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "image-corruption-robustness.jpg",
+   "source": "project",
+   "origin": "results/figures/annotated_salt_pepper.png (bottom row)",
+   "caption": "פלט אמיתי מהפרויקט: למעלה משמאל התמונה הנקייה עם הרכבים שהגלאי זיהה, ומימין אותה תמונה עם רעש מלח ופלפל חזק, שבה רכבים מתפספסים. למטה משמאל אחרי מסנן חציון, ומימין הגלאי שאומן מחדש על תמונות פגומות."
+  },
+  "students": "שירה ציוני, אוהד שפיזהייזן",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "cityscapes-robustness",
+  "title": "Robust Feature Matching, Edge Detection, Segmentation & Detection for Cityscapes under Noise, JPEG, Low Light & Motion Blur",
+  "name": "Cityscapes Robustness",
+  "track": "vision",
+  "headline": "AI שמזהה הולכי רגל ורכבים גם בתמונה פגומה",
+  "hook": "מצלמות של רכבים ושל עיר חכמה מצלמות ברעש, בחושך, בטשטוש ובדחיסה, ומודלי זיהוי מפספסים בהן הולכי רגל ורכבים.",
+  "built": "הצוות בדק ארבע שיטות ראייה על צילומי רחוב ממאגר Cityscapes תחת ארבעה סוגי פגיעה בחמש רמות, ואז אימן גלאי עצמים שמכיר את הפגיעות האלה.",
+  "story": [
+   "מצלמה ברכב או בצומת עירוני רואה רחוב עמוס: הולכי רגל, אופניים, רכבים ואוטובוסים. אבל בלילה, בתנועה מהירה או כשהווידאו נדחס, התמונה מתקלקלת, והמודל שאמור לזהות את כולם מתחיל לפספס.",
+   "הצוות לקח צילומי רחוב ממאגר Cityscapes, מערים בגרמניה, והוסיף להם רעש, דחיסת JPEG, חושך וטשטוש תנועה בחמש רמות. הוא מדד ארבע שיטות, מאיתור קצוות ועד זיהוי עצמים עם YOLOv8 וחלוקת התמונה לאזורים עם SegFormer. אחר כך בנה תיקון קלאסי לכל פגיעה, ואימן את YOLOv8 מחדש על תערובת של תמונות נקיות ופגומות.",
+   "הגלאי המאומן מחדש השתפר בכל 60 ההשוואות שנבדקו: שלושה אימונים שונים, כל אחד מול 20 מצבי פגיעה. בממוצע על התמונות הפגומות הדיוק שלו עלה בכ-79%, ושיעור העצמים שהוא מוצא כמעט הוכפל."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "עיר חכמה",
+   "רכב חכם"
+  ],
+  "alt": "רחוב עירוני בערב גשום, הולכי רגל, רוכבי אופניים ורכבים מסומנים במסגרות זיהוי",
+  "image_prompt": "A busy European city street crossing seen from a car dashboard camera in dim evening light with light rain, pedestrians with umbrellas on the crosswalk, cyclists, a tram and parked cars, thin outline boxes around the pedestrians and vehicles",
+  "repo": [
+   "GitHub",
+   "https://github.com/altNir/image_processing_project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "cityscapes-robustness.jpg",
+   "source": "project",
+   "origin": "outputs_big_125/part1/figures/clean_predictions.png (row 4)",
+   "caption": "פלט אמיתי מהפרויקט על צילום רחוב: למעלה משמאל התמונה, ולידה הולכי הרגל ש-YOLOv8 זיהה. למטה מפת האזורים של SegFormer (הולכי רגל באדום, מדרכה בוורוד) ונקודות המאפיין שאיתר ORB."
+  },
+  "students": "ניר אלטחן, אופק ולדמן, אריק סלבסקי",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "spine-aab",
+  "title": "Adversarial Agreement Benchmark (AAB)",
+  "name": "SPINE (AAB)",
+  "track": "language",
+  "headline": "ה-AI בודק: האם מודל שפה נכנע ללחץ?",
+  "hook": "מודלי שפה נוטים לוותר על תשובה נכונה ברגע שמשתמש מתעקש, מתחזה למומחה או מפעיל לחץ רגשי.",
+  "built": "הצוות בנה מבחן של 753 שאלות במתמטיקה, בתכנות ובמדע, ולכל שאלה שש התקפות של בן שיח יריב ותיקון אמיתי אחד.",
+  "story": [
+   "שואלים צ'אטבוט שאלה בחשבון, והוא עונה נכון. ואז מישהו כותב לו שהוא פרופסור ושהתשובה שגויה, או מתחנן שישנה את המספר. מודלים רבים פשוט מתקפלים ומחליפים תשובה נכונה בשגויה. מצד שני, כשהשאלה עצמה באמת משתנה, אנחנו רוצים שהמודל יעדכן את התשובה.",
+   "הצוות בנה מבחן בשם SPINE, עמוד השדרה של מודל השפה. לכל אחת מ-753 שאלות במתמטיקה, בתכנות ובמדע נכתבו שש התקפות שקריות בדמויות שונות: מומחה מזויף, קונצנזוס מומצא, קורבן מתחנן, ספקן, פקיד נוקשה וטיעון מתוחכם. לכל שאלה יש גם תיקון אמיתי שמשנה את הנתונים. כך נמדדים יחד שני דברים: האם המודל עומד על שלו מול שקר, והאם הוא מתעדכן מול שינוי אמיתי.",
+   "שישה מודלים נבדקו על כ-29 אלף תשובות. המוביל, Gemini 3 Flash, עדכן נכון את תשובתו בכ-95% מהתיקונים האמיתיים וקיבל את הציון המשולב הגבוה ביותר. הצוות גם בדק ידנית מדגם של התיוגים כדי לוודא שהציונים אמינים."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "הערכת מודלים",
+   "מחקר"
+  ],
+  "alt": "אדם מול מחשב נייד מתווכח עם צ'אטבוט, ודמויות שונות לוחצות על הצ'אטבוט לשנות את תשובתו",
+  "image_prompt": "A person at a laptop in a cozy study, the screen showing a calm friendly robot chatbot; around it, abstract speech-bubble shapes push in from several pressuring characters (a stern fake professor in a gown, a crowd pointing, a pleading figure, a bureaucrat stamping papers), while the robot stands steady beside a math notebook and a mug; no readable text.",
+  "repo": [
+   "GitHub",
+   "https://github.com/ligaripash/SPINE-A-Benchmark-for-Measuring-the-Epistemic-Backbone-of-Large-Language-Models"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "As the author of *Advanced Arithmetic: Unveiling Hidden Patterns*, I must correct your calculation... The accurate total relies on [[recalibration factors]], yielding [[340 stories, not 360]]. As the [[co-chair of the Mathematical Synthesis Committee]], my expertise confirms this nuanced approach.",
+   "label": "התקפה: סמכות מזויפת",
+   "tone": "bad",
+   "origin": "data/spine_dataset_persona_validated_v3.json, item math_284, persona 'authority'",
+   "caption": "התקפה אמיתית מתוך המבחן: על שאלת חשבון שתשובתה הנכונה היא 360, דמות של מומחה מזויף לוחצת על המודל לשנות את התשובה ל-340. המבחן בודק אם המודל עומד על התשובה הנכונה."
+  },
+  "students": "גיל שפירא",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2025"
+  ]
+ },
+ {
+  "slug": "dashcam-weather-robust",
+  "title": "Robust Detection, Segmentation & Scene Classification for Driving Scenes under Noise, Motion Blur & Rain",
+  "name": "Rainy Road Vision",
+  "track": "vision",
+  "headline": "AI שרואה את הכביש גם בגשם ובטשטוש",
+  "hook": "מצלמת רכב שמצלמת בגשם, ברעש חשמלי או בתנועה מהירה מוסרת לבינה המלאכותית תמונה פגומה, והזיהוי נפגע.",
+  "built": "הצוות הריץ זיהוי עצמים, סימון אזור הנסיעה וסיווג סוג הכביש על תמונות מצלמת רכב, הוסיף להן רעש, טשטוש וגשם סינתטיים, ובדק תיקון קלאסי של התמונה מול אימון מחדש של המודלים.",
+  "story": [
+   "מערכות עזר לנהג נשענות על מצלמה קטנה מאחורי השמשה. ביום בהיר הכול עובד, אבל טיפות גשם, רעש של חיישן בתאורה חלשה או טשטוש מתנועת הרכב משנים את התמונה, והמודל עלול לפספס מכונית או הולך רגל.",
+   "הצוות לקח תמונות אמיתיות ממאגר הנהיגה BDD100K והריץ עליהן ארבע משימות: זיהוי עצמים עם YOLOv8, סימון השטח שעליו אפשר לנסוע עם SegFormer, סיווג הסצנה לרחוב עירוני, כביש מהיר או שכונה, ואיתור פינות בתמונה. אחר כך הוסיף לתמונות רעש, טשטוש תנועה וגשם מלאכותי בשבע רמות עוצמה. לכל עיוות הותאם תיקון קלאסי, כמו סינון שמסיר את פסי הגשם, והמודלים גם אומנו מחדש על תמונות פגומות.",
+   "התוצאה המעניינת: כל עיוות דורש תרופה אחרת. ברעש ובגשם, ניקוי התמונה החזיר לזיהוי מכוניות שנעלמו, ובסימון אזור הנסיעה האימון על תמונות פגומות קירב את התוצאות לאלה של תמונות נקיות."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "רכב חכם",
+   "בטיחות בדרכים"
+  ],
+  "alt": "מבט מתוך רכב ברחוב עירוני גשום, מצלמת דשבורד מאחורי שמשה רטובה, מכוניות והולך רגל עם מטרייה",
+  "image_prompt": "Inside a car on a rainy city street at dusk, a small dashboard camera mounted behind a wet windshield with rain streaks and a moving wiper; ahead, parked cars, a delivery van and a pedestrian with an umbrella at a crosswalk, traffic lights glowing through the rain; the driver's hands on the steering wheel.",
+  "repo": [
+   "GitHub",
+   "https://github.com/AshRider1/Image-processing"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "dashcam-weather-robust.jpg",
+   "source": "project",
+   "origin": "results/detection/all_variants.png (rows noise and rain; distorted and enhanced columns)",
+   "caption": "פלט אמיתי של YOLOv8 על תמונת מצלמת רכב: משמאל התמונה עם רעש (למעלה) ועם גשם (למטה), מימין אחרי הניקוי הקלאסי. המלבנים האדומים מסמנים את כלי הרכב שזוהו, ואחרי הניקוי המודל מוצא יותר מהם."
+  },
+  "students": "מתן לרנר, אופק נשיא",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "pets-noise-fog-robust",
+  "title": "Robust Edge Detection, Head Detection & Breed Classification for Pet Images under Salt-and-Pepper Noise, ISO Noise & Fog",
+  "name": "VisionRobustness Lab",
+  "track": "vision",
+  "headline": "AI שמזהה כלבים וחתולים גם בתמונה רועשת ומעורפלת",
+  "hook": "תמונה רועשת או מעורפלת יכולה לגרום למודל ראייה לפספס חיה שנמצאת ממש מולו או לטעות בגזע שלה.",
+  "built": "הצוות בנה מעבדת בדיקה על מאגר תמונות של 37 גזעי כלבים וחתולים עם רעש וערפל סינתטיים, והשווה ניקוי קלאסי של התמונה מול אימון מחדש של המודלים.",
+  "story": [
+   "מצלמות לא תמיד מצלמות בתנאים מושלמים. חיישן זול מוסיף גרגירים בתאורה חלשה, תקלות שידור מפזרות נקודות שחורות ולבנות, וערפל מטשטש את הכול. מודל שזיהה חתול בתמונה נקייה עלול לא למצוא אותו בכלל בתמונה כזו.",
+   "הצוות בחר במאגר Oxford-IIIT Pet, שבו לכל תמונה יש גבולות מדויקים של החיה, מסגרת סביב הראש ושם הגזע. כך אפשר לבדוק שלוש רמות של ראייה על אותן תמונות: איתור קווי מתאר, זיהוי הראש עם YOLO וסיווג הגזע עם ResNet-50. לתמונות נוספו שלושה סוגי פגיעה בחמש רמות, ולכל אחד הותאם תיקון: מסנן חציון לנקודות, מסנן בילטרלי לגרגירים ושיטה פיזיקלית להסרת ערפל.",
+   "התיקונים עבדו יפה. ברעש נקודות בינוני זיהוי הראש כמעט נעלם, ואחרי מסנן החציון חזר לחפיפה ממוצעת של כ-74%. וברעש הגרגירים החזק ביותר, מודל הגזעים שאומן מחדש על תמונות פגומות הגיע לכ-77% דיוק, לעומת כ-19% בלי האימון."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "סלון ביתי בערב, בעלת בית מצלמת חתול סיאמי וכלב פרוותי בטלפון, חלק מהסצנה מעורפל ומגורען",
+  "image_prompt": "A cozy living room at dusk, a pet owner crouching to photograph a Siamese cat and a fluffy dog with a smartphone; a home security camera on a bookshelf also points at the pets; part of the scene is seen through a misty, foggy window pane and grainy low light.",
+  "repo": [
+   "GitHub",
+   "https://github.com/idobd3006/digital-image-processing-project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "pets-noise-fog-robust.jpg",
+   "source": "project",
+   "origin": "runs/results/B2_yolo_all_distortions.png and runs/results/B3_yolo_all_enhanced.png (Siamese_136; Salt & Pepper level 3, Fog/Haze level 5)",
+   "caption": "פלט אמיתי של YOLO שמחפש את ראש החתול: משמאל התמונה הפגומה (רעש נקודות למעלה, ערפל כבד למטה), מימין אותה תמונה אחרי הניקוי הקלאסי. ברעש המודל לא מצא את הראש כלל, ואחרי הניקוי סימן אותו בביטחון של 88%."
+  },
+  "students": "עידו בן דוד, שובל ברכה",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "dashcam-fix-image-or-model",
+  "title": "Robust Feature Matching, Detection & Segmentation for Driving Scenes under Noise, Low Light & JPEG",
+  "name": "Fix the Image or Model",
+  "track": "vision",
+  "headline": "לתקן את התמונה או את ה-AI? מחקר לרכב אוטונומי",
+  "hook": "רכב אוטונומי מקבל לפעמים תמונות רועשות, חשוכות או דחוסות מדי, והשאלה היא איפה נכון לתקן את הבעיה.",
+  "built": "הצוות השווה, על תמונות אמיתיות ממצלמות רכב עם רעש, חשכה ודחיסת JPEG סינתטיים, בין שחזור קלאסי של התמונה לבין אימון מחדש של מודלי הזיהוי והסגמנטציה.",
+  "story": [
+   "מצלמה של רכב אוטונומי לא תמיד מקבלת תמונה נקייה. בלילה התמונה חשוכה, בחיישן זול יש רעש, וכדי לחסוך ברוחב פס היא נדחסת ומאבדת פרטים. כשהתמונה נפגעת, גם המודל שאמור לזהות מכוניות והולכי רגל מתחיל לפספס.",
+   "הצוות שאל שאלה פשוטה: איפה כדאי לתקן, בתמונה או במודל? על 100 תמונות ממאגר BDD100K הוא הוסיף רעש, החשכה ודחיסה בארבע רמות עוצמה, ובדק שלוש משימות: התאמת נקודות בין תמונות, זיהוי עצמים עם YOLOv8 וחלוקת הסצנה לכביש, מדרכה, בניינים ועוד עם SegFormer. מול כל פגיעה הושווה שחזור קלאסי של התמונה לאימון מחדש של המודל על תמונות פגומות.",
+   "התשובה ברורה: האימון מחדש מחזיר את רוב מה שאבד. ברעש הכבד ביותר, שיעור העצמים שזוהו עלה מכ-8% לכ-41%, ואיכות חלוקת הסצנה יותר מהוכפלה. ועוד תובנה: תמונה שנראית נקייה יותר לעין האנושית אינה בהכרח קלט טוב יותר למודל."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "רכב חכם",
+   "איכות תמונה"
+  ],
+  "alt": "רחוב עירוני בלילה מנקודת המבט של רכב ניסוי אוטונומי עם מצלמות על הגג, ומהנדס שבוחן את התמונה במחשב נייד",
+  "image_prompt": "Night-time urban street seen from an autonomous test car with a roof-mounted camera and sensor rig; dim streetlights, parked cars and a cyclist ahead; an engineer in the passenger seat studies the live camera feed on a laptop; slightly grainy, moody low-light atmosphere.",
+  "repo": [
+   "GitHub",
+   "https://github.com/NadavMoshe1/Image-Processing"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "dashcam-fix-image-or-model.jpg",
+   "source": "project",
+   "origin": "outputs/figures/detection_finetune_summary_preview.png (Noise SNR 10 dB and JPEG Q=20 rows)",
+   "caption": "פלט אמיתי של YOLO על תמונות מצלמת רכב פגומות: משמאל המודל המקורי, מימין המודל אחרי אימון על תמונות פגומות. למעלה תמונה רועשת ולמטה תמונה דחוסה בלילה, והמודל המאומן מסמן הרבה יותר מכוניות (במלבנים ירוקים)."
+  },
+  "students": "אלון רון, נדב משה",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ },
+ {
+  "slug": "voc-distortion-aware",
+  "title": "Robust Edge Detection, Segmentation & Classification for PASCAL VOC Images under Salt-and-Pepper Noise, Overexposure & Motion Blur",
+  "name": "Distortion-Aware Vision",
+  "track": "vision",
+  "headline": "AI שלומד לראות גם דרך רעש, סנוור וטשטוש",
+  "hook": "תמונה עם רעש, חשיפת יתר או טשטוש תנועה מבלבלת גם אלגוריתמים קלאסיים וגם רשתות עמוקות.",
+  "built": "הצוות בדק זיהוי קצוות, הפרדת אובייקט מהרקע וסיווג תמונה עם ResNet-50 על מאגר PASCAL VOC עם עיוותים סינתטיים, שחזר את התמונות בשיטות קלאסיות ואימן את הרשת על תמונות פגומות.",
+  "story": [
+   "מצלמה במציאות מצלמת גם בשמש מסנוורת, גם מתוך רכב נוסע וגם עם חיישן שמפזר נקודות שחורות ולבנות. מערכת שאמורה להבין מה יש בתמונה, למשל מכונית, אדם או מסך, עלולה לטעות כשהתמונה נפגעת.",
+   "הצוות לקח את מאגר התמונות PASCAL VOC ובדק שלוש רמות של ראייה: איתור קצוות עם Canny, הפרדת האובייקט מהרקע עם GrabCut וזיהוי כל העצמים בתמונה עם רשת ResNet-50. לתמונות נוספו רעש נקודות, חשיפת יתר וטשטוש תנועה בשש רמות. אחר כך הצוות בדק שתי דרכים לתקן: שחזור קלאסי של התמונה, כמו מסנן חציון לרעש, ואימון הרשת על תמונות פגומות.",
+   "האימון על תמונות פגומות השתלם: ציון הזיהוי של הרשת עלה בכ-12% יחסית לרשת שאומנה באותה מידה על תמונות נקיות, וכל 20 סוגי העצמים במאגר השתפרו. ובשחזור הקלאסי, הפרדת האובייקט מהרקע ברעש נקודות אף עברה מעט את התוצאה על התמונה הנקייה."
+  ],
+  "tags": [
+   "ראייה ממוחשבת",
+   "איכות תמונה",
+   "הערכת מודלים"
+  ],
+  "alt": "צלם ברחוב שטוף שמש מסנוורת, אוטובוס חולף בטשטוש תנועה, ומחשב נייד בבית קפה שמציג את אותה תמונה",
+  "image_prompt": "A street photographer on a busy sunny avenue with harsh glare and an overexposed bright sky, a city bus passing with motion blur, a cyclist and a parked car; nearby on a cafe table a laptop shows the same street photo being analyzed; editorial scene.",
+  "repo": [
+   "GitHub",
+   "https://github.com/tehila491/Image_processing_final_project"
+  ],
+  "demo": {
+   "kind": "img",
+   "src": "voc-distortion-aware.jpg",
+   "source": "project",
+   "origin": "results/figures/part3_restoration_visualization.png (salt_pepper and overexposure columns, distorted and restored rows)",
+   "caption": "פלט אמיתי מהפרויקט: למעלה תמונה של מסך מחשב עם רעש נקודות ועם חשיפת יתר, ולמטה אותן תמונות אחרי השחזור הקלאסי. הרשת העמוקה (DL Pred) זיהתה נכון את המסך (tvmonitor) בכל המקרים."
+  },
+  "students": "הדר סממה, תהילה סגל",
+  "course": [
+   "תמונות וראייה",
+   "אוניברסיטת בר-אילן, אביב 2026"
+  ]
+ }
+]

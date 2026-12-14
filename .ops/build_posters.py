@@ -1729,7 +1729,7 @@ TEMPLATE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <a class="poster__close" href="./{gallery}" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
   <script>
   (function () {{
     if (window.top !== window) return;
@@ -1767,7 +1767,7 @@ def build(p):
         body = '<div class="poster__story">' + "".join("<p>" + html.escape(x) + "</p>" for x in STORIES[p["slug"]]) + "</div>"
     else:
         body = '<p class="poster__hook">' + esc["hook"] + '</p>\n      <p class="poster__built"><strong>מה הם בנו:</strong> ' + esc["built"] + "</p>"
-    return TEMPLATE.format(tags=tags, repo_html=repo_html, body=body, demo=demo_html(p["slug"]), accent=track["accent"], soft=track["soft"], deep=track["deep"],
+    return TEMPLATE.format(tags=tags, repo_html=repo_html, body=body, demo=demo_html(p["slug"]), gallery=("biu.html" if p["where"].startswith("אוניברסיטת בר-אילן") else "index.html"), accent=track["accent"], soft=track["soft"], deep=track["deep"],
                            course_href=track["course_href"], **esc)
 
 
@@ -2595,6 +2595,19 @@ REPOS.update({
 })
 
 # Gallery filters: every poster tag maps to one technology or one application area.
+# Bar-Ilan batch: one JSON list written by the poster agents (.ops/biu_posters.json).
+_biu_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "biu_posters.json")
+TITLE_ALIAS = {}
+if os.path.exists(_biu_path):
+    for e in json.load(open(_biu_path, encoding="utf-8")):
+        POSTERS.append(P(e["slug"], e["track"], e["name"], "../posters/" + e["slug"] + ".jpg", e["alt"], e["headline"], e["hook"], e["built"], e["tags"], e["students"], tuple(e["course"])))
+        STORIES[e["slug"]] = e["story"]
+        if e.get("repo"):
+            REPOS[e["slug"]] = e["repo"]
+        if e.get("demo"):
+            DEMOS[e["slug"]] = e["demo"]
+        TITLE_ALIAS[e["title"]] = e["slug"]
+
 TECH = {
     "ראייה ממוחשבת": ["ראייה ממוחשבת"],
     "מודלי שפה": ["מודלי שפה"],
@@ -2654,8 +2667,8 @@ INDEX = """<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
-  <meta name="description" content="פוסטרים קצרים על פרויקטים של סטודנטים בקורסי Hands-On AI Science במכון הטכנולוגי חולון, עם סינון לפי טכנולוגיה, תחום, קורס ושנה.">
-  <title>פרויקטי גמר בקורסי AI: פוסטרים | סשה אפארצין</title>
+  <meta name="description" content="{desc}">
+  <title>{page_title} | סשה אפארצין</title>
   <link rel="stylesheet" href="../../shared/site-shell.css">
   <link rel="stylesheet" href="../../shared/unified-theme.css">
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
@@ -2714,7 +2727,7 @@ INDEX = """<!DOCTYPE html>
     <div class="apartsin-shell__content">
       <main class="apartsin-shell__main">
         <section class="apartsin-page-header apartsin-page-header--standard">
-          <h1 class="apartsin-sr-only">פרויקטי גמר בקורסי AI: פוסטרים</h1>
+          <h1 class="apartsin-sr-only">{page_title}</h1>
           <div class="apartsin-page-header__top">
             <nav class="apartsin-page-header__crumbs" aria-label="פירורי לחם">
               <a href="../../index.html">בית</a>
@@ -2723,14 +2736,14 @@ INDEX = """<!DOCTYPE html>
               <span aria-hidden="true">/</span>
               <a href="../hands-on-ai-science-courses-student-projects-he.html">פרויקטים של סטודנטים</a>
               <span aria-hidden="true">/</span>
-              <strong>פרויקטי גמר בקורסי AI: פוסטרים</strong>
+              <strong>{page_title}</strong>
             </nav>
           </div>
           <div style="display: flex; gap: clamp(16px, 3vw, 24px); align-items: flex-start; margin-top: clamp(16px, 2.4vw, 24px);">
             <figure style="flex: 0 0 clamp(80px, 12vw, 120px); margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--site-border);">
               <img src="../../assets/heroes/teaching-hos-student-projects.png" alt="" style="display: block; width: 100%; object-fit: cover;">
             </figure>
-            <p class="apartsin-page-header__lede" style="margin: 0; flex: 1;">מה סטודנטים בונים בקורסי הבינה המלאכותית: פרויקטים אמיתיים של סטודנטים במכון הטכנולוגי חולון (HIT), מהקורסים של ד"ר אלכסנדר (סשה) אפארצין.</p>
+            <p class="apartsin-page-header__lede" style="margin: 0; flex: 1;">{lede} <a href="{other_href}" style="font-weight: 700; color: #0b4f4a;">{other_label}</a></p>
           </div>
         </section>
         <div class="pg">
@@ -2745,7 +2758,7 @@ INDEX = """<!DOCTYPE html>
   </div>
   <script defer src="../../shared/unified-enhance.js"></script>
   <script defer src="../../shared/site-shell.js"></script>
-  <script defer src="../../shared/poster-modal.js?v=1"></script>
+  <script defer src="../../shared/poster-modal.js?v=2"></script>
 <script>
 (function () {{
   var GROUPS = [["area", "תחום"], ["course", "קורס"], ["term", "סמסטר"]];
@@ -2818,8 +2831,27 @@ INDEX = """<!DOCTYPE html>
 """
 
 
+GALLERIES = [
+    {"file": "index.html", "inst": "מכון טכנולוגי חולון",
+     "page_title": "פרויקטי גמר בקורסי AI: פוסטרים",
+     "desc": "פוסטרים קצרים על פרויקטי גמר של סטודנטים בקורסי AI של Hands-On AI Science במכון הטכנולוגי חולון, עם סינון לפי תחום, קורס וסמסטר.",
+     "lede": "מה סטודנטים בונים בקורסי הבינה המלאכותית: פרויקטים אמיתיים של סטודנטים במכון הטכנולוגי חולון (HIT), מהקורסים של ד\"ר אלכסנדר (סשה) אפארצין.",
+     "other_href": "./biu.html", "other_label": "לפוסטרים מאוניברסיטת בר-אילן"},
+    {"file": "biu.html", "inst": "אוניברסיטת בר-אילן",
+     "page_title": "פרויקטי גמר בקורסי AI בבר-אילן: פוסטרים",
+     "desc": "פוסטרים קצרים על פרויקטי גמר של סטודנטים בקורסי AI של Hands-On AI Science באוניברסיטת בר-אילן, עם סינון לפי תחום, קורס וסמסטר.",
+     "lede": "מה סטודנטים בונים בקורסי הבינה המלאכותית: פרויקטים אמיתיים של סטודנטים באוניברסיטת בר-אילן, מהקורסים של ד\"ר אלכסנדר (סשה) אפארצין.",
+     "other_href": "./index.html", "other_label": "לפוסטרים ממכון טכנולוגי חולון"},
+]
+
+
 def build_index():
-    hit = [p for p in POSTERS if p["where"].startswith("מכון טכנולוגי חולון")]
+    for g in GALLERIES:
+        build_gallery(g)
+
+
+def build_gallery(g):
+    hit = [p for p in POSTERS if p["where"].startswith(g["inst"])]
     tiles = []
     for p in hit:
         f = json.dumps(facets(p), ensure_ascii=False)
@@ -2827,8 +2859,8 @@ def build_index():
             f'<a class="tile {p["track"]}" href="./{p["slug"]}.html" data-f="{html.escape(f, quote=True)}">'
             f'<span class="media"><img src="{html.escape(p["image"])}" alt="" loading="lazy"><button type="button" class="poster-badge"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"7.6\" y=\"5.2\" width=\"8.8\" height=\"5.6\" rx=\"1\" fill=\"currentColor\"/><path d=\"M7.8 13.6h8.4M7.8 16.4h5.6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span>פוסטר</span></button></span><div><em>{html.escape(p["name"])}</em>'
             f'<strong>{html.escape(p["headline"])}</strong><span>פרויקט גמר {"ב" if p["course"].startswith("סדנת") else "בקורס "}{html.escape(p["course"])}</span></div></a>')
-    path = os.path.join(OUT, "index.html")
-    out = INDEX.format(tiles="".join(tiles), count=len(hit))
+    path = os.path.join(OUT, g["file"])
+    out = INDEX.format(tiles="".join(tiles), count=len(hit), page_title=g["page_title"], desc=g["desc"], lede=g["lede"], other_href=g["other_href"], other_label=g["other_label"])
     assert "—" not in out and "–" not in out
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
@@ -2841,6 +2873,7 @@ def build_list():
     path = os.path.join(OUT, "posters-list.js")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("window.STUDENT_POSTERS = " + json.dumps(sorted(p["slug"] for p in POSTERS)) + ";\n")
+        f.write("window.STUDENT_POSTER_ALIAS = " + json.dumps(TITLE_ALIAS, ensure_ascii=False) + ";\n")
     print("wrote", os.path.relpath(path, ROOT))
 
 

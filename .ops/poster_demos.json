@@ -558,15 +558,16 @@
  "safenest": {
   "kind": "img",
   "src": "safenest.jpg",
-  "source": "illustration",
-  "caption": "כך נראה הרעיון: המערכת עוקבת אחרי תנוחות הגוף במצלמת הגן, ומסמנת לבדיקה רגע של אחיזה בזרוע. ההחלטה נשארת אצל הסוקר."
+  "source": "project",
+  "origin": "Slides/SafeNest-GenAIProjectPDF.pdf, page 4 ('Example review entry' panel, marked 'Illustrative screen' by the team)",
+  "caption": "דוגמה של הצוות מתוך המצגת לאופן שבו תיראה התוצאה: פריים מסומן לבדיקה עם חותמת הזמן שלו והתיאור \"ייתכן אחיזה או משיכה בזרוע\", וכפתור שפותח את הקטע המלא לסוקר."
  },
  "washlens": {
   "kind": "img",
   "src": "washlens.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 close-up photo of a slightly wrinkled, faded white fabric clothing care label sewn into the inside seam of a garment, lit by dim warm indoor light. The label shows a row of five standard laundry care symbols printed in grey ink: a washtub, a triangle, a square with a circle, an iron, and a circle. Each symbol is enclosed by a thin, crisp, brightly colored bounding box drawn by an object detection model, each box in a different color (green, blue, orange, magenta, cyan), tightly fitted around its symbol. Shallow depth of field, realistic fabric weave texture, macro photography. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: תמונה של תווית כביסה, והמערכת מסמנת כל סמל כביסה בתוכה במסגרת נפרדת, לפי סוגו."
+  "source": "project",
+  "origin": "slides/proposal.pdf, page 2 (Task panels 1 to 3; the slide notes it is an illustrative example with original schematic symbols, not a model prediction). Panel 3 rows rearranged into a 2x2 grid to fit 16:10",
+  "caption": "דוגמה של הצוות מתוך המצגת: סמלי כביסה מתווית (משמאל), המסגרות שהמערכת מסמנת סביב כל סמל (מימין), ולמטה ההוראות הקריאות שנגזרות מהם, כמו כביסה ב30 מעלות ואיסור הלבנה."
  },
  "brickvision": {
   "kind": "img",
@@ -781,9 +782,9 @@
  "rubbleear": {
   "kind": "img",
   "src": "rubbleear.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 image of a collapsed concrete building after an earthquake, dusty daylight, broken slabs and twisted rebar piled high. A rescue worker in an orange helmet and high-visibility jacket kneels on the rubble holding a ruggedized tablet and wearing headphones, with a small acoustic sensor probe pushed into a gap between two concrete slabs. Deep inside the gap, a soft glowing cyan highlight marks the spot where a sound was detected, with faint concentric sound-wave rings radiating up through the cracks toward the sensor, like a detection overlay. Heavy machinery blurred in the background. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: חיישן שמע מוחדר בין שברי בטון, והמערכת מסמנת את המקום שממנו הגיע צליל של סימן חיים, כמו דפיקות או קריאה לעזרה."
+  "source": "project",
+  "origin": "slides/RubbleEar – Project Proposal.pdf, page 3 (audio clip -> MODEL -> 5 classes) and page 5 (example mixture -> expected label), both cropped and stacked",
+  "caption": "דוגמה של הצוות מתוך המצגת: קטע שמע נכנס למודל, שמסווג אותו לדפיקות, קול, נשימה, שיעול או רעש בלבד. למטה דוגמת אימון: דפיקות מאחורי בטון עם רעש מכונות, והתווית הצפויה היא סימן חיים מסוג דפיקה."
  },
  "same-rider-new-camera": {
   "kind": "img",
@@ -795,9 +796,9 @@
  "personacheck": {
   "kind": "img",
   "src": "personacheck.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 image of a smartphone lying on a wooden desk, its screen showing a dating-style profile photo gallery: five photos of the same smiling woman in her thirties in five different scenes, at a beach, on a mountain hike, at a wedding, in a cafe, and a bathroom-mirror selfie, arranged in a neat grid. In each photo the woman's face is outlined by a thin glowing orange square, and a soft translucent red tint overlays the whole gallery as if a detection tool has flagged the set as suspicious. Shallow depth of field, natural window light. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: הכלי בודק את כל תמונות הפרופיל יחד, מסמן את הפנים בכל תמונה, ומסמן את הפרופיל כולו כחשוד כשנראה שהדמות נוצרה בבינה מלאכותית."
+  "source": "project",
+  "origin": "PersonaCheck – Project Proposal 2.pdf, page 4 (team mock-up: 5 scene tiles -> set-level score box, marked 'Illustrative, not a result'); tiles and score box restacked vertically",
+  "caption": "דוגמה של הצוות מתוך המצגת: חמש תמונות של אותה דמות בסצנות שונות, מכל אחת נחתכות רק הפנים, והכלי נותן ציון אחד לכל הסט. ציון גבוה מעביר את הפרופיל לבדיקה אנושית. המספר בדוגמה להמחשה בלבד."
  },
  "parkspot-adas": {
   "kind": "img",
@@ -881,11 +882,14 @@
   "caption": "הודעה מתוך מבחן המערכת. המערכת סימנה דחיפות אדומה וגורם סיכון של לחץ בחזה, והמליצה להעביר את הפנייה מיד לבדיקה של אדם."
  },
  "fixme": {
-  "kind": "img",
-  "src": "fixme.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 image from the viewpoint of a smartphone lying on a living-room floor, looking up at a low angle at an adult doing a bodyweight squat at home on a yoga mat, a sofa and a resistance band partly visible. A clean pose-estimation skeleton is drawn on top of the body: bright dots on the shoulders, elbows, hips, knees and ankles, connected by thin colored lines, with the knee joint highlighted by a small orange arc showing the knee angle at the bottom of the squat. Soft natural daylight, realistic home interior, sharp focus on the person. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: מצלמת הטלפון שמונח על הרצפה מזהה את המפרקים בגוף ומודדת את זווית הברך בתחתית הסקוואט, כדי לבדוק אם הירידה עמוקה מספיק."
+  "kind": "text",
+  "source": "project",
+  "dir": "ltr",
+  "input": "Squat, lowest frame: [[knee angle stays above 110°]]. Error: [[Not deep enough]]. Cue: [[“Go a little lower”]]",
+  "label": "משוב למתאמן: רדו עוד קצת",
+  "tone": "bad",
+  "origin": "FixMe_by_Hila_and_Avshi.pdf, page 3 ('From phone video to a coaching cue'), Squat row of the rule table, verbatim",
+  "caption": "כלל מתוך המצגת של הצוות: אם בתחתית הסקוואט זווית הברך נשארת מעל 110 מעלות, המערכת מסמנת שהירידה לא עמוקה מספיק ונותנת למתאמן הערה קצרה."
  },
  "nightvisiongen": {
   "kind": "img",

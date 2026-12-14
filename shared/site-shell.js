@@ -241,6 +241,7 @@
               { label: 'Course Offerings', path: 'teaching/hands-on-ai-science-courses-past-offerings.html' },
               { label: 'Student Course Projects', path: 'teaching/hands-on-ai-science-courses-student-projects.html' },
               { label: 'Student Project Posters (HIT)', path: 'teaching/posters/index.html' },
+              { label: 'Student Project Posters (BIU)', path: 'teaching/posters/biu.html' },
               { label: 'Course Bots', path: 'teaching/course-bots.html' },
             ],
           },
