@@ -7,6 +7,37 @@
     return;
   }
 
+  /* Hebrew twin page: <html lang="he"> switches visible labels to Hebrew.
+     Filter values and URL parameters stay in English so links work on both pages. */
+  const IS_HE = /^he/i.test(document.documentElement.lang || '');
+  const HE_PROJECTS = window.STUDENT_PROJECTS_HE || {};
+  const HE_NAMES = window.STUDENT_NAMES_HE || {};
+  const HE_LABELS = {
+    'Holon Institute of Technology': 'מכון טכנולוגי חולון',
+    'Bar-Ilan University': 'אוניברסיטת בר-אילן',
+    'Tel Aviv University': 'אוניברסיטת תל אביב',
+    'The Academic College of Tel Aviv-Yafo': 'המכללה האקדמית תל אביב-יפו',
+    'Images and Vision': 'תמונות וראייה',
+    'Workshop in Computer Vision': 'סדנה בראייה ממוחשבת',
+    'Workshop in Generative Vision Models': 'סדנה במודלי ראייה גנרטיביים',
+    'Deep Generative Models': 'מודלים גנרטיביים עמוקים',
+    'LLMs in Healthcare': 'מודלי שפה גדולים ברפואה',
+    'Workshop in Applied LLM Systems': 'סדנה במערכות LLM יישומיות',
+    'LLMs and Agents': 'מודלי שפה גדולים וסוכנים',
+    'Fall': 'סתיו', 'Spring': 'אביב', 'Fall-Spring': 'סתיו-אביב',
+    'Not specified': 'לא צוין',
+    'Paper': 'מאמר', 'Open': 'פתיחה',
+  };
+  const tr = (text) => (IS_HE && HE_LABELS[text]) || text;
+  const trTerm = (term) => {
+    if (!IS_HE) return term;
+    const m = String(term || '').match(/^(\d{4})\s+(.+)$/);
+    return m ? `${tr(m[2])} ${m[1]}` : tr(term);
+  };
+  const trNames = (names) => (IS_HE
+    ? String(names || '').split(/\s*,\s*/).map((n) => HE_NAMES[n] || n).join(', ')
+    : names);
+
   function normalizeAuthors(value) {
     return String(value || '')
       .replace(/[;|]/g, ',')
@@ -276,6 +307,8 @@
 
   const cards = projects.map((project) => {
     const courseMeta = parseCourseMeta(project.c);
+    const heEntry = IS_HE ? HE_PROJECTS[project.t] : null;
+    const displayTitle = (heEntry && heEntry[0]) || project.t;
     const article = document.createElement('article');
     article.className = 'content-card content-card--collection student-project-card';
     // Stable, human-readable id for deep-linking (#project-my-title).
@@ -297,7 +330,7 @@
       media.className = 'content-card__media';
       const img = document.createElement('img');
       img.src = project.i;
-      img.alt = project.t;
+      img.alt = displayTitle;
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
@@ -323,7 +356,7 @@
     if (logo) {
       const logoImg = document.createElement('img');
       logoImg.src = logo;
-      logoImg.alt = `${courseMeta.institution} logo`;
+      logoImg.alt = IS_HE ? `לוגו ${tr(courseMeta.institution)}` : `${courseMeta.institution} logo`;
       logoImg.loading = 'lazy';
       logoImg.decoding = 'async';
       institutionTag.appendChild(logoImg);
@@ -344,7 +377,7 @@
     typeTag.textContent = courseMeta.type;
     if (syllabusHref) {
       typeTag.href = syllabusHref;
-      typeTag.title = 'Open ' + courseMeta.type + ' syllabus';
+      typeTag.title = IS_HE ? 'סילבוס ' + courseMeta.type : 'Open ' + courseMeta.type + ' syllabus';
       typeTag.style.textDecoration = 'none';
     }
     topRow.appendChild(typeTag);
@@ -378,17 +411,18 @@
     /* Title */
     const title = document.createElement('h2');
     title.className = 'content-card__title';
-    title.textContent = project.t;
+    title.textContent = displayTitle;
+    if (heEntry && /^[\x00-\x7F]+$/.test(displayTitle)) title.dir = 'ltr';
     body.appendChild(title);
 
     /* Course name */
     const courseTag = document.createElement('p');
     courseTag.className = 'student-project-card__course-name';
-    courseTag.textContent = courseMeta.instanceTitle || courseMeta.courseInstance;
+    courseTag.textContent = tr(courseMeta.instanceTitle || courseMeta.courseInstance);
     body.appendChild(courseTag);
 
     /* Description (no label, flows naturally) */
-    const shortDescription = normalizeDescription(project.d, project.a);
+    const shortDescription = (heEntry && heEntry[1]) || normalizeDescription(project.d, project.a);
     if (shortDescription) {
       const desc = document.createElement('p');
       desc.className = 'content-card__desc student-project-card__desc';
@@ -403,7 +437,7 @@
       partnerWrap.style.cssText = 'margin: -2px 0 -2px; display: flex; justify-content: flex-end;';
       const partner = document.createElement('img');
       partner.src = project.p;
-      partner.alt = 'Partner logo';
+      partner.alt = IS_HE ? 'לוגו שותף' : 'Partner logo';
       partner.loading = 'lazy';
       partner.decoding = 'async';
       partner.className = 'student-project-card__partner';
@@ -416,7 +450,7 @@
     if (project.a) {
       const meta = document.createElement('p');
       meta.className = 'content-card__meta student-project-card__students';
-      meta.textContent = project.a;
+      meta.textContent = trNames(project.a);
       body.appendChild(meta);
     }
 
@@ -448,7 +482,7 @@
         anchor.className = 'content-card__link';
         anchor.href = link.u;
         const isGithub = /github/i.test(link.k || '') || /github\.com/i.test(link.u || '');
-        const label = isGithub ? 'GitHub' : (link.k || 'Open');
+        const label = isGithub ? 'GitHub' : tr(link.k || 'Open');
         if (isGithub) {
           anchor.classList.add('content-card__link--github');
           anchor.innerHTML = '<span class="student-link-icon" aria-hidden="true"></span><span>GitHub</span>';
@@ -493,9 +527,9 @@
   const allCourses = Array.from(new Set(cards.map((card) => card.dataset.courseTitle).filter(Boolean))).sort();
 
   appendOptions(typeSelect, allTypes, optionLabelFromSlug);
-  appendOptions(institutionSelect, allInstitutions, (v) => v);
-  if (termSelect) appendOptions(termSelect, allTerms, (v) => v);
-  if (courseSelect) appendOptions(courseSelect, allCourses, (v) => v);
+  appendOptions(institutionSelect, allInstitutions, tr);
+  if (termSelect) appendOptions(termSelect, allTerms, trTerm);
+  if (courseSelect) appendOptions(courseSelect, allCourses, tr);
 
   const params = new URLSearchParams(window.location.search);
   const presetType = String(params.get('type') || '').trim().toLowerCase();
@@ -551,7 +585,9 @@
       }
     });
 
-    status.textContent = `Showing ${visible} of ${cards.length} projects`;
+    status.textContent = IS_HE
+      ? `מוצגים ${visible} מתוך ${cards.length} פרויקטים`
+      : `Showing ${visible} of ${cards.length} projects`;
     syncUrl();
   }
 
@@ -580,7 +616,7 @@
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(link);
-          done('Link copied');
+          done(IS_HE ? 'הקישור הועתק' : 'Link copied');
         } else {
           const ta = document.createElement('textarea');
           ta.value = link;
@@ -590,10 +626,10 @@
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          done('Link copied');
+          done(IS_HE ? 'הקישור הועתק' : 'Link copied');
         }
       } catch (_) {
-        done('Copy failed');
+        done(IS_HE ? 'ההעתקה נכשלה' : 'Copy failed');
       }
     });
   }

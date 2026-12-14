@@ -62,7 +62,7 @@ window.HOS_PAST_OFFERINGS = [
     desc: "2026, Fall",
     trackHref: "../courses/hos/series/vision-ai.html",
     trackLabel: "Vision AI",
-    links: [{ label: "Syllabus", href: "../teaching/deep-generative-models-visual-undergraduate-syllabus.html" }]
+    links: [{ label: "Syllabus", href: "../teaching/deep-generative-models-visual-undergraduate-syllabus.html" }, { label: "Moodle", href: "https://md.hit.ac.il/course/view.php?id=28135" }]
   },
   {
     years: "2026",
@@ -75,7 +75,7 @@ window.HOS_PAST_OFFERINGS = [
     desc: "2026, Fall",
     trackHref: "../courses/hos/series/language-ai.html",
     trackLabel: "Language AI",
-    links: [{ label: "Syllabus", href: "../teaching/large-language-model-nlp-undergraduate-syllabus.html" }]
+    links: [{ label: "Syllabus", href: "../teaching/large-language-model-nlp-undergraduate-syllabus.html" }, { label: "Moodle", href: "https://md.hit.ac.il/course/view.php?id=27808" }]
   },
   {
     years: "2026",
