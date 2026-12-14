@@ -5,6 +5,9 @@
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 8px 22px rgba(20, 31, 48, 0.06);
+  position: relative;
+  z-index: 20;
+  overflow: visible;
 }
 
 .past-offerings-filters__controls {
@@ -23,6 +26,71 @@
 
 .past-offerings-filters__reset {
   flex: 0 0 auto;
+}
+
+.multi-filter {
+  position: relative;
+}
+
+.multi-filter__button {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--site-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--site-text);
+  padding: 0 30px 0 10px;
+  font: 600 0.84rem/1 "Manrope", "Segoe UI", sans-serif;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.multi-filter__button.is-active {
+  border-color: rgba(17, 75, 122, 0.45);
+  color: #114b7a;
+}
+
+.multi-filter__panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--site-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(20, 31, 48, 0.14);
+}
+
+.multi-filter__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  color: var(--site-text);
+  font: 600 0.84rem/1.2 "Manrope", "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.multi-filter__option:hover {
+  background: rgba(17, 75, 122, 0.07);
+}
+
+.multi-filter__option input {
+  margin: 0;
+  accent-color: #114b7a;
 }
 
 .past-offerings-filters__field-label {
