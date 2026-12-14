@@ -1757,7 +1757,7 @@ INDEX = """<!DOCTYPE html>
   .bar {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 2px 12px; color: #4d5763; }}
   .reset {{ border: 0; background: none; color: #0f766e; font: 700 0.95rem "Assistant", sans-serif; cursor: pointer; text-decoration: underline; }}
   .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }}
-  .tile {{ display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 8px 22px rgba(23,32,43,0.08); }}
+  .tile {{ position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 8px 22px rgba(23,32,43,0.08); }}
   .tile[hidden] {{ display: none; }}
   .tile img {{ display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }}
   .tile div {{ padding: 10px 12px 12px; display: grid; gap: 5px; }}
@@ -1766,6 +1766,11 @@ INDEX = """<!DOCTYPE html>
   .tile strong {{ font: 700 1.04rem/1.3 "Heebo", sans-serif; }}
   .tile span {{ font-size: 0.85rem; color: #6a737c; }}
   .tile:hover strong, .tile:focus-visible strong {{ color: #0f766e; }}
+  .peek {{ position: absolute; top: 10px; inset-inline-start: 10px; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.92); color: #0b4f4a; box-shadow: 0 3px 10px rgba(23,32,43,0.22); font-style: normal; transition: transform 0.15s ease, background 0.15s ease; }}
+  .peek:hover {{ background: #0f766e; color: #fff; transform: scale(1.08); }}
+  .pop {{ direction: ltr; position: fixed; z-index: 1000; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 22px 60px rgba(23,32,43,0.32); opacity: 0; visibility: hidden; transition: opacity 0.15s ease; pointer-events: none; }}
+  .pop.is-open {{ opacity: 1; visibility: visible; }}
+  .pop iframe {{ border: 0; display: block; transform-origin: 0 0; }}
   .empty {{ padding: 30px; text-align: center; color: #4d5763; }}
   footer {{ margin-top: 24px; font-size: 0.9rem; color: #4d5763; }}
   footer a {{ color: inherit; }}
@@ -1837,6 +1842,29 @@ INDEX = """<!DOCTYPE html>
     GROUPS.forEach(function (g) {{ if (sel[g[0]].length) q.set(g[0], sel[g[0]].join(",")); }});
     var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
   }}
+  if (window.matchMedia("(hover: hover)").matches) {{
+    var pop = document.createElement("div"); pop.className = "pop"; pop.setAttribute("aria-hidden", "true");
+    var fr = document.createElement("iframe"); fr.width = 460; fr.height = 800; fr.tabIndex = -1; fr.title = "תצוגה מקדימה"; pop.appendChild(fr);
+    document.body.appendChild(pop);
+    var hideT = null;
+    tiles.forEach(function (t) {{
+      var peek = t.querySelector(".peek");
+      peek.addEventListener("mouseenter", function () {{
+        clearTimeout(hideT);
+        var href = t.getAttribute("href");
+        if (fr.getAttribute("src") !== href) fr.setAttribute("src", href);
+        var sc = Math.min(0.62, (innerHeight - 24) / 800, (innerWidth - 24) / 460);
+        var w = Math.round(460 * sc), h = Math.round(800 * sc);
+        fr.style.transform = "scale(" + sc + ")"; pop.style.width = w + "px"; pop.style.height = h + "px";
+        var r = peek.getBoundingClientRect();
+        var left = r.left - w - 10; if (left < 12) left = r.right + 10;
+        left = Math.max(12, Math.min(left, innerWidth - w - 12));
+        pop.style.left = left + "px"; pop.style.top = Math.max(12, Math.min(r.top - 20, innerHeight - h - 12)) + "px";
+        pop.classList.add("is-open");
+      }});
+      peek.addEventListener("mouseleave", function () {{ hideT = setTimeout(function () {{ pop.classList.remove("is-open"); }}, 80); }});
+    }});
+  }}
   document.getElementById("reset").addEventListener("click", function () {{ GROUPS.forEach(function (g) {{ sel[g[0]] = []; }}); apply(); }});
   apply();
 }})();
@@ -1853,7 +1881,7 @@ def build_index():
         f = json.dumps(facets(p), ensure_ascii=False)
         tiles.append(
             f'<a class="tile {p["track"]}" href="./{p["slug"]}.html" data-f="{html.escape(f, quote=True)}">'
-            f'<img src="{html.escape(p["image"])}" alt="" loading="lazy"><div><em>{html.escape(p["name"])}</em>'
+            f'<img src="{html.escape(p["image"])}" alt="" loading="lazy"><i class="peek" title="תצוגה מקדימה של הפוסטר" aria-hidden="true"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><rect x=\"7.6\" y=\"5.2\" width=\"8.8\" height=\"5.6\" rx=\"1\" fill=\"currentColor\"/><path d=\"M7.8 13.6h8.4M7.8 16.4h5.6\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg></i><div><em>{html.escape(p["name"])}</em>'
             f'<strong>{html.escape(p["headline"])}</strong><span>{html.escape(p["course"])}</span></div></a>')
     path = os.path.join(OUT, "index.html")
     out = INDEX.format(tiles="".join(tiles), count=len(hit))
