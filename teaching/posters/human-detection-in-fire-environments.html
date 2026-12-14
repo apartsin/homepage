@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוצאים אנשים בתוך עשן ואש</title>
+<meta name="description" content="בשריפה העשן מסתיר הכול, וכוחות ההצלה צריכים לדעת איפה נמצאים אנשים.">
+<meta property="og:title" content="מוצאים אנשים בתוך עשן ואש">
+<meta property="og:description" content="בשריפה העשן מסתיר הכול, וכוחות ההצלה צריכים לדעת איפה נמצאים אנשים.">
+<meta property="og:image" content="../../assets/courses/biu-ds/dgm-biu-ds-2026s/human-detection-fire.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #0f766e; --soft: #e6f4f1; --deep: #0b4f4a; --ink: #17202b; --muted: #4d5763; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center;
+    padding: 16px;
+    background: radial-gradient(120% 80% at 100% 0%, var(--soft), #f6f5f1 60%);
+    color: var(--ink);
+    font-family: "Assistant", "Segoe UI", Arial, sans-serif;
+  }
+  .poster {
+    width: 100%; max-width: 460px;
+    background: #fff; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 50px rgba(23, 32, 43, 0.14);
+  }
+  .poster__media { margin: 0; aspect-ratio: 16 / 10; background: var(--soft); }
+  .poster__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .poster__body { padding: 18px 20px 20px; display: grid; gap: 12px; }
+  .poster__name {
+    justify-self: start; direction: ltr;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--soft); color: var(--deep);
+    font: 700 0.8rem/1 "Assistant", sans-serif; letter-spacing: 0.02em;
+  }
+  h1 {
+    margin: 0; font: 800 clamp(1.55rem, 6.6vw, 2rem)/1.15 "Heebo", "Assistant", sans-serif;
+    color: var(--ink);
+  }
+  .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
+  .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+  .poster__built strong { color: var(--deep); }
+  .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .poster__tags li {
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--deep); font-weight: 700; font-size: 0.88rem;
+  }
+  .poster__credit { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); border-top: 1px solid #ececea; padding-top: 10px; }
+  .poster__credit b { color: var(--ink); font-weight: 700; }
+  .poster__cta {
+    display: block; text-align: center; text-decoration: none;
+    padding: 13px 16px; border-radius: 14px;
+    background: var(--accent); color: #fff;
+    font: 800 1.02rem/1.25 "Heebo", "Assistant", sans-serif;
+  }
+  .poster__cta:hover, .poster__cta:focus-visible { background: var(--deep); }
+  .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
+  .poster__foot a { color: inherit; }
+  .poster__repo { color: var(--deep); font-weight: 700; }
+</style>
+</head>
+<body>
+  <article class="poster">
+    <figure class="poster__media"><img src="../../assets/courses/biu-ds/dgm-biu-ds-2026s/human-detection-fire.png" alt="דמות אדם בתוך עשן ולהבות"></figure>
+    <div class="poster__body">
+      <span class="poster__name">FireSight</span>
+      <h1>מוצאים אנשים בתוך עשן ואש</h1>
+      <p class="poster__hook">בשריפה העשן מסתיר הכול, וכוחות ההצלה צריכים לדעת איפה נמצאים אנשים.</p>
+      <p class="poster__built"><strong>מה הם בנו:</strong> מערכת שמזהה אנשים בסביבות של אש ועשן. את תמונות האימון שלה יצרו בעזרת בינה מלאכותית יוצרת.</p>
+      <ul class="poster__tags"><li>בינה מלאכותית יוצרת</li><li>ראייה ממוחשבת</li><li>הצלה</li></ul>
+      <p class="poster__credit">בנו את הפרויקט: <b>שי רבקין, יוסף שמעון סלע</b><br>מודלים גנרטיביים עמוקים, אוניברסיטת בר-אילן, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://gitlab.com/shai.rabkin/gen_ai_course" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitLab</bdi></a></p>
+      <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
+    </div>
+  </article>
+</body>
+</html>
