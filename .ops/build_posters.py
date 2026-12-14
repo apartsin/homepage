@@ -852,7 +852,7 @@ HIT_BATCH = [
  {
   "slug": "regul-ai-tion",
   "track": "language",
-  "name": "RegUl AI tion",
+  "name": "RegulAItion",
   "image": "../posters/regul-ai-tion.jpg",
   "alt": "פקיד בנק ולקוח ליד שולחן, ומסך עם רשימת בדיקה וסמל מגן",
   "headline": "עוזרים לפקיד הבנק לעמוד בכללים",
@@ -1370,6 +1370,8 @@ HIT_BATCH = [
   ]
  }
 ]
+# LLM EvalSphere is hidden on the student projects page, so it gets no poster.
+HIT_BATCH = [e for e in HIT_BATCH if e["slug"] != "llm-evalsphere"]
 POSTERS += [P(e["slug"], e["track"], e["name"], e["image"], e["alt"], e["headline"], e["hook"], e["built"], e["tags"], e["students"], tuple(e["course"])) for e in HIT_BATCH]
 REPOS.update({
  "artifactsense": [
@@ -1771,7 +1773,7 @@ INDEX = """<!DOCTYPE html>
 <body>
 <div class="wrap">
   <h1>מה סטודנטים בונים בקורסי הבינה המלאכותית</h1>
-  <p class="lead">{count} פרויקטים אמיתיים של סטודנטים במכון הטכנולוגי חולון (HIT), מהקורסים של ד"ר אלכסנדר (סשה) אפארצין, בשפה פשוטה. בחרו נושאים כדי לסנן.</p>
+  <p class="lead">{count} פרויקטים אמיתיים של סטודנטים במכון הטכנולוגי חולון (HIT), מהקורסים של ד"ר אלכסנדר (סשה) אפארצין.</p>
   <details class="fwrap" id="fwrap"><summary>סינון לפי נושא <b id="nsel"></b></summary><section class="filters" id="filters" aria-label="סינון"></section></details>
   <div class="bar"><span id="status" aria-live="polite"></span><button class="reset" id="reset" type="button">ניקוי הבחירה</button></div>
   <main class="grid" id="grid">{tiles}</main>
@@ -1859,6 +1861,15 @@ def build_index():
     print("wrote", os.path.relpath(path, ROOT))
 
 
+
+def build_list():
+    """Slugs of all posters, used by the student projects page to show a poster icon on each card."""
+    path = os.path.join(OUT, "posters-list.js")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("window.STUDENT_POSTERS = " + json.dumps(sorted(p["slug"] for p in POSTERS)) + ";\n")
+    print("wrote", os.path.relpath(path, ROOT))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for p in POSTERS:
@@ -1869,6 +1880,7 @@ def main():
             f.write(text)
         print("wrote", os.path.relpath(path, ROOT))
     build_index()
+    build_list()
 
 
 if __name__ == "__main__":

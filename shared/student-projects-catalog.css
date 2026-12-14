@@ -379,3 +379,24 @@
     flex: 1 1 auto;
   }
 }
+
+/* Poster icon on project cards + hover preview */
+.student-project-card { position: relative; }
+.student-project-card .content-card__media { position: relative; }
+.sp-poster-icon {
+  position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92); color: #0b4f4a;
+  box-shadow: 0 3px 10px rgba(23, 32, 43, 0.22);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.sp-poster-icon:hover, .sp-poster-icon:focus-visible { background: #0f766e; color: #fff; transform: scale(1.08); }
+.sp-poster-pop {
+  position: fixed; z-index: 1000; overflow: hidden;
+  border-radius: 14px; background: #fff;
+  box-shadow: 0 22px 60px rgba(23, 32, 43, 0.32);
+  opacity: 0; visibility: hidden; transition: opacity 0.15s ease;
+}
+.sp-poster-pop.is-open { opacity: 1; visibility: visible; }
+.sp-poster-pop iframe { border: 0; display: block; transform-origin: 0 0; pointer-events: none; }
