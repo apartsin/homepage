@@ -156,7 +156,8 @@
     var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
   }
   tiles.forEach(function (t) {
-    t.querySelector(".poster-badge").addEventListener("click", function (e) {
+    t.addEventListener("click", function (e) {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); e.stopPropagation();
       window.PosterModal.open(t.getAttribute("href"));
     });

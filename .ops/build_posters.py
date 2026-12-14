@@ -1718,9 +1718,28 @@ TEMPLATE = """<!DOCTYPE html>
   .poster__foot {{ text-align: center; font-size: 0.8rem; color: var(--muted); }}
   .poster__foot a {{ color: inherit; }}
   .poster__repo {{ color: var(--deep); font-weight: 700; }}
+  .poster__close {{
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }}
+  .poster__close[hidden] {{ display: none; }}
+  .poster__close:hover, .poster__close:focus-visible {{ background: #0f766e; color: #fff; }}
 </style>
 </head>
 <body>
+  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {{
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {{
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) {{ e.preventDefault(); history.back(); }}
+    }});
+    document.addEventListener("keydown", function (e) {{ if (e.key === "Escape") x.click(); }});
+  }})();
+  </script>
   <article class="poster">
     <figure class="poster__media"><img src="{image}" alt="{image_alt}"></figure>
     <div class="poster__body">
@@ -2784,7 +2803,8 @@ INDEX = """<!DOCTYPE html>
     var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
   }}
   tiles.forEach(function (t) {{
-    t.querySelector(".poster-badge").addEventListener("click", function (e) {{
+    t.addEventListener("click", function (e) {{
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); e.stopPropagation();
       window.PosterModal.open(t.getAttribute("href"));
     }});

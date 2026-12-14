@@ -81,16 +81,35 @@
   .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
   .poster__foot a { color: inherit; }
   .poster__repo { color: var(--deep); font-weight: 700; }
+  .poster__close {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .poster__close[hidden] { display: none; }
+  .poster__close:hover, .poster__close:focus-visible { background: #0f766e; color: #fff; }
 </style>
 </head>
 <body>
+  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") x.click(); });
+  })();
+  </script>
   <article class="poster">
     <figure class="poster__media"><img src="../../assets/courses/biu-ds/dgm-biu-ds-2026s/drum-source-separation.png" alt="גל קול שמתפצל, ומערכת תופים בצד"></figure>
     <div class="poster__body">
       <span class="poster__name">Drum Source Separation</span>
       <h1>AI שמוציא את התופים מתוך השיר</h1>
       <div class="poster__story"><p>מתופפים שרוצים ללמוד קטע, ומפיקים שעושים רמיקס, רוצים לפעמים לשמוע כל תוף לחוד. אבל בהקלטה הכול מתערבב: תוף הבס והמצילה נשמעים לעיתים קרובות באותו רגע. יש כלים שיודעים להפריד, אבל רובם אומנו על ספריות צלילים שהרישיון שלהן אוסר אימון של בינה מלאכותית.</p><p>הצוות בנה מודל שמקבל הקלטת תופים ומפריד אותה לחמישה ערוצים: תוף בס, סנר, היי־האט, טומים ומצילות. כל חומר האימון הגיע ממקורות שמותר להשתמש בהם, וחלקו נוצר במיוחד: מודל ליצירת שמע הפיק צלילי תופים בודדים, והם נוגנו לפי מקצבים שניגנו מתופפים אמיתיים.</p><p>הפרויקט מראה שאפשר לבנות כלי כזה בלי להשתמש בחומר מוגן: כל צליל שהמודל למד ממנו הגיע ממקור פתוח או נוצר במיוחד. בנוסף, הצוות בנה ניסוי השוואה שבודק איך צלילים שנוצרו בבינה מלאכותית משפיעים על ההפרדה בערכות תופים חדשות.</p></div>
-      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/drum-source-separation.jpg" alt="" loading="lazy"><span class="demo__src">המחשה</span></div><figcaption>כך נראה הפלט: הקלטה אחת של כל ערכת התופים מתפצלת לחמישה ערוצים נפרדים, תוף בס, סנר, היי־האט, טומים ומצילות, כל אחד בצבע משלו.</figcaption></figure>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/drum-source-separation.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>פלט אמיתי של המודל על הקלטת תופים מערכה שלא הופיעה באימון. למעלה הספקטרוגרמה של ההקלטה המלאה, ומתחתיה הערוצים שהמודל הפריד ממנה: תוף בס (באדום), סנר (בכתום) וטומים (בכחול).</figcaption></figure>
       <ul class="poster__tags"><li>בינה מלאכותית יוצרת</li><li>מוזיקה</li><li>עיבוד שמע</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>תומר ברוך</b><br>מודלים גנרטיביים עמוקים, אוניברסיטת בר-אילן, אביב 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/baruchtomer/drum-source-separation-synthetic-data" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

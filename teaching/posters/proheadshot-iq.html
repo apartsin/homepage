@@ -81,16 +81,35 @@
   .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
   .poster__foot a { color: inherit; }
   .poster__repo { color: var(--deep); font-weight: 700; }
+  .poster__close {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .poster__close[hidden] { display: none; }
+  .poster__close:hover, .poster__close:focus-visible { background: #0f766e; color: #fff; }
 </style>
 </head>
 <body>
+  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") x.click(); });
+  })();
+  </script>
   <article class="poster">
     <figure class="poster__media"><img src="../../assets/posters/proheadshot-iq.jpg" alt="תמונת פרופיל במחשב נייד ולידה מד איכות"></figure>
     <div class="poster__body">
       <span class="poster__name">ProHeadshot IQ</span>
       <h1>ה-AI בודק: האם תמונת הפרופיל שלכם מקצועית?</h1>
       <div class="poster__story"><p>תמונת הפרופיל בלינקדאין או באתר החברה היא לרוב הרושם הראשון שלכם. קשה לשפוט אותה בעצמכם, ובדיקה ידנית של תמונות לוקחת זמן ותלויה בטעם של מי שבודק.</p><p>הצוות בנה מודל שבוחן תמונת פורטרט ובודק בה שש תכונות: תאורה אחידה, רקע נקי, לבוש מקצועי, הבעת פנים רגועה, פנים במרכז התמונה וחדות. לכל תכונה הוא מחזיר תשובה נפרדת, תקין או לא. כיוון שאין מאגר מתויג של תמונות כאלה, הצוות יצר אלפי פורטרטים בעזרת Gemini ואימן עליהם את המודל.</p><p>בדרך התגלה שמודלים שיוצרים תמונות מתעלמים לעתים קרובות מבקשה ליצור תמונה פגומה, למשל עם פנים שלא במרכז. הצוות פתר את זה בטריק פשוט: יצר תמונה טובה, ואז טשטש או חתך אותה בקוד וקיבל גרסה פגומה עם תווית מדויקת. זיהוי פנים אוטומטי עזר לתקן תוויות שגויות.</p></div>
-      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/proheadshot-iq.jpg" alt="" loading="lazy"><span class="demo__src">המחשה</span></div><figcaption>כך נראה הפלט: המערכת מקבלת תמונת פרופיל ובודקת בה שש תכונות, כמו פנים במרכז, תאורה ורקע, ומחזירה לכל אחת תקין או לא.</figcaption></figure>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/proheadshot-iq.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>למעלה תמונות פנים מקוריות ממאגר FFHQ, ולמטה הגרסאות שהצוות יצר בעזרת Gemini, כל אחת עם פגם אחד מכוון: תאורה, רקע, לבוש או הבעת פנים. התווית מתחת לכל תמונה מסמנת איזו תכונה לא תקינה.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>צילום</li><li>קריירה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>דניאל זיו, דניאל בוץ</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Daniel-Ziv/Gen-AI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

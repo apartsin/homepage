@@ -9,9 +9,9 @@
  "proheadshot-iq": {
   "kind": "img",
   "src": "proheadshot-iq.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 image of a laptop on a clean office desk; the laptop screen shows a professional corporate headshot of a fictional middle-aged person in a navy blazer against a plain light-grey studio background, soft even frontal lighting. On top of the photo on screen, thin green rectangular framing guides mark the face centered in the frame, and a small column of six green round indicator dots runs along the right edge of the photo, one of them amber. Shallow depth of field, natural daylight, realistic product photography. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: המערכת מקבלת תמונת פרופיל ובודקת בה שש תכונות, כמו פנים במרכז, תאורה ורקע, ומחזירה לכל אחת תקין או לא."
+  "source": "project",
+  "origin": "presentations/final/Professional Image Classification.pdf, page 2 (Original FFHQ vs Generated with ONE Bad Attribute), first four columns, title removed",
+  "caption": "למעלה תמונות פנים מקוריות ממאגר FFHQ, ולמטה הגרסאות שהצוות יצר בעזרת Gemini, כל אחת עם פגם אחד מכוון: תאורה, רקע, לבוש או הבעת פנים. התווית מתחת לכל תמונה מסמנת איזו תכונה לא תקינה."
  },
  "accessscan": {
   "kind": "img",
@@ -127,9 +127,9 @@
  "dermavision-ai": {
   "kind": "img",
   "src": "dermavision-ai.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 close-up macro photograph of a patch of human cheek skin only (no eyes, no mouth, no recognizable face), natural soft daylight, fine pores visible. Several small red inflamed pimples are scattered across the skin, and one irregular patch of diffuse redness sits beside them. The system's output is drawn on top: thin clean circular outlines in bright yellow around each pimple, and a soft translucent red tint with a thin dashed contour outlining the redness patch. Clinical, neutral, dermatology-photo look, shallow depth of field. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: על תמונת עור הלחי המערכת מסמנת פצעונים (בעיגולים צהובים) ואזור של אדמומיות (בגוון אדום), ומסווגת את מצב העור לפי סוג הבעיה."
+  "source": "project",
+  "origin": "Reut31/GlowAI dataset/train/none/face20.jpg + dataset/train/acne/face20.png + dataset/train/erythema/face20.png (simulator outputs)",
+  "caption": "אותה תמונת פנים שלוש פעמים: משמאל פנים נקיות, באמצע אחרי שהסימולטור של הצוות הוסיף פצעונים במצח ובלחיים, ומימין אחרי שהוסיף אדמומיות בלחיים ובאף. על תמונות כאלה המודל לומד לסווג את מצב העור."
  },
  "home-fall-hazard-classification": {
   "kind": "img",
@@ -232,9 +232,9 @@
  "plantcare-ai": {
   "kind": "img",
   "src": "plantcare-ai.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 smartphone-style photo of a single tomato plant leaf held between two fingers in a sunny home garden, background softly blurred green foliage. The leaf shows real-looking disease symptoms: several brown concentric-ring lesions with yellow halos and a yellowing area near the edge. The system's output is drawn on top: a soft translucent amber tint over the affected regions and thin rounded bright-cyan outline boxes around the three largest lesions, while the healthy green part of the leaf stays untouched. Natural colors, sharp focus on the leaf. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: על תמונה של עלה המערכת מסמנת את אזורי הנזק, ומחזירה את סוג הבעיה, בריא, מחלה או עקה, יחד עם רמת ביטחון."
+  "source": "project",
+  "origin": "slides/PlantCare_AI_Interim.pdf, page 14 (Correct (PlantDoc) panel)",
+  "caption": "פלט אמיתי של המודל על תמונות עלים מהשטח: מתחת לכל תמונה מופיעה הבעיה האמיתית, והתשובה של המודל עם רמת הביטחון שלו."
  },
  "helmetguard": {
   "kind": "img",
@@ -365,9 +365,9 @@
  "sneakerauth-vision": {
   "kind": "img",
   "src": "sneakerauth-vision.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic close-up product photos of two plain white sneakers side by side on a light background, no brand marks at all, one with clean straight stitching outlined with a green frame, the other with uneven crooked stitching and a smudged blank tongue patch outlined with a red frame. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: המערכת בודקת פרטים קטנים בנעל, כמו התפרים והסמל, ומסמנת בירוק נעל מקורית ובאדום זיוף."
+  "source": "project",
+  "origin": "DaniGorodnitskiy/Detecting-Fake-Branded-Footwear images/original_logo/{Nike/Nike21.png, Converse/Converse2.png, Adidas/Adidas11.png} + Results/{Nike21_fake_4_HIGH_s0.73_coloroff_typo-NIKY.jpg, Converse2_fake_0.jpg, Adidas11_fake_6.jpg}",
+  "caption": "למעלה (במסגרת ירוקה) לוגואים מקוריים מתמונות נעליים, ולמטה (במסגרת אדומה) הזיופים שהצוות יצר מהם בבינה מלאכותית: NIKS במקום NIKE, KLL STAR במקום ALL STAR ו-adldas במקום adidas. על זוגות כאלה המודל לומד להבחין בין מקור לזיוף."
  },
  "skyler": {
   "kind": "text",
@@ -460,9 +460,9 @@
  "is-it-allowed-on-board": {
   "kind": "img",
   "src": "is-it-allowed-on-board.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic top-down smartphone photo of an open carry-on suitcase lying on a bed, packed with folded clothes, a toiletry pouch, a phone and a wallet, with a black power bank tucked between the clothes, a large shampoo bottle, and a pair of large scissors partly hidden under a sweater. Object-detection overlay drawn on top: a thin green bounding box around the power bank (allowed in carry-on), and bold red bounding boxes around the large shampoo bottle and the large scissors (not allowed in carry-on). Natural indoor daylight, realistic home setting, 16:9. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: צילום טלפון של תיק יד פתוח, שבו המערכת מסמנת בירוק פריט מותר (סוללה ניידת) ובאדום פריטים שאסור לעלות איתם למטוס בתיק יד, כמו בקבוק גדול ומספריים גדולים."
+  "source": "project",
+  "origin": "docs-public/Is it allowed on board_.pptx, slide 8 (How we measure), photo with the team's mock-up boxes, top part cropped",
+  "caption": "הדוגמה של הצוות מתוך ההצעה: צילום של מזוודה פתוחה. בירוק בקבוק גדול שהמערכת מצאה, ובאדום מקווקו בקבוק גדול שהיא פספסה, כך ייראו ההצלחות והטעויות בבדיקה."
  },
  "clearsight-adas": {
   "kind": "img",
@@ -585,9 +585,9 @@
  "drum-source-separation": {
   "kind": "img",
   "src": "drum-source-separation.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 photograph of a real acoustic drum kit in a warm wood-paneled recording studio, seen from a slightly elevated front angle. Each part of the kit is covered by a distinct translucent color mask like a segmentation overlay: the kick drum tinted blue, the snare tinted red, the hi-hat tinted yellow, the toms tinted green, and the crash and ride cymbals tinted purple. On a studio monitor on the mixing desk in the foreground, a single gray audio waveform on the left splits into five parallel waveform tracks on the right, each track colored to match one of the drum masks. Soft studio lighting, shallow depth of field, realistic materials. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: הקלטה אחת של כל ערכת התופים מתפצלת לחמישה ערוצים נפרדים, תוף בס, סנר, היי־האט, טומים ומצילות, כל אחד בצבע משלו."
+  "source": "project",
+  "origin": "README audio examples (Google Drive folder 'Separated stems examples - v1 vs v2 vs gt'): mix.wav and the v2 model's v2_kick/v2_snare/v2_tom.wav, seconds 32 to 38.5, rendered as log-frequency spectrograms",
+  "caption": "פלט אמיתי של המודל על הקלטת תופים מערכה שלא הופיעה באימון. למעלה הספקטרוגרמה של ההקלטה המלאה, ומתחתיה הערוצים שהמודל הפריד ממנה: תוף בס (באדום), סנר (בכתום) וטומים (בכחול)."
  },
  "sea-alert": {
   "kind": "text",
@@ -676,16 +676,16 @@
  "insideout-vision": {
   "kind": "img",
   "src": "insideout-vision.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic split image. Left half: view from a roadside traffic camera looking through a car windshield at a driver seen from a distance, face not identifiable, holding a phone, with a red bounding box around the hand holding the phone. Right half: the same scene from inside the car, dashboard and steering wheel. Daylight, realistic. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הרעיון: תמונה מתוך הרכב הופכת לתמונה כפי שמצלמת כביש הייתה רואה אותה דרך השמשה, והמערכת מסמנת היסח דעת כמו טלפון ביד."
+  "source": "project",
+  "origin": "insideout_vision_project (7).ipynb, cell 41 output (Generated column, rows c3 img_98282 and c4 img_88787)",
+  "caption": "תמונות אמיתיות שהצוות יצר: נהגים שצולמו בתוך הרכב הופכים לתמונה כפי שמצלמת כביש רואה אותם דרך השמשה. משמאל נהגת שמסמסת בטלפון, ומימין נהג שמדבר בטלפון."
  },
  "lomderech": {
   "kind": "img",
   "src": "lomderech.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 top-down aerial drone photograph of a busy four-way city intersection in daylight, with painted lane markings, zebra crosswalks on all four arms and pedestrians crossing. The road surface of each lane is tinted with a soft translucent color mask, a different color per approach road, and the crosswalks are highlighted with a pale yellow tint. Every vehicle is enclosed in a thin bounding box: private cars in white boxes, a city bus in a blue box, and a white ambulance with red stripes waiting at the end of a long queue in one congested lane in a bright red box, while the neighboring lane is nearly empty. Pedestrians are marked with small green boxes. Sharp, realistic asphalt texture and shadows. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: המערכת צובעת את הנתיבים ומעברי החצייה, מקיפה כל רכב והולך רגל, ומבליטה אמבולנס שמחכה בסוף נתיב פקוק."
+  "source": "project",
+  "origin": "TalLeb12/LomDerech proposal deck (prop.pdf), slide 6 \"Example Output\" (team mock-up, marked in the slide as illustration only)",
+  "caption": "הדוגמה של הצוות מתוך הצעת הפרויקט: משמאל שרטוט של צומת מלמעלה עם רכבים והולכי רגל, ומימין דוח הצומת שהמערכת אמורה להפיק ממנו: צורת הצומת, מספר הנתיבים ומעברי החצייה, ספירת רכבים לפי סוג ולפי כביש."
  },
  "screenline-inspector": {
   "kind": "img",
@@ -826,9 +826,9 @@
  "shopsense-vision": {
   "kind": "img",
   "src": "shopsense-vision.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic ceiling security camera view of a small record store aisle, a shopper holding up a vinyl record with a plain abstract colorful cover, slightly grainy CCTV look. Overlaid as computer vision output: a green bounding box around the record in the shopper's hands and a thin line connecting it to a small inset thumbnail of the same plain cover in the corner. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: המערכת מזהה את התקליט שהקונה מחזיק במצלמת האבטחה, ומוצאת את העטיפה המתאימה בקטלוג החנות."
+  "source": "project",
+  "origin": "BarDev1999/GenAiProject Data/000_Pink Floyd - The Dark Side Of The Moon_v00.jpg + Data/000_Pink Floyd - The Dark Side Of The Moon.jpg (pair also on final presentation slide 3)",
+  "caption": "משמאל: תמונה בסגנון מצלמת אבטחה, בשחור לבן ועם ידיים שמחזיקות את התקליט, שהצוות יצר בבינה מלאכותית. מימין: העטיפה המתאימה בקטלוג החנות, שהמערכת צריכה למצוא."
  },
  "adr-detect": {
   "kind": "text",
@@ -897,9 +897,9 @@
  "safesight": {
   "kind": "img",
   "src": "safesight.jpg",
-  "source": "illustration",
-  "gen_prompt": "Photorealistic 16:9 dashcam view from inside a car on a city street in dense fog and heavy rain at dusk, raindrops on the windshield, blurred headlights and wet reflective asphalt. Three pedestrians crossing at a crosswalk ahead, barely visible through the fog, each enclosed by a crisp bright green rectangular bounding box drawn tightly around the full body. No text, no numbers, no letters, no labels, no logos, no watermark anywhere.",
-  "caption": "כך נראה הפלט: תמונת רחוב בערפל ובגשם ממצלמת הרכב, והמערכת מסמנת במסגרת כל הולך רגל שחוצה את הכביש."
+  "source": "project",
+  "origin": "Slides/SafeSight GenAI Project Proposal.pdf/.pptx, slide 1 background photo (credited outside image used by the team)",
+  "caption": "תמונה מתוך מצגת ההצעה של הצוות: רחוב רטוב ועשן שמסתיר חלק מהתמונה, ובמסגרות כתומות מסומנים הולכי רגל שחוצים את הכביש, וגם רוכב אופניים וחפץ על הכביש."
  },
  "archaeolayout": {
   "kind": "img",
@@ -907,5 +907,19 @@
   "source": "project",
   "origin": "03_controlled_generation/audit/items/item_12.png (layout panel + generated image)",
   "caption": "משמאל: התוכנית שמודל השפה חילץ מהדוח, עם קירות (בחום), בור (בכחול) ומתקן (באדום). מימין: מבט העל שהמודל היוצר צייר לפי התוכנית."
+ },
+ "swellsight": {
+  "kind": "img",
+  "src": "swellsight.jpg",
+  "source": "project",
+  "origin": "slides/Final Presentation  2.pdf, page 6 (embedded images: original beach-cam photo, depth map beach_220, generated synthetic_0025), composed into one panel",
+  "caption": "תמונה אמיתית ממצלמת חוף (משמאל), מפת העומק שהמערכת מחשבת ממנה (למעלה מימין), וגל סינתטי שהצוות יצר בעזרתה כדי להרחיב את נתוני האימון (למטה מימין)."
+ },
+ "beachguard": {
+  "kind": "img",
+  "src": "beachguard.jpg",
+  "source": "project",
+  "origin": "GitHub shalomp20/GENAI_project, branch eda-ds-v1: docs/runB_ds_b1/example_val_pose_b1_0035.png (right panel, B_finetuned model output)",
+  "caption": "פלט אמיתי של המודל המכוונן על תמונת חוף סינתטית שהצוות יצר: שוחים מסומנים בירוק, ואנשים במצוקה מסומנים באדום."
  }
 }

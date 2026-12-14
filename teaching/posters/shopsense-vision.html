@@ -81,16 +81,35 @@
   .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
   .poster__foot a { color: inherit; }
   .poster__repo { color: var(--deep); font-weight: 700; }
+  .poster__close {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .poster__close[hidden] { display: none; }
+  .poster__close:hover, .poster__close:focus-visible { background: #0f766e; color: #fff; }
 </style>
 </head>
 <body>
+  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") x.click(); });
+  })();
+  </script>
   <article class="poster">
     <figure class="poster__media"><img src="../../assets/posters/shopsense-vision.jpg" alt="קונה בסופרמרקט מרים קופסה מהמדף, ומצלמה מסמנת את המוצר ביד"></figure>
     <div class="poster__body">
       <span class="poster__name">ShopSense Vision</span>
       <h1>ה-AI רואה מה הקונים מרימים מהמדף</h1>
       <div class="poster__story"><p>הקופה רושמת מה הקונים קנו, אבל לא מה הם הרימו, בחנו והחזירו למדף. המידע הזה חשוב לחנות, כי הוא מראה אילו מוצרים מושכים תשומת לב גם אם בסוף לא נמכרו.</p><p>הצוות בחר מקרה מבחן: חנות תקליטים. המערכת מקבלת תמונה ממצלמת האבטחה של קונה שמחזיק תקליט, ומוצאת את העטיפה המתאימה בקטלוג הדיגיטלי של החנות. זה לא פשוט: תמונות האבטחה מטושטשות, לפעמים בשחור לבן, והיד של הקונה מסתירה חלק מהעטיפה.</p><p>לא היו מספיק תמונות כאלה לאימון, ולכן הצוות יצר אותן בעצמו. בינה מלאכותית יוצרת הוסיפה לתמונות של עטיפות ידיים שמחזיקות את התקליט, וכך נוצרו אלפי דוגמאות. ברוב המקרים המערכת מצאה את העטיפה הנכונה גם כשמדובר בעטיפות שלא ראתה בזמן האימון.</p></div>
-      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/shopsense-vision.jpg" alt="" loading="lazy"><span class="demo__src">המחשה</span></div><figcaption>כך נראה הפלט: המערכת מזהה את התקליט שהקונה מחזיק במצלמת האבטחה, ומוצאת את העטיפה המתאימה בקטלוג החנות.</figcaption></figure>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/shopsense-vision.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>משמאל: תמונה בסגנון מצלמת אבטחה, בשחור לבן ועם ידיים שמחזיקות את התקליט, שהצוות יצר בבינה מלאכותית. מימין: העטיפה המתאימה בקטלוג החנות, שהמערכת צריכה למצוא.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>קמעונאות</li><li>ניתוח וידאו</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>בר סברו, ארבל קורן, נוי לייבוביץ&#x27;</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2025<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/BarDev1999/GenAiProject" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

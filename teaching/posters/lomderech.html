@@ -81,16 +81,35 @@
   .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
   .poster__foot a { color: inherit; }
   .poster__repo { color: var(--deep); font-weight: 700; }
+  .poster__close {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .poster__close[hidden] { display: none; }
+  .poster__close:hover, .poster__close:focus-visible { background: #0f766e; color: #fff; }
 </style>
 </head>
 <body>
+  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") x.click(); });
+  })();
+  </script>
   <article class="poster">
     <figure class="poster__media"><img src="../../assets/posters/lomderech.jpg" alt="איור של צומת עירוני ממבט על, עם נתיבים, מעברי חצייה, מכוניות, אוטובוס ואמבולנס שממתינים ברמזור."></figure>
     <div class="poster__body">
       <span class="poster__name">LomDerech</span>
       <h1>AI שקורא צומת שלם מתמונה אחת</h1>
       <div class="poster__story"><p>בצומת עמוס, נתיב אחד יכול להיות פקוק לגמרי בזמן שהנתיב השכן ריק, ולפעמים מחכה בסוף התור אמבולנס. היום אין למהנדס התנועה תמונת מצב אחת שמראה גם את העומס בכל נתיב וגם את רכב החירום.</p><p>הצוות מפתח מערכת שמקבלת תמונה אחת של הצומת, מצולמת מלמעלה, ומפיקה דוח בפורמט קבוע. שלב ראשון מסמן כבישים, נתיבים ומעברי חצייה. שלב שני מאתר רכבים והולכי רגל ומבחין בין רכב פרטי, אוטובוס, אמבולנס, ניידת משטרה וכבאית. שלב שלישי משייך כל רכב לנתיב וסופר. את תמונות האימון יוצרים מודלים יוצרים, שמוסיפים רכבים והולכי רגל לתמונות של צמתים אמיתיים ומשנים בהן תאורה ומזג אוויר.</p><p>פרט מעניין: המערכת אינה מנחשת. כשסימוני הכביש לא ברורים, או כשאי אפשר לשייך רכב לנתיב אחד בביטחון, הדוח כותב &quot;לא ידוע&quot;. כך מי שקורא את הדוח יודע בדיוק על מה אפשר לסמוך.</p></div>
-      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/lomderech.jpg" alt="" loading="lazy"><span class="demo__src">המחשה</span></div><figcaption>כך נראה הפלט: המערכת צובעת את הנתיבים ומעברי החצייה, מקיפה כל רכב והולך רגל, ומבליטה אמבולנס שמחכה בסוף נתיב פקוק.</figcaption></figure>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/lomderech.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>הדוגמה של הצוות מתוך הצעת הפרויקט: משמאל שרטוט של צומת מלמעלה עם רכבים והולכי רגל, ומימין דוח הצומת שהמערכת אמורה להפיק ממנו: צורת הצומת, מספר הנתיבים ומעברי החצייה, ספירת רכבים לפי סוג ולפי כביש.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>נתונים סינתטיים</li><li>עיר חכמה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>טל ליבוביץ, לביא מפגאוקר, מתן אלגריסי</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/TalLeb12/LomDerech" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

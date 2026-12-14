@@ -81,16 +81,35 @@
   .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
   .poster__foot a { color: inherit; }
   .poster__repo { color: var(--deep); font-weight: 700; }
+  .poster__close {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .poster__close[hidden] { display: none; }
+  .poster__close:hover, .poster__close:focus-visible { background: #0f766e; color: #fff; }
 </style>
 </head>
 <body>
+  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") x.click(); });
+  })();
+  </script>
   <article class="poster">
     <figure class="poster__media"><img src="../../assets/posters/insideout-vision.jpg" alt="איור של מכונית בכביש הנראית מזווית מצלמה גבוהה בצד הדרך, דרך שמשה עם בוהק שמש, ובתוכה נהג המחזיק טלפון ביד"></figure>
     <div class="poster__body">
       <span class="poster__name">InsideOut Vision</span>
       <h1>ה-AI מזהה נהג עם טלפון, דרך השמשה</h1>
       <div class="poster__story"><p>נהג שמסמס בזמן נסיעה מסכן את עצמו ואת כל מי שסביבו. מצלמות אכיפה בצד הדרך אמורות לזהות זאת, אבל הן מצלמות מרחוק, מזווית חדה ודרך שמשה מלאה בוהק והשתקפויות. מודלים שאומנו על תמונות מתוך הרכב מתקשים בתנאים כאלה, ואדם נדרש לבדוק כל תמונה שסומנה.</p><p>הצוות לקח מאגר ציבורי של יותר מעשרים אלף תמונות נהגים שצולמו בתוך הרכב, מסומנות לפי עשרה סוגי התנהגות, ממסמוס ושיחת טלפון ועד שתייה והושטת יד לאחור. בעזרת ControlNet ו-Stable Diffusion הפך אותן לתמונות כפי שמצלמת כביש רואה אותן, ועליהן הוא מאמן ומשווה שני מודלי סיווג.</p><p>הפרט המעניין: מה שקובע את סוג העבירה הוא תנוחת הידיים והגוף. ControlNet שומר על התנוחה המקורית בדיוק, ו-Stable Diffusion מוסיף רק את הנוף החיצוני, הבוהק וההשתקפויות. כך התווית המקורית נשארת נכונה גם בתמונה החדשה, בלי צורך לתייג אלפי תמונות מחדש.</p></div>
-      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/insideout-vision.jpg" alt="" loading="lazy"><span class="demo__src">המחשה</span></div><figcaption>כך נראה הרעיון: תמונה מתוך הרכב הופכת לתמונה כפי שמצלמת כביש הייתה רואה אותה דרך השמשה, והמערכת מסמנת היסח דעת כמו טלפון ביד.</figcaption></figure>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/insideout-vision.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>תמונות אמיתיות שהצוות יצר: נהגים שצולמו בתוך הרכב הופכים לתמונה כפי שמצלמת כביש רואה אותם דרך השמשה. משמאל נהגת שמסמסת בטלפון, ומימין נהג שמדבר בטלפון.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>בינה מלאכותית יוצרת</li><li>בטיחות בדרכים</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>עמית פרילינג, גל שמואלי</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/galshmueli/Driver-Distraction-Detection-GenAI" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>

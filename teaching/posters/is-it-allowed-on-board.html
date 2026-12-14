@@ -81,16 +81,35 @@
   .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
   .poster__foot a { color: inherit; }
   .poster__repo { color: var(--deep); font-weight: 700; }
+  .poster__close {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .poster__close[hidden] { display: none; }
+  .poster__close:hover, .poster__close:focus-visible { background: #0f766e; color: #fff; }
 </style>
 </head>
 <body>
+  <a class="poster__close" href="./index.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") x.click(); });
+  })();
+  </script>
   <article class="poster">
     <figure class="poster__media"><img src="../../assets/posters/is-it-allowed-on-board.jpg" alt="איור של מזוודה פתוחה על מיטה עם בגדים מקופלים, סוללה ניידת, בקבוק ומספריים ביניהם, וטלפון שמצלם אותה מלמעלה"></figure>
     <div class="poster__body">
       <span class="poster__name">Is It Allowed on Board?</span>
       <h1>ה-AI בודק את המזוודה לפני הטיסה</h1>
       <div class="poster__story"><p>הכללים לגבי מה מותר בתיק משתנים לעיתים קרובות, ושונים בין מדינות וחברות תעופה. סוללה ניידת מותרת בתיק היד אבל לא במזוודה, ובקבוק גדול להפך. נוסעים רבים מגלים את הטעות רק בבידוק הביטחוני, ונאלצים להיפרד מהפריט.</p><p>הצוות בונה מערכת שמקבלת צילום טלפון של תיק פתוח, ואת סוג התיק: יד או מזוודה. מודל זיהוי מאתר את הפריטים, וטבלת כללים פשוטה קובעת אם התיק תקין או שיש בו בעיה. אין מאגר ציבורי של תמונות תיקים ארוזים, ולכן התמונות צולמו בבית, מתיק פרוש ועד תיק ארוז לגמרי.</p><p>הפרט המעניין: כדי להוסיף נתוני אימון, מסמנים אזור בתמונה אמיתית ומתארים במילים פריט, למשל סוללה שחורה בין בגדים מקופלים. Stable Diffusion מצייר את הפריט רק בתוך האזור המסומן, ולכן המסגרת של הפריט ידועה מראש וכל תמונה חדשה מגיעה מתויגת.</p></div>
-      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/is-it-allowed-on-board.jpg" alt="" loading="lazy"><span class="demo__src">המחשה</span></div><figcaption>כך נראה הפלט: צילום טלפון של תיק יד פתוח, שבו המערכת מסמנת בירוק פריט מותר (סוללה ניידת) ובאדום פריטים שאסור לעלות איתם למטוס בתיק יד, כמו בקבוק גדול ומספריים גדולים.</figcaption></figure>
+      <figure class="poster__demo"><div class="demo__frame"><img src="../../assets/posters/demo/is-it-allowed-on-board.jpg" alt="" loading="lazy"><span class="demo__src">מתוך הפרויקט</span></div><figcaption>הדוגמה של הצוות מתוך ההצעה: צילום של מזוודה פתוחה. בירוק בקבוק גדול שהמערכת מצאה, ובאדום מקווקו בקבוק גדול שהיא פספסה, כך ייראו ההצלחות והטעויות בבדיקה.</figcaption></figure>
       <ul class="poster__tags"><li>ראייה ממוחשבת</li><li>בינה מלאכותית יוצרת</li><li>תעופה</li></ul>
       <p class="poster__credit">בנו את הפרויקט: <b>יובל זר</b><br>מודלים גנרטיביים עמוקים, מכון טכנולוגי חולון, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/yuvalzer/Is-it-allowed-on-board-" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
