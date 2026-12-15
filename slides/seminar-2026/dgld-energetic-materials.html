@@ -1,6 +1,395 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Scientific seminar deck: DGLD: Domain-Gated Latent Diffusion for the Discovery of Novel Energetic Materials"><title>DGLD | Generate, screen, validate — Research Seminar</title><style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#0a1018;--panel:#111c28;--panel2:#162433;--text:#f3f7fb;--muted:#a4b3c3;--line:#243549;--accent:#6bd6c5;--slide-accent:var(--accent)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Manrope,Inter,system-ui,sans-serif}body{overflow:hidden}.stage{width:100vw;height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 75% 20%,color-mix(in srgb,var(--slide-accent) 13%,transparent),transparent 34%),linear-gradient(145deg,#0c131d,#080d13)}.slide{display:none;position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);padding:5.5% 7%;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.015),transparent 50%)}.slide.active{display:flex;flex-direction:column}.slide:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--slide-accent),transparent 72%)}.slide:after{content:"";position:absolute;right:-12%;bottom:-49%;width:45%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--slide-accent) 17%,transparent);border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.012),0 0 0 84px rgba(255,255,255,.01);pointer-events:none}.eyebrow{font:500 clamp(9px,1vw,16px) 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--slide-accent);margin:0 0 1.4em}.slide h1{font-size:clamp(26px,4.1vw,66px);line-height:1.08;letter-spacing:-.045em;max-width:1050px;margin:0 0 .34em;font-weight:800}.slide h2{font-size:clamp(22px,3vw,48px);line-height:1.1;letter-spacing:-.035em;margin:0 0 .35em;max-width:1050px}.dek{font-size:clamp(13px,1.48vw,24px);line-height:1.5;color:#c5d0db;max-width:930px;margin:0 0 1.7em}.authors{font-size:clamp(11px,1vw,16px);color:var(--muted);margin-top:auto}.tag{display:inline-flex;padding:.55em .85em;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 clamp(9px,.8vw,13px) 'DM Mono',monospace;margin-bottom:1.4em}.hero-grid,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1em;margin-top:auto;position:relative;z-index:1}.hero-grid .tile{min-height:9em}.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:1.2em 1.35em;position:relative;z-index:1}.tile p{font-size:clamp(12px,1.25vw,20px);line-height:1.42;margin:.75em 0 0;color:#dce5ee}.dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--slide-accent);box-shadow:0 0 14px var(--slide-accent)}.flow{display:flex;align-items:stretch;gap:.75em;margin:auto 0;position:relative;z-index:1}.flow .tile{flex:1;min-height:8.5em;display:flex;flex-direction:column;justify-content:flex-start}.flow .tile:not(:last-child):after{content:"›";position:absolute;right:-.65em;top:38%;font-size:2em;color:var(--slide-accent);z-index:3}.callout{margin:auto 0;max-width:920px;border-left:3px solid var(--slide-accent);padding:1.4em 1.8em;background:linear-gradient(90deg,color-mix(in srgb,var(--slide-accent) 12%,transparent),transparent);position:relative;z-index:1}.callout .tile{background:transparent;border:0;padding:0}.callout .tile p{font-size:clamp(20px,2.2vw,35px);line-height:1.35;color:#e9f1f7}.slidesource{position:absolute;left:7%;bottom:3.3%;font:400 clamp(8px,.68vw,11px) 'DM Mono',monospace;color:#8798a9;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slidesource a{color:inherit}.chrome{position:fixed;bottom:0;left:0;right:0;height:52px;background:rgba(8,13,19,.92);border-top:1px solid #1b2a39;display:flex;align-items:center;gap:12px;padding:0 18px;z-index:9}.chrome button{background:#172433;color:#dbe6ef;border:1px solid #304256;border-radius:8px;padding:7px 12px;cursor:pointer;font:500 12px Manrope}.chrome button:hover{border-color:var(--accent);color:white}.counter{font:12px 'DM Mono',monospace;color:var(--muted);min-width:68px}.progress{height:3px;background:#203040;flex:1;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.deckname{font-size:11px;color:#93a6b8;max-width:27vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hint{font:10px 'DM Mono',monospace;color:#77899c}@media(max-width:720px){.slide{padding:7% 6% 11%}.hero-grid,.cards{grid-template-columns:1fr;gap:.55em}.hero-grid .tile,.tile{padding:.68em .9em}.tile p{margin:.3em 0 0;font-size:clamp(11px,2.5vw,16px)}.flow{flex-direction:column;gap:.5em}.flow .tile{min-height:0}.flow .tile:not(:last-child):after{content:"⌄";right:50%;top:auto;bottom:-.65em;font-size:1.4em}.dek{margin-bottom:.8em}.chrome{height:46px;padding:0 9px;gap:6px}.chrome button{padding:6px 8px}.hint{display:none}}
-.refline{color:#cad5df;font-size:16px;line-height:1.6}.refline a{color:var(--slide-accent)}</style></head><body><main class="stage" id="stage"><section class="slide active" style="--slide-accent:#f79a70" aria-label="Slide 1"><p class="eyebrow">2026 research seminar · paper briefing</p><span class="tag">arXiv preprint · 2026</span><h1>DGLD: Domain-Gated Latent Diffusion for the Discovery of Novel Energetic Materials</h1><p class="dek">A generated energetic material must satisfy chemistry, novelty, and performance constraints—and computational predictions must survive first-principles validation.</p><div class="hero-grid"><div class="tile"><span class="dot"></span><p>Generate candidates in a sparse-label domain</p></div><div class="tile"><span class="dot"></span><p>Avoid memorizing known high performers</p></div><div class="tile"><span class="dot"></span><p>Validate the most promising structures with DFT</p></div></div><p class="authors">Yehudit Aperstein, Alexander Apartsin</p><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 2"><p class="eyebrow">DGLD | Generate, screen, validate · 01</p><h2>Motivation: a sparse and high-stakes search</h2><p class="dek">The paper describes a CHNO dataset of about 66,000 molecules, only about 3,000 with experimental or DFT-quality measurements.</p><div class="cards"><div class="tile"><span class="dot"></span><p>Performance labels are sparse</p></div><div class="tile"><span class="dot"></span><p>Naïve generation can memorize a high-performance tail</p></div><div class="tile"><span class="dot"></span><p>Extrapolation without calibration can be misleading</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 3"><p class="eyebrow">DGLD | Generate, screen, validate · 02</p><h2>The gap: novelty and target performance conflict</h2><p class="dek">A candidate can be novel but weak, or powerful but a near-duplicate. The objective is the productive region where both hold after rigorous validation.</p><div class="flow"><div class="tile"><span class="dot"></span><p>Known high performer → easy to imitate</p></div><div class="tile"><span class="dot"></span><p>Novel structure → uncertain chemistry</p></div><div class="tile"><span class="dot"></span><p>Useful discovery → novel + on-target + validated</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 4"><p class="eyebrow">DGLD | Generate, screen, validate · 03</p><h2>DGLD: gate the domain, guide the samples</h2><p class="dek">The method combines a label-quality gate during training, multi-task score guidance during sampling, and a chemistry-to-DFT validation funnel.</p><div class="flow"><div class="tile"><span class="dot"></span><p>Quality-gate training labels</p></div><div class="tile"><span class="dot"></span><p>Learn latent diffusion over chemical structures</p></div><div class="tile"><span class="dot"></span><p>Guide samples toward multiple score targets</p></div><div class="tile"><span class="dot"></span><p>Filter for chemical validity and novelty</p></div><div class="tile"><span class="dot"></span><p>Audit final leads with DFT</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 5"><p class="eyebrow">DGLD | Generate, screen, validate · 04</p><h2>A validation funnel, not a single model score</h2><p class="dek">The work compares with SMILES-LSTM, SELFIES-GA, and REINVENT 4, emphasizing that apparent performance can collapse under novelty or DFT checks.</p><div class="cards"><div class="tile"><span class="dot"></span><p>Chemical validity</p></div><div class="tile"><span class="dot"></span><p>Novelty vs. 65,980 training molecules</p></div><div class="tile"><span class="dot"></span><p>Predicted performance</p></div><div class="tile"><span class="dot"></span><p>First-principles DFT audit</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 6"><p class="eyebrow">DGLD | Generate, screen, validate · 05</p><h2>Twelve leads pass DFT validation</h2><p class="dek">The paper reports 12 DFT-confirmed novel leads. Lead L1 reaches calibrated density 2.09 g/cm³ and detonation velocity 8.25 km/s, with nearest-neighbor Tanimoto 0.27.</p><div class="cards"><div class="tile"><span class="dot"></span><p>L1: 2.09 g/cm³; 8.25 km/s</p></div><div class="tile"><span class="dot"></span><p>Co-headline E1: calibrated detonation velocity 9.00 km/s</p></div><div class="tile"><span class="dot"></span><p>The two leads belong to disjoint chemotype families</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 7"><p class="eyebrow">DGLD | Generate, screen, validate · 06</p><h2>Why the baselines matter</h2><p class="dek">The paper reports exact memorization for 18.3% of SMILES-LSTM outputs; SELFIES-GA’s best novel candidate loses 3.5 km/s under DFT audit. These are different failure modes.</p><div class="callout"><div class="tile"><span class="dot"></span><p>Memorization can masquerade as discovery</p></div><div class="tile"><span class="dot"></span><p>Novelty can come with performance collapse</p></div><div class="tile"><span class="dot"></span><p>DFT validation changes which candidates look promising</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 8"><p class="eyebrow">DGLD | Generate, screen, validate · 07</p><h2>Claim and evidence boundary</h2><p class="dek">The authors report DGLD as the only compared method to land in the productive quadrant at DFT level. The outputs are computational leads, not synthesized compounds or measured performance.</p><div class="cards"><div class="tile"><span class="dot"></span><p>Synthesis and experimental safety testing remain necessary</p></div><div class="tile"><span class="dot"></span><p>DFT and calibration uncertainty must be tracked</p></div><div class="tile"><span class="dot"></span><p>Do not equate predicted energetic performance with operational suitability</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 9"><p class="eyebrow">DGLD | Generate, screen, validate · 08</p><h2>Discussion: the method is the funnel</h2><p class="dek">The contribution is not only latent diffusion. It is the coupling of label quality, guided generation, novelty checks, and first-principles auditing.</p><div class="callout"><div class="tile"><span class="dot"></span><p>The final candidate is a scientific claim only after it survives the validation chain.</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section><section class="slide" style="--slide-accent:#f79a70" aria-label="Slide 10"><p class="eyebrow">DGLD | Generate, screen, validate · 09</p><h2>Take-home</h2><p class="dek">DGLD targets a difficult discovery objective: generate candidates that are both structurally novel and computationally on-target after high-fidelity validation.</p><div class="cards"><div class="tile"><span class="dot"></span><p>Sparse labels require explicit quality control</p></div><div class="tile"><span class="dot"></span><p>Novelty and performance must be assessed jointly</p></div><div class="tile"><span class="dot"></span><p>DFT results motivate synthesis; they do not replace it</p></div></div><div class="slidesource"><a href="https://arxiv.org/abs/2605.26540" target="_blank" rel="noopener">Paper source · https://arxiv.org/abs/2605.26540</a></div></section></main><nav class="chrome" aria-label="Slide controls"><button id="prev" aria-label="Previous slide">← Back</button><span class="counter" id="counter">01 / 10</span><button id="next" aria-label="Next slide">Next →</button><div class="progress"><i id="bar"></i></div><span class="deckname">DGLD | Generate, screen, validate</span><span class="hint">← → SPACE · F fullscreen · Home/End</span></nav><script>
-const slides=[...document.querySelectorAll('.slide')],counter=document.querySelector('#counter'),bar=document.querySelector('#bar');let n=0;function show(i){n=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===n));counter.textContent=String(n+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((n+1)/slides.length*100)+'%';document.documentElement.style.setProperty('--accent',getComputedStyle(slides[n]).getPropertyValue('--slide-accent').trim())}document.querySelector('#prev').onclick=()=>show(n-1);document.querySelector('#next').onclick=()=>show(n+1);document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(n+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(n-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()});let x=0;document.addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>55)show(n+(d<0?1:-1))},{passive:true});show(0);
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DGLD: molecular generation with mixed-quality labels</title>
+  <style>
+    :root {
+      --text: #1a1d21;
+      --muted: #59626c;
+      --blue: #1f5fa8;
+      --orange: #c9651b;
+      --rule: #e3e7eb;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #fff; color: var(--text); }
+    body { overflow: hidden; font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    #stage { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+    .slide { display: none; position: absolute; inset: 0; padding: 46px 72px 0; background: #fff; }
+    .slide.active { display: block; }
+    .slide > h2 {
+      display: flex; align-items: flex-end; height: 96px; margin: 0;
+      padding-bottom: 13px; border-bottom: 1.5px solid var(--blue);
+      font-size: 33px; line-height: 1.2; font-weight: 600;
+    }
+    .body { position: absolute; inset: 170px 72px 50px; display: flex; flex-direction: column; gap: 24px; }
+    .foot {
+      position: absolute; right: 72px; bottom: 17px; left: 72px;
+      display: flex; justify-content: space-between; color: var(--muted); font-size: 14px;
+    }
+    .foot a { color: inherit; text-decoration: none; }
+    .foot a:hover, .foot a:focus-visible { text-decoration: underline; }
+    p { font-size: 25px; line-height: 1.42; margin: 0; }
+    ul { margin: 0; padding-left: 24px; }
+    li { font-size: 25px; line-height: 1.4; margin: 0 0 16px; }
+    li:last-child { margin: 0; }
+    .small { font-size: 21px; }
+    .cap { font-size: 16.5px; line-height: 1.4; color: var(--muted); }
+    h3 { margin: 0 0 5px; color: var(--blue); font-size: 21px; font-weight: 600; }
+    .two, .three { display: grid; align-items: start; }
+    .two { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .two > div { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+    .two p { font-size: 23px; }
+    .three { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .three p { font-size: 22px; }
+    .ex { border-left: 3px solid var(--blue); padding: 3px 0 3px 20px; }
+    .ex.alt { border-color: var(--orange); }
+    .ex p, .two .ex p { font-size: 22px; line-height: 1.45; }
+    .ex .lab, .two .ex .lab { font-size: 17px; color: var(--muted); margin-bottom: 5px; }
+    mark { background: #fbe9dc; color: inherit; padding: 0 3px; }
+    .b { color: var(--blue); font-weight: 600; }
+    table {
+      border-collapse: collapse; width: 100%; font-size: 21px; line-height: 1.35;
+      border-block: 1.5px solid var(--text);
+    }
+    th, td { padding: 8px 12px 8px 0; text-align: left; }
+    th { border-bottom: 1px solid var(--text); font-weight: 600; vertical-align: bottom; }
+    td { vertical-align: top; border-bottom: 1px solid var(--rule); }
+    tr:last-child td { border-bottom: 0; }
+    tr.hl td { color: var(--blue); font-weight: 600; }
+    .flow { display: flex; align-items: stretch; }
+    .flow .st { flex: 1; border: 1.2px solid #9aa4af; padding: 14px 15px; }
+    .flow .st.k { border: 2px solid var(--blue); }
+    .flow b { display: block; margin-bottom: 6px; font-size: 20.5px; line-height: 1.25; }
+    .flow span { display: block; color: #3d454d; font-size: 18px; line-height: 1.36; }
+    .flow i {
+      flex: 0 0 30px; display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-style: normal; font-size: 21px;
+    }
+    figure { margin: 0; }
+    .bar-chart { margin: 17px 0 10px; }
+    .bar-label { margin-bottom: 5px; font-size: 18px; }
+    .bar-track {
+      position: relative; height: 29px; margin-bottom: 13px;
+      border-left: 1px solid #a7b1ba; background: repeating-linear-gradient(
+        to right, transparent 0 calc(25% - 1px), var(--rule) calc(25% - 1px) 25%);
+    }
+    .bar { width: var(--share); height: 100%; background: var(--blue); }
+    .bar.secondary { background: #7497ba; }
+    .value { position: absolute; left: calc(var(--share) + 9px); top: 3px; font-size: 17px; font-weight: 600; }
+    .scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    .title { padding: 0 110px; flex-direction: column; justify-content: center; }
+    .slide.title.active { display: flex; }
+    .title .v { margin-bottom: 22px; color: var(--blue); font-size: 20px; }
+    .title h1 { margin: 0 0 30px; font-size: 45px; line-height: 1.18; font-weight: 600; }
+    .title .a { margin-bottom: 8px; font-size: 24px; }
+    .title .l, .title .l a { color: var(--muted); font-size: 19px; }
+    #nav { position: fixed; right: 10px; bottom: 8px; display: flex; gap: 4px; opacity: 0; transition: opacity .2s; }
+    body:hover #nav, #nav:focus-within { opacity: 1; }
+    #nav button {
+      border: 1px solid #cdd3d9; background: #fff; color: #3d454d;
+      padding: 3px 11px; font: inherit; font-size: 15px; cursor: pointer;
+    }
+    #nav button:disabled { opacity: .4; cursor: default; }
+    @media (hover: none) { #nav { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #nav { transition: none; } }
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body { height: auto; overflow: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      #nav { display: none; }
+      #stage { position: static; height: auto; transform: none !important; }
+      .slide { display: block; position: relative; inset: auto; width: 1280px; height: 720px; break-after: page; }
+      .slide.title { display: flex; }
+      .slide:last-child { break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+<main id="stage" aria-label="DGLD research seminar">
+  <section class="slide title active" aria-labelledby="slide-1">
+    <p class="v">arXiv preprint, May 2026</p>
+    <h1 id="slide-1">DGLD: molecular generation with mixed-quality labels</h1>
+    <p class="a">Yehudit Aperstein, Alexander Apartsin</p>
+    <p class="l"><a href="https://arxiv.org/abs/2605.26540v1">arxiv.org/abs/2605.26540v1</a></p>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-2">
+    <h2 id="slide-2">Two molecules can have equally precise-looking labels</h2>
+    <div class="body">
+      <div class="two">
+        <div class="ex">
+          <div>
+            <p class="lab">Record A · direct measurement</p>
+            <p>The structure is known, and its property was measured. The model can use this record to learn how the property relates to structure.</p>
+          </div>
+        </div>
+        <div class="ex alt">
+          <div>
+            <p class="lab">Record B · model estimate</p>
+            <p>The structure is known, and its property came from a predictor. The structure can still teach the model about molecules, even if the estimate is unreliable.</p>
+          </div>
+        </div>
+      </div>
+      <p>How can a generator learn from both records while keeping <mark>label reliability</mark> visible during training?</p>
+      <p class="cap">Illustrative records. See §3.1 for the paper’s four label sources.</p>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>2</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-3">
+    <h2 id="slide-3">Why it matters: a large dataset can hide a shortage of reliable labels</h2>
+    <div class="body">
+      <ul>
+        <li>Inverse design starts with a property goal and asks which structures could satisfy it. A learned generator can explore more structures than researchers can evaluate individually.</li>
+        <li>The study uses a labelled collection of <span class="b">65,980 molecules</span>. Estimates from empirical formulas and learned predictors dominate the labels for several properties.</li>
+        <li>The study asks whether a model can use those structures to learn chemical diversity while grounding property-conditioned generation in the higher-quality evidence.</li>
+      </ul>
+      <p class="cap">Energetic materials are the case study. Corpus size and label composition are reported in §3 and Figure 5.</p>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>3</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-4">
+    <h2 id="slide-4">What makes the search difficult</h2>
+    <div class="body">
+      <div class="three">
+        <div>
+          <h3>Weak labels dominate by volume</h3>
+          <p>Treating every label as equally reliable gives the noisier estimates more influence over what the model learns about target properties.</p>
+        </div>
+        <div>
+          <h3>High scores can come from memory</h3>
+          <p>A model can return a familiar structure with a strong score. A novelty check has to compare the output with known structures.</p>
+        </div>
+        <div>
+          <h3>Predictors can fail on unfamiliar structures</h3>
+          <p>An inexpensive predictor can give a confident score outside the chemistry it learned. A separate calculation can change the assessment.</p>
+        </div>
+      </div>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>4</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-5">
+    <h2 id="slide-5">Prior work tackles different parts of the discovery problem</h2>
+    <div class="body">
+      <table aria-label="Prior approaches and their limitations">
+        <colgroup><col style="width:25%"><col style="width:35%"><col style="width:40%"></colgroup>
+        <thead><tr><th scope="col">Approach</th><th scope="col">What it provides</th><th scope="col">What remains open</th></tr></thead>
+        <tbody>
+          <tr><td>Empirical formulas</td><td>Fast property estimates from known inputs</td><td>Reliability varies with chemical regime.</td></tr>
+          <tr><td>Learned property predictors</td><td>Scores for supplied structures</td><td>A separate method must propose structures.</td></tr>
+          <tr><td>Sequence generators</td><td>New samples from a learned distribution</td><td>High-scoring samples can repeat the training set.</td></tr>
+          <tr><td>Search with learned scores</td><td>Proposals ranked by a property proxy</td><td>The best proxy scores may change substantially under physical re-evaluation.</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Approaches discussed in §2 and tested in the baseline comparison in Table 8.</p>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>5</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-6">
+    <h2 id="slide-6">Our approach: gate by label quality, then audit the output</h2>
+    <div class="body">
+      <div class="flow" aria-label="DGLD pipeline">
+        <div class="st"><b>Encode structures</b><span>A molecular autoencoder represents each structure as a vector.</span></div>
+        <i aria-hidden="true">→</i>
+        <div class="st k"><b>Train a denoiser</b><span>The label gate controls which property values can condition training.</span></div>
+        <i aria-hidden="true">→</i>
+        <div class="st"><b>Guide sampling</b><span>A separate multitask model supplies signals during denoising.</span></div>
+        <i aria-hidden="true">→</i>
+        <div class="st"><b>Decode and audit</b><span>Proposed structures are screened and shortlisted for physical checks.</span></div>
+      </div>
+      <p>The gate acts during training. The score model acts during generation. The audit evaluates the decoded structures after generation.</p>
+      <p class="cap">Conceptual view of the pipeline in Figure 6 and §4.</p>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>6</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-7">
+    <h2 id="slide-7">Four trust tiers determine how each label is used</h2>
+    <div class="body">
+      <table aria-label="Label trust tiers and roles in training">
+        <colgroup><col style="width:10%"><col style="width:37%"><col style="width:53%"></colgroup>
+        <thead><tr><th scope="col">Tier</th><th scope="col">Where the label comes from</th><th scope="col">Role in training</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>A</td><td>Experimental measurements</td><td>Learn how properties relate to structure.</td></tr>
+          <tr class="hl"><td>B</td><td>Density-functional theory (DFT)</td><td>Learn how properties relate to structure.</td></tr>
+          <tr><td>C</td><td>Empirical formula estimates</td><td>Learn from the structure with the property label masked.</td></tr>
+          <tr><td>D</td><td>Learned predictor estimates</td><td>Learn from the structure with the property label masked.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">The gate separates learning which structures are plausible from learning which structures are associated with a given property.</p>
+      <p class="cap">Adapted from Table 1 in the May preprint.</p>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>7</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-8">
+    <h2 id="slide-8">How it is evaluated: screen cheaply, then check the shortlist</h2>
+    <div class="body">
+      <div class="flow" aria-label="Four stages of the computational audit">
+        <div class="st"><b>Chemistry screen</b><span>Check decoded structures against chemistry rules.</span></div>
+        <i aria-hidden="true">→</i>
+        <div class="st"><b>Reranking</b><span>Consider several criteria when choosing the shortlist.</span></div>
+        <i aria-hidden="true">→</i>
+        <div class="st"><b>Fast physics check</b><span>Use a less expensive calculation for preliminary triage.</span></div>
+        <i aria-hidden="true">→</i>
+        <div class="st k"><b>DFT audit</b><span>Check for a local energy minimum and refine property estimates.</span></div>
+      </div>
+      <div class="two">
+        <div><h3>Novelty</h3><p>Compare structures with the training corpus and check whether exact matches appear in PubChem.</p></div>
+        <div><h3>Physical evidence</h3><p>Compare predictions before and after the audit. Crystal packing and experimental behavior remain uncertain.</p></div>
+      </div>
+      <p class="cap">§4.10, §§5.2–5.4 and §6. The novelty checks and the physics audit answer different questions.</p>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>8</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-9">
+    <h2 id="slide-9">Result: novelty and a high proxy score are separate tests</h2>
+    <div class="body">
+      <table aria-label="Baseline evidence in the May preprint">
+        <colgroup><col style="width:19%"><col style="width:40%"><col style="width:41%"></colgroup>
+        <thead><tr><th scope="col">Method</th><th scope="col">What the paper observed</th><th scope="col">Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>SMILES-LSTM</td><td>18.3% of generated outputs were exact corpus matches across three seeds.</td><td>High scores can reflect rediscovery.</td></tr>
+          <tr><td>SELFIES-GA</td><td>A strong novel proposal’s estimated velocity fell by about 3.5 km/s after the audit.</td><td>Proxy error can change which candidates look promising.</td></tr>
+          <tr><td>REINVENT 4</td><td>Produced novel structures. Its headline performance score came from a surrogate model.</td><td>Its best reported score has a different level of evidence.</td></tr>
+          <tr class="hl"><td>DGLD</td><td>The study reports candidates that were novel and competitive after the audit.</td><td>Both criteria held for the audited shortlist in the reported comparison.</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Table 8 and the accompanying baseline analysis. The extent of the DFT audit differed across methods.</p>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>9</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-10">
+    <h2 id="slide-10">Result: novelty depends on what you compare against</h2>
+    <div class="body">
+      <div class="two">
+        <div>
+          <figure aria-labelledby="novelty-chart-title">
+            <h3 id="novelty-chart-title">Median nearest-neighbor similarity for the top 100</h3>
+            <div class="bar-chart">
+              <div class="bar-label">Labelled collection · 65,980 structures</div>
+              <div class="bar-track" style="--share:36%"><div class="bar" aria-hidden="true"></div><span class="value">0.36</span></div>
+              <div class="bar-label">Augmented corpus · 694,518 structures</div>
+              <div class="bar-track" style="--share:32%"><div class="bar secondary" aria-hidden="true"></div><span class="value">0.32</span></div>
+              <div class="scale" aria-hidden="true"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div>
+            </div>
+            <figcaption class="cap">Tanimoto similarity ranges from 0 to 1. Lower values indicate less similarity to the closest reference structure. May preprint, Table 4.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="ex">
+            <p class="lab">May 2026 preprint</p>
+            <p>Reported 12 leads from the computational audit.</p>
+          </div>
+          <div class="ex alt">
+            <p class="lab">August 2026 revision</p>
+            <p>Reported <strong>10 unique novel leads</strong> after deduplication and identified another highlighted structure as a known compound.</p>
+          </div>
+        </div>
+      </div>
+      <p class="small">The similarity chart summarizes the ranked top 100. The versioned counts refer to the much smaller set evaluated with DFT.</p>
+    </div>
+    <footer class="foot"><div><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1</a> · <a href="https://arxiv.org/abs/2605.26540v2">August revision (v2)</a></div><span>10</span></footer>
+  </section>
+
+  <section class="slide" aria-labelledby="slide-11">
+    <h2 id="slide-11">Conclusions</h2>
+    <div class="body">
+      <ul>
+        <li>Property labels can be gated by provenance. Low-trust examples can still teach the generator about structure.</li>
+        <li>Novelty and predicted performance require distinct checks. The baseline comparison shows both exact rediscovery and large changes after re-evaluation.</li>
+        <li>The DFT audit provides computational evidence about the shortlisted molecules. Crystal structure, practical synthesis, and experimental performance remain open questions.</li>
+        <li>Other discovery tasks with a small reliable core and many weak labels can use the same training principle with a domain-specific audit.</li>
+      </ul>
+    </div>
+    <footer class="foot"><a href="https://arxiv.org/abs/2605.26540v1">Aperstein &amp; Apartsin, arXiv:2605.26540v1, 2026</a><span>11</span></footer>
+  </section>
+</main>
+
+<nav id="nav" aria-label="Slide navigation">
+  <button id="previous" type="button" aria-label="Previous slide" title="Previous slide (←)">‹</button>
+  <button id="next" type="button" aria-label="Next slide" title="Next slide (→)">›</button>
+</nav>
+
+<script>
+  const stage = document.getElementById('stage');
+  const slides = Array.from(stage.querySelectorAll('.slide'));
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let current = 0;
+  let swipeStart;
+
+  function fit() {
+    const scale = Math.min(innerWidth / stage.offsetWidth, innerHeight / stage.offsetHeight);
+    const left = (innerWidth - stage.offsetWidth * scale) / 2;
+    const top = (innerHeight - stage.offsetHeight * scale) / 2;
+    stage.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+  }
+
+  function show(index) {
+    current = Math.min(slides.length - 1, Math.max(0, index));
+    slides.forEach((slide, position) => slide.classList.toggle('active', position === current));
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    const hash = `#${current + 1}`;
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+  }
+
+  function showLinkedSlide() {
+    const number = Number(location.hash.slice(1));
+    show(Number.isSafeInteger(number) ? number - 1 : 0);
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen?.();
+    } catch {
+      // Embedded viewers may deny full screen. Slide navigation still works.
+    }
+  }
+
+  const offsets = { ArrowRight: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, PageUp: -1 };
+  addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (event.key === ' ' && event.target.closest?.('button, a')) return;
+    if (Object.hasOwn(offsets, event.key)) {
+      event.preventDefault();
+      show(current + offsets[event.key]);
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      show(event.key === 'Home' ? 0 : slides.length - 1);
+    } else if (event.key.toLowerCase() === 'f') {
+      void toggleFullscreen();
+    }
+  });
+
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  addEventListener('resize', fit);
+  addEventListener('hashchange', showLinkedSlide);
+  addEventListener('touchstart', (event) => {
+    swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
+  }, { passive: true });
+  addEventListener('touchend', (event) => {
+    if (!swipeStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStart.clientX;
+    const dy = touch.clientY - swipeStart.clientY;
+    swipeStart = undefined;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  addEventListener('touchcancel', () => { swipeStart = undefined; }, { passive: true });
+
+  fit();
+  showLinkedSlide();
+</script>
+</body>
+</html>

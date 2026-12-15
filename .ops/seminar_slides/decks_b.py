@@ -200,3 +200,4 @@ COEVAL = dict(slug="coeval", title="CoEval: ranking language models for your own
      "Scope: the ranking is validated where answers are known. In open-ended domains, CoEval reports confidence intervals, since no true ranking exists."))])
 
 DECKS_B = [CALEX, CXR, PLATE, COEVAL]
+DECKS = DECKS_B

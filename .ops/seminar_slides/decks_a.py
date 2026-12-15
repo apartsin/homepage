@@ -243,3 +243,4 @@ CIRCA = dict(slug="circa-clinical-intent", title="CIRCA: turning clinical instru
      "Scope: the output is an extraction for review, not a clinical order. Layers built on MIMIC are shared under PhysioNet credentialed access."))])
 
 DECKS_A = [Q4DX, SEA, IRC, ABSA, CIRCA]
+DECKS = DECKS_A

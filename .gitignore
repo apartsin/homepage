@@ -11,3 +11,5 @@ __pycache__/
 
 # Exported course-bots instructions (private)
 .ops/course-bots-instructions.json
+.ops/seminar_slides/_check/
+__pycache__/
