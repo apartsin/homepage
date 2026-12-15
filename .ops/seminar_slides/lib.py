@@ -31,8 +31,8 @@ td{padding:8px 12px 8px 0;vertical-align:top;border-bottom:1px solid #e3e7eb}tr:
 svg{display:block;max-width:100%}svg text{font-family:inherit;fill:#1a1d21}
 .title{padding:0 110px;flex-direction:column;justify-content:center}.slide.title.active{display:flex}.title .v{font-size:20px;color:#1f5fa8;margin-bottom:22px}
 .title h1{font-size:45px;line-height:1.18;font-weight:600;margin:0 0 30px}.title .a{font-size:24px;margin-bottom:8px}.title .l{font-size:19px;color:#59626c}.title .l a{color:#59626c}
-#nav{position:fixed;right:10px;bottom:8px;display:flex;gap:4px;opacity:0;transition:opacity .2s}body:hover #nav,#nav:focus-within{opacity:1}
-#nav button{border:1px solid #cdd3d9;background:#fff;color:#3d454d;font:15px inherit;padding:3px 11px;cursor:pointer}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;display:flex;gap:4px;opacity:.45;transition:opacity .2s;z-index:5}body:hover #nav,#nav:focus-within{opacity:1}
+#nav button,#nav a{border:1px solid #cdd3d9;background:#fff;color:#3d454d;font-size:15px;font-family:inherit;padding:3px 11px;cursor:pointer;text-decoration:none;line-height:1.4}#nav button:disabled{opacity:.4;cursor:default}#nav a:hover,#nav button:hover:not(:disabled){border-color:#1f5fa8;color:#1f5fa8}
 @media(hover:none){#nav{opacity:1}}
 @page{size:1280px 720px;margin:0}@media print{html,body{height:auto;overflow:visible}#nav{display:none}#stage{position:static;transform:none!important;height:auto}
 .slide{display:block!important;position:relative;inset:auto;width:1280px;height:720px;break-after:page}.slide.title{display:flex!important}}
@@ -40,11 +40,11 @@ svg{display:block;max-width:100%}svg text{font-family:inherit;fill:#1a1d21}
 JS = """
 const S=[...document.querySelectorAll('.slide')],st=document.getElementById('stage');let n=0;
 function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-720*k)/2}px) scale(${k})`}
-function show(i){n=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('active',j===n));history.replaceState(null,'','#'+(n+1))}
+function show(i){n=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('active',j===n));history.replaceState(null,'','#'+(n+1));document.getElementById('p').disabled=document.getElementById('f').disabled=n===0;document.getElementById('x').disabled=n===S.length-1}
 addEventListener('resize',fit);addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
 addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight',' ','PageDown'].includes(k)){e.preventDefault();show(n+1)}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();show(n-1)}
 else if(k==='Home')show(0);else if(k==='End')show(S.length-1);else if(k==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()});
-document.getElementById('p').onclick=()=>show(n-1);document.getElementById('x').onclick=()=>show(n+1);
+document.getElementById('p').onclick=()=>show(n-1);document.getElementById('x').onclick=()=>show(n+1);document.getElementById('f').onclick=()=>show(0);
 let x0=0;addEventListener('touchstart',e=>x0=e.changedTouches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(n+(d<0?1:-1))},{passive:true});
 fit();show((parseInt(location.hash.slice(1))||1)-1);
 """
@@ -68,7 +68,12 @@ def tbl(head, rows, hl=(), num=(), sm=False, widths=None):
     h = "".join(f"<th{c(i)}>{x}</th>" for i, x in enumerate(head))
     b = "".join(f'<tr{" class=hl" if r in hl else ""}>' + "".join(f"<td{c(i)}>{x}</td>" for i, x in enumerate(row)) + "</tr>" for r, row in enumerate(rows))
     return f'<table{" class=sm" if sm else ""}>{w}<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
-def fig(src, caption, h): return f'<figure><img src="figures/{src}" alt="{escape(caption, quote=True)}" style="max-height:{h}px"><figcaption class="cap">{caption}</figcaption></figure>'
+def fig(src, caption, h):
+    """Figure embedded as a data URI, so each deck is a single self-contained file."""
+    import base64, pathlib
+    f = pathlib.Path(__file__).resolve().parents[2] / "slides" / "seminar-2026" / "figures" / src
+    uri = "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
+    return f'<figure><img src="{uri}" alt="{escape(caption, quote=True)}" style="max-height:{h}px"><figcaption class="cap">{caption}</figcaption></figure>'
 
 def T(x, y, s, size=17, anchor="start", fill=INK, w=400):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" style="fill:{fill};font-weight:{w}">{s}</text>'
@@ -127,4 +132,4 @@ def deck(d):
     for i, (t, *body) in enumerate(d["slides"], 2):
         out.append(f'<section class="slide"><h2><span>{t}</span></h2><div class="body">{"".join(body)}</div><div class="foot"><a href="{d["ref"]}">{d["foot"]}</a><span>{i}</span></div></section>')
     plain = d["title"].replace("&amp;", "and")
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{plain}</title><style>{CSS}</style></head><body><main id="stage">{"".join(out)}</main><nav id="nav"><button id="p" aria-label="Previous slide">&larr;</button><button id="x" aria-label="Next slide">&rarr;</button></nav><script>{JS}</script></body></html>'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{plain}</title><style>{CSS}</style></head><body><main id="stage">{"".join(out)}</main><nav id="nav" aria-label="Slide navigation"><a href="index.html" title="All seminar decks">Index</a><button id="f" title="First slide (Home)">First</button><button id="p" aria-label="Previous slide" title="Previous slide (left arrow)">&larr;</button><button id="x" aria-label="Next slide" title="Next slide (right arrow)">&rarr;</button></nav><script>{JS}</script></body></html>'

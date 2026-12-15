@@ -86,12 +86,13 @@
     .title h1 { margin: 0 0 30px; font-size: 45px; line-height: 1.18; font-weight: 600; }
     .title .a { margin-bottom: 8px; font-size: 24px; }
     .title .l, .title .l a { color: var(--muted); font-size: 19px; }
-    #nav { position: fixed; right: 10px; bottom: 8px; display: flex; gap: 4px; opacity: 0; transition: opacity .2s; }
+    #nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 8px; display: flex; gap: 4px; opacity: .45; transition: opacity .2s; }
     body:hover #nav, #nav:focus-within { opacity: 1; }
     #nav button {
       border: 1px solid #cdd3d9; background: #fff; color: #3d454d;
       padding: 3px 11px; font: inherit; font-size: 15px; cursor: pointer;
     }
+    #nav a { border: 1px solid #cdd3d9; background: #fff; color: #3d454d; padding: 3px 11px; font-size: 15px; text-decoration: none; line-height: 1.4; }
     #nav button:disabled { opacity: .4; cursor: default; }
     @media (hover: none) { #nav { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { #nav { transition: none; } }
@@ -314,6 +315,8 @@
 </main>
 
 <nav id="nav" aria-label="Slide navigation">
+  <a id="index" href="index.html" title="All seminar decks">Index</a>
+  <button id="first" type="button" title="First slide (Home)">First</button>
   <button id="previous" type="button" aria-label="Previous slide" title="Previous slide (←)">‹</button>
   <button id="next" type="button" aria-label="Next slide" title="Next slide (→)">›</button>
 </nav>
@@ -337,6 +340,7 @@
     current = Math.min(slides.length - 1, Math.max(0, index));
     slides.forEach((slide, position) => slide.classList.toggle('active', position === current));
     previous.disabled = current === 0;
+    document.getElementById('first').disabled = current === 0;
     next.disabled = current === slides.length - 1;
     const hash = `#${current + 1}`;
     if (location.hash !== hash) history.replaceState(null, '', hash);
@@ -371,6 +375,7 @@
     }
   });
 
+  document.getElementById('first').addEventListener('click', () => show(0));
   previous.addEventListener('click', () => show(current - 1));
   next.addEventListener('click', () => show(current + 1));
   addEventListener('resize', fit);

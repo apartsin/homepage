@@ -31,6 +31,52 @@ A research seminar: faculty and graduate students from mixed fields. Serious res
 For a review or position paper (no experiments), replace the result slides with the paper's framework,
 its main comparisons or findings, and the open problems it names.
 
+## Three required properties (checked on every deck)
+
+1. **Self-contained.** A listener who has not read the paper can follow every slide.
+   - Define every acronym and technical term at its first use in the deck, in plain words
+     (for example "macro-F1 (the average F1 over classes, so rare classes count equally)").
+     Common words like "AI" or "GPU" need no definition; metrics, model names used as concepts,
+     dataset names, and field-specific terms do.
+   - No pointers to the paper's structure ("see Section 5", "§3.1", "Appendix B") and no
+     references to other decks. Captions may name the source table or figure ("from Table 2 of the paper").
+   - Figures are embedded automatically by `fig()`; do not link to external images.
+2. **Motivation slide (slide 3).** Title starts with `Motivation:` followed by the claim.
+   The slide names concrete applications or users (who needs this, what they do with it,
+   what goes wrong today), with a number from the paper where one exists.
+3. **Gap slide (slide 5).** Title starts with `Gap:` followed by the claim. A table whose rows are the
+   strongest current approaches the paper discusses or compares against, named specifically
+   (method or system names, with a short description), with columns for what each offers and
+   what it leaves open. Last row, highlighted: `This work` with what it adds. One sentence under the
+   table states the gap in plain words. Use only approaches named in the paper.
+
+4. **Data slide.** Every deck has one slide, after the approach, titled `Data: ...`, that explains the
+   dataset used or created: where it comes from, its size and splits, what one item looks like and how it
+   is labeled, shown with one or two concrete examples from the paper (an `ex(...)` quote or a small table
+   of real items with their labels). For a created dataset, say how it was built and checked. For a paper
+   with no dataset (a review or perspective), show the material it analyzes (for example the systems or
+   studies compared) with a concrete instance. Use only items and numbers from the paper.
+
+## Story and slide order
+
+Every deck tells one story in this order, and each slide answers the question the previous one raised:
+
+1. Title
+2. The problem, shown through one concrete example
+3. `Motivation:` who needs this and what goes wrong today
+4. Why it is difficult
+5. `Gap:` the state of the art and what it leaves open
+6. Our approach (the key idea in one picture or flow)
+7. `Data:` the dataset used or created, with examples
+8. Method detail or evaluation setup (only if needed; at most two slides)
+9. Results, the most important first; each title states the finding
+10. Optional: example output, failure analysis, or limits of the result
+11. Conclusions (last bullet "Scope: ...")
+
+Streamline: one idea per slide, no slide that repeats another, no result before its setup, no new
+method detail after the results start. If two slides make the same point, merge them. The example on
+slide 2 should return later (in the approach, data, or a result) so the story closes on it.
+
 ## Facts
 
 - Every number, name, and example must come from the paper itself. Never invent, round up, or extrapolate.
@@ -42,8 +88,15 @@ its main comparisons or findings, and the open problems it names.
 
 ## Figures
 
-Use figures from the paper sparingly (at most 2 per deck), only where they carry the example or result
-better than a chart. Extract the image with PyMuPDF (`fitz`) from the PDF, or download it from the
+Every deck should have visuals that carry the story: aim for a picture, diagram, or chart on at least
+half of the content slides. Good candidates, in order of value: real examples from the paper (images,
+screenshots, sample outputs), the paper's method or architecture diagram, and result charts (redraw with
+`gbar`/`hbar`/`lines`; never paste a bar chart the helpers can draw). Turn text-only slides into a
+visual where the paper allows: a `flow` for a process, a small table of real examples, a chart for any
+set of numbers. Use up to 3 figures from the paper per deck. Extract them sharp (render the PDF region
+at 200 dpi or more, or use the publisher's full-size image), crop tightly to what matters, and make sure
+every label is readable at slide size; if a figure's text is too small to read, crop it or redraw it.
+Use figures from the paper only where they carry the example or result better than a chart. Extract the image with PyMuPDF (`fitz`) from the PDF, or download it from the
 publisher page. Crop to the relevant part, save as `slides/seminar-2026/figures/<slug>-<name>.png`
 (under 400 KB), and show it with `fig("<slug>-<name>.png", caption, max_height_px)`.
 Redraw simple bar or line charts with `gbar`/`hbar`/`lines` instead of pasting them.
