@@ -724,6 +724,17 @@
           open = true;
         }
         list.appendChild(a);
+        (Array.isArray(child.secondary) ? child.secondary : []).forEach((grand) => {
+          const g = document.createElement('a');
+          g.href = sitePath(grand.path);
+          g.textContent = grand.label;
+          g.className = 'is-deep';
+          if (linkMatchesCurrent(grand.path)) {
+            g.setAttribute('aria-current', 'page');
+            open = true;
+          }
+          list.appendChild(g);
+        });
       });
       const setOpen = (value) => {
         group.classList.toggle('is-open', value);

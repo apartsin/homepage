@@ -867,3 +867,5 @@ html[dir="rtl"] .apartsin-shell__main {
 .apartsin-shell__subnav-group.is-open .apartsin-shell__subnav-toggle { transform: rotate(180deg); }
 .apartsin-shell__subnav-nested { display: none; flex-wrap: wrap; gap: 4px; margin: 0 0 4px 14px; padding-left: 8px; border-left: 2px solid rgba(139, 107, 61, 0.22); }
 .apartsin-shell__subnav-group.is-open .apartsin-shell__subnav-nested { display: flex; }
+.apartsin-shell__subnav-nested a.is-deep { font-size: 0.74rem; font-weight: 600; opacity: 0.9; }
+.apartsin-shell__subnav-nested a.is-deep::before { content: "\21B3\00A0"; }
