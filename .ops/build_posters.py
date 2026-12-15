@@ -2835,12 +2835,12 @@ GALLERIES = [
     {"file": "index.html", "inst": "מכון טכנולוגי חולון",
      "page_title": "פרויקטי גמר בקורסי AI: פוסטרים",
      "desc": "פוסטרים קצרים על פרויקטי גמר של סטודנטים בקורסי AI של Hands-On AI Science במכון הטכנולוגי חולון, עם סינון לפי תחום, קורס וסמסטר.",
-     "lede": 'פרויקטי AI שסטודנטים במכון הטכנולוגי חולון (HIT) בנו כפרויקט גמר ב<a href="../hands-on-ai-science-courses-courses.html" style="font-weight: 700; color: #0b4f4a;">קורסים שלימדתי</a>.',
+     "lede": 'פרויקטי AI שסטודנטים במכון הטכנולוגי חולון (HIT) בנו כפרויקט גמר ב<a href="../hands-on-ai-science-courses-past-offerings.html?institution=holon-institute-of-technology" style="font-weight: 700; color: #0b4f4a;">קורסים שלימדתי</a>.',
      "other_href": "./biu.html", "other_label": "לפוסטרים מבר-אילן"},
     {"file": "biu.html", "inst": "אוניברסיטת בר-אילן",
      "page_title": "פרויקטי גמר בקורסי AI בבר-אילן: פוסטרים",
      "desc": "פוסטרים קצרים על פרויקטי גמר של סטודנטים בקורסי AI של Hands-On AI Science באוניברסיטת בר-אילן, עם סינון לפי תחום, קורס וסמסטר.",
-     "lede": 'פרויקטי AI שסטודנטים באוניברסיטת בר-אילן בנו כפרויקט גמר ב<a href="../hands-on-ai-science-courses-courses.html" style="font-weight: 700; color: #0b4f4a;">קורסים שלימדתי</a>.',
+     "lede": 'פרויקטי AI שסטודנטים באוניברסיטת בר-אילן בנו כפרויקט גמר ב<a href="../hands-on-ai-science-courses-past-offerings.html?institution=bar-ilan-university" style="font-weight: 700; color: #0b4f4a;">קורסים שלימדתי</a>.',
      "other_href": "./index.html", "other_label": "לפוסטרים מ-HIT"},
 ]
 
