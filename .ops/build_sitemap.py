@@ -49,6 +49,7 @@ def main() -> int:
         and "node_modules" not in p.parts
         and ".ops" not in p.parts
         and "drafts" not in p.parts
+        and "slides" not in p.parts  # unlisted seminar decks: no links, no sitemap
     )
 
     lines = [
