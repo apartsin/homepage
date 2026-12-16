@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI שממפה איך יחסים בצוות משתנים לאורך זמן</title>
-<meta name="description" content="כשחוקר רוצה להבין איך השתנו היחסים בצוות עבודה, הראיות מפוזרות באלפי הודעות, בכמה ערוצי צ&#x27;אט ולאורך שבועות.">
-<meta property="og:title" content="AI שממפה איך יחסים בצוות משתנים לאורך זמן">
-<meta property="og:description" content="כשחוקר רוצה להבין איך השתנו היחסים בצוות עבודה, הראיות מפוזרות באלפי הודעות, בכמה ערוצי צ&#x27;אט ולאורך שבועות.">
-<meta property="og:image" content="../../assets/posters/social-atlas.jpg">
+<title>AI שמוצא את המסמך שעונה על כל הצוות</title>
+<meta name="description" content="כשכמה מפתחים מתכננים מערכת בשיחה קבוצתית, כל אחד מוסיף דרישה משלו, וחיפוש רגיל בתיעוד מחזיר דפים שעונים רק על חלק מהן.">
+<meta property="og:title" content="AI שמוצא את המסמך שעונה על כל הצוות">
+<meta property="og:description" content="כשכמה מפתחים מתכננים מערכת בשיחה קבוצתית, כל אחד מוסיף דרישה משלו, וחיפוש רגיל בתיעוד מחזיר דפים שעונים רק על חלק מהן.">
+<meta property="og:image" content="../../assets/posters/synapseir.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,14 +104,16 @@
   })();
   </script>
   <article class="poster">
-    <figure class="poster__media"><img src="../../assets/posters/social-atlas.jpg" alt="חוקרת יושבת מול מסך גדול שמציג רשת של אנשים מחוברים בקווים צבעוניים לצד בועות צ&#x27;אט"></figure>
+    <figure class="poster__media"><img src="../../assets/posters/synapseir.jpg" alt="שלושה מפתחים סביב מחשב נייד בחדר ישיבות, כל אחד מוסיף פתק עם דרישה אחרת ללוח, ועל המסך דף תיעוד אחד בולט מעל ערימת דפים"></figure>
     <div class="poster__body">
-      <span class="poster__name">Social Atlas</span>
-      <h1>AI שממפה איך יחסים בצוות משתנים לאורך זמן</h1>
-      <div class="poster__story"><p>נניח שבשבוע הראשון רון כותב לדניאל &quot;עבודה מצוינת על הדמו&quot;, ובשבוע השלישי הוא מציע להשאיר את דניאל בחוץ. חוקר שרוצה להבין מה השתנה צריך לקרוא אלפי הודעות בכמה ערוצים, ולמצוא את ההודעות שתומכות בכל מסקנה.</p><p>הצוות מתכנן מערכת בשלושה שלבים. מודל שפה מכוונן קורא חלונות קצרים של שיחה ומחלץ אירועים: מי פנה למי, באיזה טון ובאיזו הודעה. האירועים נכנסים לגרף שבו האנשים הם צמתים והקשרים משתנים משבוע לשבוע, ומודל נוסף עונה על שאלות כמו &quot;איך השתנה היחס של רון לדניאל?&quot; עם הפניה להודעות המקור. הנתונים הם שיחות עבודה סינתטיות שנבנות מתסריט מתוכנן.</p><p>עיקרון שהצוות קבע מראש: המערכת מתארת רק תקשורת שנצפתה בפועל, ולא רגשות נסתרים או ציונים לעובדים. כל טענה בתשובה נשענת על הודעה ממשית מתוך השיחה.</p></div>
-      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">m83 Ron: &quot;<mark>Leave Daniel out.</mark>&quot; m90 Maya, reply to m83: &quot;<mark>That&#x27;s unfair. Include him.</mark>&quot; m91 Amit: &quot;Meeting moved to 2 PM.&quot;</p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> רון כלפי דניאל: הדרה. מאיה כלפי דניאל: הגנה</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>דוגמה מתוך הצעת הפרויקט: מקטע שיחה והתוויות שהמערכת אמורה לחלץ. רון מדיר את דניאל, מאיה מגנה עליו, והודעה על שינוי שעת הפגישה אינה אירוע חברתי.</figcaption></figure>
-      <ul class="poster__tags"><li>מודלי שפה</li><li>חילוץ מידע</li><li>מחקר</li></ul>
-      <p class="poster__credit">בנו את הפרויקט: <b>קרולינה פטחוב, סטיבן ברגר</b><br>מודלי שפה גדולים וסוכנים, אוניברסיטת בר-אילן, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Stevenberger1/Social-Atlas" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
+      <span class="poster__name">SynapseIR</span>
+      <h1>AI שמוצא את המסמך שעונה על כל הצוות</h1>
+      <div class="poster__story"><p>בשיחת צוות על שרת חדש, דנה מבקשת להריץ עותקים של מסד נתונים, מאיה דורשת שלכל עותק תהיה כתובת קבועה, ונועה מוסיפה שהאחסון יישמר גם כשעותק מוחלף. חיפוש רגיל בתיעוד מוצא דפים שעונים על דרישה אחת או שתיים, ומישהו צריך לבדוק ידנית איזה דף מתאים לכולן.</p><p>הצוות אסף דפי תיעוד רשמיים של scikit-learn, של PostgreSQL ושל Kubernetes, ולכל דרישה סימן את המשפט בדף שתומך בה או סותר אותה. מהדפים האלה נבנו שיחות קבוצתיות סינתטיות שבהן כל משתתף מוסיף דרישה, ועליהן הצוות מאמן מודלי דירוג מסוג Qwen לשים במקום הראשון את הדף שעונה על כל הדרישות יחד.</p><p>ממצא מעניין: שינוי אחד בשיטת האימון עשה הבדל ברור. כשהצוות לימד את המודל הקטן שדף שעונה על חלק מהדרישות מקבל ציון חלקי ולא אפס, המודל בחר נכון 53 מתוך 71 שיחות בדיקה, לעומת 47 קודם, בלי לאבד אף שיחה שפתר לפני כן.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr">Dana: We need to host database replicas as a Kubernetes workload.
+Maya: For my part, this is essential. Maintain a <mark>stable, unique network identity per replica</mark>.
+Noa: We need this capability. Keep <mark>persistent storage attached to each replica</mark> across replacement.</p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> הדף שעונה על כל הדרישות: StatefulSet</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>שיחה אמיתית מנתוני הפיתוח של הצוות: שלושה משתתפים, וכל אחד מוסיף דרישה. מבין שישה דפי תיעוד של Kubernetes, רק הדף על StatefulSet עונה על כולן, ואותו המערכת צריכה לדרג ראשון.</figcaption></figure>
+      <ul class="poster__tags"><li>מודלי שפה</li><li>חיפוש חכם במסמכים</li><li>פיתוח תוכנה</li></ul>
+      <p class="poster__credit">בנו את הפרויקט: <b>קרולינה פטחוב, סטיבן ברגר</b><br>מודלי שפה גדולים וסוכנים, אוניברסיטת בר-אילן, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Stevenberger1/SynapseIR" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
       <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
     </div>
   </article>
