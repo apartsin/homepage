@@ -49,7 +49,10 @@ window.HOS_PAST_OFFERINGS = [
     desc: "2026, Fall",
     trackHref: "../courses/hos/series/language-ai.html",
     trackLabel: "Language AI",
-    links: [{ label: "Syllabus", href: "../teaching/large-language-models-and-agentic-ai-graduate-syllabus.html" }]
+    links: [
+      { label: "Syllabus", href: "../teaching/large-language-models-and-agentic-ai-graduate-syllabus.html" },
+      { label: "Student Projects", href: "../teaching/hands-on-ai-science-courses-student-projects.html?type=language-ai&institution=Bar-Ilan%20University&term=2026%20Fall" }
+    ]
   },
   {
     years: "2026",

@@ -1200,5 +1200,684 @@
    "ראייה ממוחשבת",
    "אוניברסיטת בר-אילן, אביב 2026"
   ]
+ },
+ {
+  "slug": "dischargelogic",
+  "title": "DischargeLogic",
+  "name": "DischargeLogic",
+  "track": "language",
+  "headline": "AI שמסביר למה המטופל עלול לחזור לאשפוז",
+  "hook": "מערכות שחוזות אשפוז חוזר קוראות את מכתב השחרור, אבל לא מסבירות לרופא למה מטופל מסוים סומן בסיכון.",
+  "built": "הצוות תכנן לולאה שבה מודל שפה מציע שאלות כן או לא על מכתבי שחרור ועונה עליהן, ומכונת צטלין הופכת את התשובות לכללים קריאים.",
+  "story": [
+   "כמעט אחד מכל שבעה אשפוזים מסתיים בחזרה לבית החולים בתוך חודש. צוותי השחרור רוצים לדעת מי צריך שיחת מעקב או טיפול בית, אבל מודלים שקוראים את מכתב השחרור נותנים ציון בלי הסבר.",
+   "הצוות בנה לולאה סגורה: מודל שפה גדול, שרץ מקומית כדי שהמידע הרפואי לא ייצא, מציע שאלות כמו \"האם המטופל גר לבד?\" ועונה עליהן לכל מכתב. מכונת צטלין לומדת מהתשובות כללים של \"וגם\", למשל אי ספיקת לב וגם גר לבד וגם אין תור מעקב.",
+   "הפרט היפה הוא המשוב: במקום להראות למודל השפה רק טעויות, המערכת מראה לו את הכלל שטעה ומכתבים שבהם צדק ושבהם שגה, והוא מציע שאלה חדשה שמתקנת אותו. התוכנית נשענת על יותר מ-330 אלף סיכומי שחרור אמיתיים מ-MIMIC-IV."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "רשומות רפואיות",
+   "תמיכה בהחלטות"
+  ],
+  "alt": "רופאה ומתכנן שחרור עוברים יחד על מכתב שחרור במחלקה, ולידם רשימת כללים פשוטה שמסבירה את רמת הסיכון",
+  "image_prompt": "A hospital ward discharge desk, a doctor and a discharge planner reviewing a patient's discharge letter on a tablet, beside them a clean panel of three simple rule cards linked by plus signs with small icons of a heart, a person alone at home and a calendar, an elderly patient with a small bag waiting near the door, calm daylight",
+  "repo": [
+   "GitHub",
+   "https://github.com/HarelShrot/DischargeLogic"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "…[[CHF]]. [[Lives alone]]. Call primary care [[as needed]]…",
+   "label": "סיכון גבוה: אי ספיקת לב, גר לבד, אין תור מעקב",
+   "tone": "bad",
+   "origin": "Proposal PDF, slide 8 (illustrative synthetic example by the team, not MIMIC text)",
+   "caption": "דוגמה של הצוות מהמצגת: קטע ממכתב שחרור. המערכת עונה על שלוש שאלות, אי ספיקת לב: כן, גר לבד: כן, תור מעקב: לא, ומסמנת סיכון גבוה עם הכללים שהובילו לכך."
+  },
+  "students": "הראל שרוט, אלון בצלאל",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "consulttrace",
+  "title": "ConsultTrace",
+  "name": "ConsultTrace",
+  "track": "language",
+  "headline": "AI ששומר שהמלצות הרופא יגיעו לרופא המשפחה",
+  "hook": "המלצה חשובה של רופא יועץ, כמו להתחיל תרופה או לחזור על בדיקה, עלולה ללכת לאיבוד במכתב השחרור.",
+  "built": "הצוות יצר אלפי חוות דעת סינתטיות עם תוויות ידועות מראש ואימן מודלים שמסמנים בכל משפט אם הוא המלצה קריטית להמשך.",
+  "story": [
+   "בזמן אשפוז, רופאים יועצים כותבים חוות דעת עם המלצות. רופא המשפחה רואה אותן רק דרך מכתב השחרור, ומכתב שנכתב בלחץ עלול להשמיט \"התחל נוגד קרישה\" ולהעתיק במקומו היסטוריה שנראית דומה.",
+   "הצוות בנה מאגר ידע קליני בשמונה תחומים, ממנו מודלי שפה כתבו 1,779 חוות דעת סינתטיות שבהן כל המלצה ידועה מראש, לצד משפטים מטעים: מחלה שנשללה, טיפול שכבר ניתן, הוראה לאשפוז בלבד. על המאגר אומנו מודלים שבודקים כל משפט ומחליטים אם הוא המלצה קריטית.",
+   "ההערכה נעשית על 80 חוות דעת אמיתיות, ושם מתגלה הקושי: הוראות לאשפוז עצמו רבות יותר מההמלצות להמשך. מודל שפה קטן שאומן על הנתונים הסינתטיים השתפר בזיהוי ההמלצות במכתבים האמיתיים."
+  ],
+  "tags": [
+   "חילוץ מידע",
+   "רשומות רפואיות",
+   "בטיחות מטופלים"
+  ],
+  "alt": "רופאת משפחה במרפאה קוראת מכתב שחרור שבו המלצות הרופא היועץ מודגשות",
+  "image_prompt": "A family doctor in a small community clinic reading a hospital discharge letter on her screen, a few lines on the document softly highlighted, a pill bottle and a calendar reminder for a heart scan on the desk, through a window a hospital building in the distance, warm afternoon light",
+  "repo": [
+   "GitHub",
+   "https://github.com/DanitShifmanAbukasis/ConsultTrace"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Start [[apixaban 5 mg twice daily]]; [[repeat echocardiogram in 3 months]].",
+   "label": "קריטי: המלצה להמשך אחרי השחרור",
+   "tone": "good",
+   "origin": "README, section 2 table (constructed example statement with its label)",
+   "caption": "משפט לדוגמה מהמאגר של הצוות: התחלת תרופה ובדיקת אקו חוזרת בעוד שלושה חודשים. זו המלצה שחייבת לעבור לרופא המשפחה, לכן היא מסומנת כקריטית."
+  },
+  "students": "דנית שייפמן אבקסיס, דוד לוין",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "worklens",
+  "title": "Worklens",
+  "name": "WorkLens",
+  "track": "language",
+  "headline": "ה-AI קורא ביקורת עובד ומפרק אותה לשלושה ציונים",
+  "hook": "ציון כוכבים אחד על מקום עבודה מסתיר שעובד יכול לאהוב את השכר ולשנוא את שעות העבודה.",
+  "built": "הצוות בנה מודלים שמדרגים כל ביקורת בשלושה היבטים, ובודק אם ביקורות עם רעש מכוון וביקורות סינתטיות שכתב מודל שפה משפרות אותם.",
+  "story": [
+   "מחפשי עבודה קוראים ביקורות של עובדים כדי להבין איך באמת עובדים בחברה. אבל ביקורת אחת יכולה לשבח את השכר ולהתלונן על ההנהלה, וציון כללי אחד מטשטש את ההבדל.",
+   "הצוות לקח מאגר ענק של ביקורות מ-Glassdoor, ניקה אותו ונשאר עם יותר מ-650 אלף ביקורות מ-428 חברות. כל ביקורת מקבלת שלושה ציונים נפרדים: איזון בין עבודה לחיים, שכר והטבות, והנהלה בכירה. מעבר לנתונים האמיתיים, הצוות מוסיף שגיאות הקלדה מכוונות ומבקש ממודל שפה לכתוב ביקורות סינתטיות לפי ציונים שנקבעו מראש.",
+   "הפרט המעניין: בערך אחת מכל חמש ביקורות היא \"מעורבת\", עם ציונים שונים בהיבטים השונים. לכן הצוות בודק את המודלים גם על ביקורות כאלה, גם על טקסט רועש וגם על חברות שהמודל לא ראה באימון."
+  ],
+  "tags": [
+   "ניתוח ביקורות",
+   "נתונים סינתטיים",
+   "קריירה"
+  ],
+  "alt": "אישה צעירה קוראת ביקורות על מקום עבודה במחשב נייד, ולידן שלושה מדדים נפרדים לשעות, לשכר ולהנהלה",
+  "image_prompt": "A young job seeker at a kitchen table reading employee reviews of a company on a laptop, three separate gauges floating beside the screen with icons of a clock, a wallet and a manager figure, each gauge at a different level, coffee cup and notebook, soft morning light",
+  "repo": [
+   "GitHub",
+   "https://github.com/Emily-als/worklens-llm"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "[[Flexible hours]], [[low salary]], [[supportive management]].",
+   "label": "איזון: גבוה · שכר: נמוך · הנהלה: גבוה",
+   "tone": "good",
+   "origin": "slides/Midterm.pdf, slide 1 (formal task example input and output)",
+   "caption": "הדוגמה של הצוות מהמצגת: ביקורת קצרה אחת מקבלת שלושה ציונים נפרדים, גבוה לאיזון בין עבודה לחיים, נמוך לשכר וגבוה להנהלה."
+  },
+  "students": "אמילי אלשטיין, דניאל כהן",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "effective-match",
+  "title": "Effective-match",
+  "name": "Effective-match",
+  "track": "language",
+  "headline": "AI שעוזר לבחור קורס בחירה בלי לנחש",
+  "hook": "סטודנטים להנדסה בוחרים קורסי בחירה לפי שמועות בקבוצות וואטסאפ, ובחירה לא מתאימה עולה בעומס, בציון ובעיכוב בתואר.",
+  "built": "הצוות בנה מערכת שקוראת את מאזן הלימודים, מסננת קורסים לפי דרישות קדם, ומדרגת את השאר לפי העדפות הסטודנט עם הסבר, ומשתמשת בגיליונות ציונים סינתטיים לאימון.",
+  "story": [
+   "בכל סמסטר סטודנטים להנדסה בבר-אילן צריכים לבחור קורסי בחירה. הסילבוס לא תמיד מעודכן, והשמועות בקבוצות סותרות זו את זו, אז ההחלטה נשענת על ניחוש.",
+   "הצוות בנה מערכת בשלושה שלבים. כרטיס לכל קורס מתאר דרישות קדם, עומס ואופן הערכה. מסנן קבוע מוציא קורסים שכבר נלמדו או שדרישות הקדם שלהם חסרות. מודל שפה מדרג את הקורסים שנשארו לפי שלוש העדפות: עומס רצוי, מבחן או פרויקט, ותואר שני או תעשייה, ומסביר כל המלצה. לאימון הצוות מייצר גיליונות ציונים סינתטיים, והבדיקה נעשית רק על גיליונות אמיתיים.",
+   "פרט יפה: הצוות כתב כלי שקורא את קובץ \"מאזן הלימודים\" של האוניברסיטה ישירות בדפדפן של הסטודנט, ושומר קורסים וציונים בלי מספר תעודת זהות ובלי הקובץ עצמו."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "חינוך",
+   "התאמה אישית"
+  ],
+  "alt": "סטודנט להנדסה יושב בספרייה מול מחשב נייד ובוחר בין כרטיסי קורסים, כשאחד מהם מסומן כמומלץ",
+  "image_prompt": "An engineering student sitting in a university library with a laptop, several floating course cards around the screen with icons of a circuit, a camera lens and a neural network, one card glowing as the recommended choice, a small checklist of prerequisites with check marks, campus trees visible through a large window",
+  "repo": [
+   "GitHub",
+   "https://github.com/michaelkhadarkevich/Course-Recommendation-using-gen-AI"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "illustration",
+   "dir": "rtl",
+   "input": "מסלול חשמל, סמסטר 5. [[עומס רצוי: 2 מתוך 5]] · [[מעדיף פרויקט על מבחן]] · יעד: [[תואר שני]]. ציונים: הסתברות 92, אלגברה לינארית 88.",
+   "label": "מומלץ: למידת מכונה, דרישות הקדם הושלמו",
+   "tone": "good",
+   "origin": "Illustrative example built from the input/output definition in presentations/ElectiveMatch_Proposal.pdf (slide 2) and the placeholder catalog data/catalog/courses.csv",
+   "caption": "כך נראה קלט ופלט לדוגמה: גיליון ציונים ושלוש העדפות של סטודנט, והמערכת ממליצה על קורס שכל דרישות הקדם שלו הושלמו, עם הסבר."
+  },
+  "students": "מיכאל חדרקביץ",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "kitchenai",
+  "title": "KitchenAI",
+  "name": "KitchenAI",
+  "track": "language",
+  "headline": "AI שמסתכל במקרר ואומר מה אפשר לבשל",
+  "hook": "מי שעומד מול המקרר לא יודע אם יש לו מספיק מצרכים למנה, ומודלי שפה נוטים לענות \"כן\" גם כשחסר משהו.",
+  "built": "הצוות בנה מאגר מתכונים ופותר קבוע שמחשב את התשובה הנכונה, יצר ממנו אלפי בקשות סינתטיות, וכוונן מודל שפה קטן לענות בפורמט JSON קבוע.",
+  "story": [
+   "יש לך בבית חצי קילו קמח, שתי ביצים ומיקרוגל בלבד. אפשר להכין פנקייק לארבעה? מודל שפה רגיל ישמח לענות \"כן\", גם כשחסר מצרך חיוני או שהכמות לא מספיקה.",
+   "הצוות בנה מאגר של 176 מצרכים ו-208 משפחות של מנות, ופותר שמחשב בדיוק אם אפשר לבשל, לפי כמויות, תחליפים, דיאטה וציוד. ממנו נוצרו בקשות סינתטיות בניסוחים רבים, כולל בקשות לא תקינות כמו רשימה בלי כמויות. על הנתונים האלה כוונן מודל Qwen3 קטן לענות ב-JSON קבוע: אפשר או אי אפשר, הסבר ומתכון.",
+   "התוצאה: אחרי הכוונון, שיעור התשובות הנכונות במלואן על סט הבדיקה עלה יותר מפי שניים, ושיעור המצרכים שהמודל ממציא ירד בחדות. המודל גם למד לזהות כמעט תמיד בקשות לא תקינות."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "מזון",
+   "נתונים סינתטיים"
+  ],
+  "alt": "אדם עומד מול מקרר פתוח עם טלפון ביד, ועל המסך מתכון שמתאים למצרכים שעל המדף",
+  "image_prompt": "A person standing in front of an open refrigerator in a cozy home kitchen holding a smartphone, a few ingredients on the counter such as eggs, flour, a lemon and a bag of corn, on the phone screen a neat recipe card with a green check mark, a microwave on the counter, warm evening light",
+  "repo": [
+   "GitHub",
+   "https://github.com/serveroy/Kitchen-AI"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Is it possible to cook [[mexican street corn]] for 4? Ingredients: … 1530 gr of sweetcorn … mayonnaise: 90 g … 240 gr feta cheese. I don't own a crock pot. [[I only have a microwave.]]",
+   "label": "אי אפשר: צריך כיריים או תנור כדי לצלות את התירס",
+   "tone": "bad",
+   "origin": "data/samples.md, category specific_no_constraint (input and gold output)",
+   "caption": "בקשה אמיתית מהמאגר של הצוות: יש מספיק מצרכים לתירס מקסיקני, אבל רק מיקרוגל. התשובה הנכונה היא \"לא\", כי המנה דורשת כיריים או תנור."
+  },
+  "students": "רועי תורג׳מן, אביטל סקופ, תהילה סגל",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "hebrew-prompt-origin",
+  "title": "Hebrew Prompt Language Detection",
+  "name": "Hebrew Prompt Detection",
+  "track": "language",
+  "headline": "האם ה-AI חשב באנגלית? תשובה בעברית מסגירה",
+  "hook": "תשובה של מודל שפה בעברית נראית אותו דבר, אבל ייתכן שהיא נולדה מהנחיה באנגלית ונושאת עקבות של תרגום.",
+  "built": "הצוות בנה מאגר מזווג של 5,960 תשובות סינתטיות בעברית משני מודלים, לכל שאלה בעברית ובאנגלית, ואימן מסווגים שמזהים מאיזו הנחיה נולדה כל תשובה.",
+  "story": [
+   "הרבה אנשים כותבים למודל שפה באנגלית ומבקשים \"ענה בעברית\". התשובה נראית עברית תקינה, אבל השאלה היא אם המודל משאיר בה עקבות של חשיבה באנגלית, ניסוחים שמרגישים קצת מתורגמים.",
+   "הצוות לקח 1,490 שאלות קצרות ממאגרים ציבוריים, תרגם אותן לעברית ושלח כל שאלה בשתי הגרסאות לשני מודלים מסחריים. כך לכל שאלה יש ארבע תשובות, והתווית ידועה מראש. על המאגר הזה הצוות משווה מסווגים פשוטים מול DictaBERT, מודל שפה עברי שכוונן למשימה.",
+   "הממצא המעניין: DictaBERT, שקורא את התשובה כולה בהקשר, מזהה את מקור ההנחיה טוב יותר מבסיסי ההשוואה שסופרים מילים, והעקבות ברורות יותר בתשובות של מודל אחד מאשר באחר. כלומר, לכל מודל יש \"מבטא\" משלו."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "עברית",
+   "הערכת מודלים"
+  ],
+  "alt": "אדם מקליד שאלה באנגלית במחשב, ועל המסך מופיעה תשובה בעברית עם כמה מילים מודגשות",
+  "image_prompt": "A person at a desk typing a question into a chat window on a laptop, the reply appearing on the screen in right-to-left script with a few words softly highlighted, a magnifying glass hovering over the highlighted words, a small globe and a notebook on the desk, calm evening light",
+  "repo": [
+   "GitHub",
+   "https://github.com/idobrenerm-gif/hebrew-impostor-detection"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "rtl",
+   "input": "כי יש לו קליעה מדויקת וטווח ירי נדיר, שחרור מהיר, שליטה בכדור ותנועה ללא כדור שיוצרות שטחים, כושר [[ואתיקה באימון]], אינטליגנציה משחקית [[וחוסן מנטלי]] שמביאות להצלחה.",
+   "label": "נכתבה בעקבות הנחיה באנגלית",
+   "tone": "good",
+   "origin": "data/processed/c3/test.jsonl, dolly-10020, gpt-5-mini, condition en_suffix (true label)",
+   "caption": "תשובה אמיתית מהמאגר לשאלה למה סטף קרי שחקן כדורסל כל כך טוב. השאלה נשלחה באנגלית עם בקשה לענות בעברית, וזו התווית שהמסווג צריך לזהות."
+  },
+  "students": "עידו ברנר, אורן יחזקאל",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "teach-back",
+  "title": "Teach-Back",
+  "name": "TeachBack",
+  "track": "language",
+  "headline": "AI שבודק אם המטופל באמת הבין את התרופה",
+  "hook": "מטופלים רבים יוצאים הביתה בלי להבין נכון איך לקחת תרופה חדשה, וטעות במינון או הפסקה מוקדמת עלולות לגרום נזק.",
+  "built": "הצוות בונה מערכת שקוראת את מה שהמטופל חוזר עליו במילים שלו, בודקת כל רכיב בהוראות התרופה ומחשבת ציון הבנה משוקלל לפי סכנה, על בסיס נתונים סינתטיים שנבנו מעלוני תרופות רשמיים.",
+  "story": [
+   "בשיטת \"חזרה בקול\" האחות מבקשת מהמטופל להסביר במילים שלו איך ייקח את התרופה החדשה. כיום היא שופטת לפי האוזן, ושום דבר לא נרשם. לפי הנתונים שהצוות אסף, רק אחד מכל חמישה מטופלים מבין נכון כבר בפעם הראשונה.",
+   "הצוות בנה צינור שמייצר נתונים סינתטיים מעלוני תרופות רשמיים של ה-FDA עבור 40 תרופות: מודל שפה כותב הסבר של רופא, ואז חזרה של מטופל עם טעויות מתוכננות, כמו מינון שגוי או \"קצת אלכוהול זה בסדר\". מודל ממשפחה אחרת מוודא שהטקסט אומר בדיוק את מה שתוכנן. על הנתונים האלה יאומן מסווג שמסמן כל רכיב: הודגם, חלקי, חסר או סותר.",
+   "הפרט המעניין: טעות מסוכנת לא יכולה להסתתר בתוך ציון גבוה. אם המטופל טועה ברכיב קריטי, כמו המינון או סימני אזהרה לאלרגיה, הציון נחסם כלפי מטה גם אם כל השאר נכון, והאחות מקבלת הנחיה מה בדיוק להבהיר."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "בטיחות מטופלים",
+   "נתונים סינתטיים"
+  ],
+  "alt": "אחות יושבת ליד מטופל מבוגר במיטת בית חולים ומקשיבה לו מסביר איך ייקח את התרופה, בקבוק כדורים בידו",
+  "image_prompt": "A nurse sitting beside an elderly patient on a hospital bed at discharge, the patient holding a pill bottle and explaining with hand gestures, the nurse listening attentively and holding a tablet, a small checklist of medication steps with check marks floating beside them, bright hospital room with window light",
+  "repo": [
+   "GitHub",
+   "https://github.com/RoniW12/InstructionVerifier"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Instruction: Take one 500 mg amoxicillin capsule three times a day for 7 days. Finish all of it even if you feel better... Patient: \"I take one capsule three times a day, and [[I can stop once I feel better]].\"",
+   "label": "ציון 57: נדרשת הבהרה",
+   "tone": "bad",
+   "origin": "teachback_proposal_.pdf, p.8 (Backup: worked example)",
+   "caption": "דוגמה מתוך הצעת הפרויקט: המטופל חוזר על הוראות האנטיביוטיקה. המערכת מזהה שהוא מתכנן להפסיק מוקדם ושלא הזכיר את סימני האזהרה לאלרגיה, ולכן ממליצה להבהיר."
+  },
+  "students": "רים ריקס, רוני וייס",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "emotion-bias-reducer",
+  "title": "Emotion Bias Reducer",
+  "name": "Emotion Bias Reducer",
+  "track": "language",
+  "headline": "AI שמבדיל בין רגש אמיתי לתעמולה",
+  "hook": "מודלים לזיהוי תעמולה נוטים לסמן כל טקסט רגשי כמניפולטיבי, גם כשמדובר בכאב אמיתי או בהתרגשות כנה.",
+  "built": "הצוות מאמן מודל שפה לזהות תעמולה בעזרת דוגמאות נגד סינתטיות: טקסטים טעונים ברגש שאינם תעמולה, כדי שהמודל ילמד להבחין בין רגש לבין מסגור מניפולטיבי.",
+  "story": [
+   "ברשתות החברתיות רגש נמצא בכל מקום: פוסט על הצפה בשכונה, מכתב תודה למתנדבים, זעקה על אובדן. מערכות אוטומטיות שמחפשות תעמולה למדו לקשר בין שפה רגשית לבין מניפולציה, ולכן הן מסמנות בטעות גם כאב אמיתי כחשוד.",
+   "הצוות בונה פתרון בשיטת \"דוגמאות נגד קשות\": מודל שפה יוצר טקסטים סינתטיים טעונים ברגש, שאין בהם שום ניסיון לתמרן את הקורא. כשמודל זיהוי התעמולה מתאמן גם עליהם, הוא נאלץ להסתכל על הדרך שבה הטקסט ממסגר את המציאות, ולא על עוצמת הרגש.",
+   "הרעיון המעניין: במקום לאסוף עוד ועוד דוגמאות של תעמולה, הצוות מלמד את המודל דרך מה שתעמולה איננה. כך המודל לומד שמותר לכתוב בכאב ובהתלהבות, ושדווקא המניפולציה היא מה שמסמן טקסט כתעמולה."
+  ],
+  "tags": [
+   "זיהוי הטעיה",
+   "רשתות חברתיות",
+   "נתונים סינתטיים"
+  ],
+  "alt": "אישה צעירה גוללת בטלפון פיד של רשת חברתית, חלק מהפוסטים מסומנים בעדינות וחלקם לא",
+  "image_prompt": "A young woman on a couch scrolling a social media feed on her phone, the feed shows several posts: a photo of neighbors helping after a flood with warm emotional reactions, and a harsh poster-like post with an angry crowd silhouette, a soft magnifying lens hovering over the posts separating heartfelt from manipulative, cozy living room in evening light",
+  "repo": [
+   "GitHub",
+   "https://github.com/shellynavon/EmotionBiasReducer"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "illustration",
+   "dir": "ltr",
+   "input": "The storm took [[our whole street]] last night. We are [[heartbroken]], but neighbors brought food and blankets until morning. Thank you all.",
+   "label": "רגשי, לא תעמולה",
+   "tone": "good",
+   "origin": "illustrative example written for the poster (repo has only a README)",
+   "caption": "דוגמה להמחשה: פוסט טעון ברגש על אסון אמיתי. המערכת אמורה לזהות שיש בו רגש עז, אבל אין בו מסגור מניפולטיבי."
+  },
+  "students": "עידו לובלין, שלי נבון",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "synthteach",
+  "title": "SynthTeach",
+  "name": "SynthTeach",
+  "track": "language",
+  "headline": "AI שמכוון את הסינתיסייזר לפי המילים שלך",
+  "hook": "מפיקים מתחילים יודעים לומר שהצליל \"עמום מדי\" או \"צריך עוד אוויר\", אבל לא יודעים איזה מתוך מאות הכפתורים בסינתיסייזר יביא אותם לשם.",
+  "built": "הצוות כוונן מודל שפה קטן שמקבל את הגדרות הסינתיסייזר הנוכחיות ובקשה בשפה חופשית ומחזיר אילו כפתורים לשנות, על בסיס אלפי דוגמאות סינתטיות שנבדקו מול הצליל עצמו.",
+  "story": [
+   "מי שמתחיל להפיק מוזיקה פוגש סינתיסייזר עם מאות כפתורים. הוא שומע מה הוא רוצה, \"יותר בהיר\" או \"שירגיש כמו לרחף בחלל\", אבל לא יודע איזה כפתור יביא אותו לשם. מדריכים ופורומים לא מכירים את הצליל הספציפי שלו.",
+   "הצוות עבד עם Surge XT, סינתיסייזר חינמי בקוד פתוח. מ-2,573 צלילים מוכנים הוא יצר עריכות, הפיק כל צליל לפני ואחרי ומדד 32 תכונות שמע. מודל שפה כתב לכל עריכה בקשה בסגנון של משתמש, והבקשה נשמרה רק אם הצליל באמת השתנה כמו שנאמר. כך נבנו 3,169 דוגמאות אימון למודל קטן שרץ על המחשב האישי.",
+   "פרט מעניין: מילה אחת יכולה להטעות. לבקשה \"קצר את הזנב\" טבלת מילות מפתח דווקא האריכה את הצליל, כי זיהתה את המילה \"זנב\". המודל של הצוות הבין את הכוונה וקיצר אותו, ובסך הכול עמד ביותר בקשות מטבלת מילות המפתח."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "מוזיקה",
+   "עיבוד שמע"
+  ],
+  "alt": "מפיק מוזיקה צעיר יושב מול מקלדת סינתיסייזר ומחשב נייד באולפן ביתי ומסובב כפתור",
+  "image_prompt": "A young music producer in a small home studio at night, sitting at a synthesizer keyboard with many glowing knobs next to a laptop, headphones around the neck, speaking a request into the air while one knob on the synth softly lights up as the one to turn, colorful sound waves drifting from the speakers",
+  "repo": [
+   "GitHub",
+   "https://github.com/TomerBass/SynthTeach"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Make the [[tail]] [[shorter]].",
+   "label": "המודל: זמן השחרור מ-31 ל-0 מילישניות (קצר יותר)",
+   "tone": "good",
+   "origin": "slides/SynthTeach Interim Presentation.pdf, p.16 (Where keywords are wrong)",
+   "caption": "בקשה מתוך מצגת הביניים: טבלת מילות מפתח זיהתה את המילה \"זנב\" והאריכה את הצליל, ואילו המודל של הצוות קיצר את זמן השחרור כפי שהתבקש."
+  },
+  "students": "תומר בסן, רנא דרויש",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "social-atlas",
+  "title": "Social Atlas",
+  "name": "Social Atlas",
+  "track": "language",
+  "headline": "AI שממפה איך יחסים בצוות משתנים לאורך זמן",
+  "hook": "כשחוקר רוצה להבין איך השתנו היחסים בצוות עבודה, הראיות מפוזרות באלפי הודעות, בכמה ערוצי צ'אט ולאורך שבועות.",
+  "built": "הצוות מתכנן מודל Qwen מכוונן שמחלץ מהודעות צ'אט אירועים בין אנשים, בונה מהם גרף שמשתנה בזמן ועונה על שאלות עם הפניה להודעות המקור, על בסיס שיחות עבודה סינתטיות.",
+  "story": [
+   "נניח שבשבוע הראשון רון כותב לדניאל \"עבודה מצוינת על הדמו\", ובשבוע השלישי הוא מציע להשאיר את דניאל בחוץ. חוקר שרוצה להבין מה השתנה צריך לקרוא אלפי הודעות בכמה ערוצים, ולמצוא את ההודעות שתומכות בכל מסקנה.",
+   "הצוות מתכנן מערכת בשלושה שלבים. מודל שפה מכוונן קורא חלונות קצרים של שיחה ומחלץ אירועים: מי פנה למי, באיזה טון ובאיזו הודעה. האירועים נכנסים לגרף שבו האנשים הם צמתים והקשרים משתנים משבוע לשבוע, ומודל נוסף עונה על שאלות כמו \"איך השתנה היחס של רון לדניאל?\" עם הפניה להודעות המקור. הנתונים הם שיחות עבודה סינתטיות שנבנות מתסריט מתוכנן.",
+   "עיקרון שהצוות קבע מראש: המערכת מתארת רק תקשורת שנצפתה בפועל, ולא רגשות נסתרים או ציונים לעובדים. כל טענה בתשובה נשענת על הודעה ממשית מתוך השיחה."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "חילוץ מידע",
+   "מחקר"
+  ],
+  "alt": "חוקרת יושבת מול מסך גדול שמציג רשת של אנשים מחוברים בקווים צבעוניים לצד בועות צ'אט",
+  "image_prompt": "A researcher at a desk looking at a large monitor showing a network of people as small avatar circles connected by colored lines that change from week to week, chat bubbles from a team messaging app floating beside the graph with thin lines linking messages to connections, calm modern office with plants",
+  "repo": [
+   "GitHub",
+   "https://github.com/Stevenberger1/Social-Atlas"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "m83 Ron: \"[[Leave Daniel out.]]\" m90 Maya, reply to m83: \"[[That's unfair. Include him.]]\" m91 Amit: \"Meeting moved to 2 PM.\"",
+   "label": "רון כלפי דניאל: הדרה. מאיה כלפי דניאל: הגנה",
+   "tone": "good",
+   "origin": "SOCIAL_ATLAS_Condensed_Professional_Proposal.pptx, slide image6 (One scenario becomes many training examples)",
+   "caption": "דוגמה מתוך הצעת הפרויקט: מקטע שיחה והתוויות שהמערכת אמורה לחלץ. רון מדיר את דניאל, מאיה מגנה עליו, והודעה על שינוי שעת הפגישה אינה אירוע חברתי."
+  },
+  "students": "קרולינה פטחוב, סטיבן ברגר",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "specdistill",
+  "title": "SpecDistill",
+  "name": "SpecDistill",
+  "track": "language",
+  "headline": "AI שקורא בין השורות של מודעות יד שנייה",
+  "hook": "מודעות יד שנייה מסתירות פרטים קריטיים כמו מידות ביחידות אחרות, תיקון יקר או מדרגות בלי מעלית, וחיפוש לפי מילות מפתח מפספס אותם.",
+  "built": "הצוות כוונן את Qwen2.5 7B עם QLoRA על כרטיס מסך ביתי אחד, כך שיחליט אם מודעה מתאימה לבקשת קונה, על בסיס 2,700 זוגות סינתטיים שמודל מורה (Llama 3.1) יצר.",
+  "story": [
+   "מי שמחפש עגלת תינוק בקבוצת יד שנייה כותב \"עד 35 אינץ' גובה, עד 100 דולר\". המודעה אומרת 35.5 אינץ', ובהערה צדדית מוסיפה שצריך עזרה במדרגות. חיפוש רגיל רואה התאמה מצוינת במילים ומפספס את מה שבאמת חשוב.",
+   "הצוות בנה צינור מקומי לגמרי, בלי עלות API. מודל מורה יצר אלפי זוגות של בקשת קונה ומודעה, עם מלכודות מכוונות: המרת יחידות, שלילה, תאימות דגמים ומחיר \"גמיש\". מסנן אוטומטי הוריד דוגמאות רועשות, ומודל תלמיד אומן לסווג כל זוג לאחת מארבע החלטות: התאמה מלאה, ניתן למיקוח, הפרת אילוץ או לא רלוונטי.",
+   "התוצאה המרשימה: המודל אומן על רהיטים, מחשבים, מכשירי חשמל וכלי נגינה, ונבחן על קטגוריות שלא ראה כלל: אופניים חשמליים, מצלמות ועגלות. הדיוק שם הגיע ל-93%, לעומת 66% למודל הבסיס, בדיוק כמו על הקטגוריות המוכרות."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "מסחר מקוון",
+   "נתונים סינתטיים"
+  ],
+  "alt": "זוג צעיר בודק בטלפון מודעה לעגלת תינוק משומשת, ליד דלת כניסה לבניין עם מדרגות",
+  "image_prompt": "A young couple standing in a small apartment entrance looking at a second-hand marketplace app on a phone, the screen showing a listing photo of a used baby stroller, a tape measure in one hand, a narrow staircase and an elevator door visible in the background, warm afternoon light",
+  "repo": [
+   "GitHub",
+   "https://github.com/JonnyScream/LLM-BIU-Class-Project---SpecDistill"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Buyer: elevator fit, [[max 35 in tall]] and 22 in wide, budget $100 max. Listing: \"Graco click connect [[35.5 inches tall]], 23 inches wide. Folds up small but I'll need help getting it up/down stairs. Asking $80 OBO.\"",
+   "label": "הפרת אילוץ: העגלה גבוהה מ-35 אינץ'",
+   "tone": "bad",
+   "origin": "Slides/SpecDistill_Interim_Presentation.pptx, slide 10, Example 5 (OOD row #339)",
+   "caption": "פלט אמיתי מתוך מצגת הביניים: המחיר בתוך התקציב, אבל העגלה גבוהה בחצי אינץ' מהמותר. מודל הבסיס התייחס לזה כפרט למיקוח, והמודל של הצוות סימן הפרת אילוץ."
+  },
+  "students": "יונתן מולר, לירן גולן",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "tokenoracle",
+  "title": "TokenOracle",
+  "name": "TokenOracle",
+  "track": "language",
+  "headline": "AI שמוצא איזה צעד ייקר את ריצת הסוכן",
+  "hook": "סוכני AI מסיימים את המשימה, אבל צעד אחד שמחזיר פלט ענק גורם לכל הצעדים שאחריו לקרוא אותו שוב ושוב, והחשבון מתנפח.",
+  "built": "הצוות מתכנן לדחוס כל ריצת סוכן לטבלת שינויים בטוקנים לכל צעד ולכוונן מודל Qwen2.5 3B שמצביע על הצעד האשם ועל סוג הבזבוז, על בסיס ריצות אמיתיות שהוזרק אליהן בזבוז סינתטי מבוקר.",
+  "story": [
+   "סוכן AI שולח מחדש את כל ההיסטוריה שלו בכל צעד. אם כלי אחד החזיר בצעד מוקדם 25,000 טוקנים של לוג מלא, כל הצעדים הבאים משלמים עליהם שוב. הצעדים המאוחרים נראים איטיים ויקרים, אבל הם רק הקורבנות. האשם עצמו נראה זול ותמים.",
+   "הצוות מתכנן לדחוס כל ריצה לטבלה קצרה: לכל צעד, הכלי, הארגומנטים, כמות הטוקנים והשינוי לעומת הצעד הקודם. מודל שפה קטן, שמכוונן לרוץ על כרטיס מסך ביתי, יקרא את הטבלה ויחזיר את הצעד שבו התחיל הבזבוז ואת סוגו: פלט מנופח, קריאה כפולה או לולאת ניסיונות חוזרים. הנתונים יגיעו מריצות אמיתיות של סוכן, שאליהן מוזרק בזבוז בצעד ידוע.",
+   "החידוש: עבודות קודמות חיפשו את הצעד השגוי רק בריצות שנכשלו. הצוות מתמקד דווקא בריצות שהצליחו, שבהן הבזבוז נסתר מהעין, ומכוון לאבחנה בפחות משנייה וחצי."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "פיתוח תוכנה",
+   "איתור באגים"
+  ],
+  "alt": "מהנדסת תוכנה מסתכלת על מסך עם שרשרת צעדים של סוכן AI, צעד אחד מוקדם מסומן כמקור הבעיה",
+  "image_prompt": "A software engineer at a desk looking at a wide monitor showing a horizontal chain of agent steps as connected blocks, one early small block glowing as the root cause while the later blocks are swollen and heavy like overfilled containers, a coffee mug and notebook on the desk, modern office at dusk",
+  "repo": [
+   "GitHub",
+   "https://github.com/Ranykh/Trace_doctor"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Task: \"Find recent login errors for user ID 441\". Step 1 fetch_server_logs(full_dump=True): 500 tokens in, [[25,000 tokens out]], 1.2 s. Step 2 filter_error_codes: 25,550 in, 6.5 s. Step 3 finish_answer: 25,700 in, [[7.1 s]].",
+   "label": "שורש הבעיה: צעד 1, פלט מנופח",
+   "tone": "bad",
+   "origin": "TraceDoctor_Project_Proposal_improved.pptx, slide 6 (Example: the slowest step is not the culprit; expected output)",
+   "caption": "דוגמה מתוך הצעת הפרויקט: הצעד האיטי ביותר הוא האחרון, אבל הוא רק משלם על לוג ענק שצעד 1 החזיר. זו האבחנה שהמערכת אמורה להחזיר."
+  },
+  "students": "רני חרבאוי, ליאור חייאייב",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "anachrocheck",
+  "title": "AnachroCheck",
+  "name": "AnachroCheck",
+  "track": "language",
+  "headline": "AI שתופס מילים שלא שייכות לתקופה",
+  "hook": "בסרטים ובסדרות תקופתיים נכנסים לדיאלוג מילים, חפצים ואירועים שעוד לא היו קיימים בשנה שבה העלילה מתרחשת.",
+  "built": "הצוות בונה מערכת שמקבלת שנה ושורת דיאלוג ומחליטה אם יש בה אנכרוניזם ואיזו מילה גורמת לו, בעזרת מילון מונחים מתוארך ושורות דיאלוג סינתטיות שכותב מודל שפה.",
+  "story": [
+   "סרט שמתרחש ב-1943, ודמות שאומרת \"פשוט תגגל את הכתובת\"? גוגל הושק רק ב-1998. טעויות כאלה נקראות אנכרוניזמים, וצופים דיווחו על יותר מ-200,000 טעויות מסך בכ-11,800 סרטים. היום תסריטים נכתבים יותר ויותר בעזרת כלי AI, והבדיקה נעשית ביד או אחרי שהסרט כבר יצא.",
+   "הצוות בונה מערכת שמקבלת שנה ושורת דיאלוג ומחזירה תווית: תקין, טכנולוגיה מוקדמת מדי, אירוע מוקדם מדי או מילה מוקדמת מדי, יחד עם המונח הבעייתי. התוויות מגיעות ממילון מונחים מתוארכים, שלכל אחד מהם שני מקורות, ומודל שפה כותב סביבם אלפי שורות דיאלוג לאימון.",
+   "הפרט המעניין: המילון כולל גם מלכודות, מילים שנשמעות מודרניות אבל ישנות מאוד. למשל, \"OK\" מתועדת כבר מ-1839. ובמבחן מיוחד אותה שורה נבדקת לפני התאריך של המונח ואחריו, והתשובה חייבת להתהפך."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "נתונים סינתטיים",
+   "בקרת איכות"
+  ],
+  "alt": "תסריטאית בסט צילומים של סרט תקופתי, וזכוכית מגדלת מסמנת שורה בתסריט",
+  "image_prompt": "A film set of a 1940s period drama: actors in vintage suits and dresses beside an old car and a gas street lamp, a script supervisor holding an open script while a large magnifying glass highlights one line, a small out-of-place modern smartphone floating above the page, cameras and lights around, warm golden tones",
+  "repo": [
+   "GitHub",
+   "https://github.com/benshak/AnachroCheck"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "[1943] Just [[google]] the address. We're late.",
+   "label": "אנכרוניזם טכנולוגי: google (1998)",
+   "tone": "bad",
+   "origin": "README.md, sections 2 and 6 (input/output example from the proposal)",
+   "caption": "דוגמת קלט ופלט מתוך הצעת הפרויקט: שורת דיאלוג מסרט שמתרחש ב-1943. המערכת מסמנת את המילה google כאנכרוניזם טכנולוגי, כי גוגל הושק רק ב-1998."
+  },
+  "students": "בן שקרוף",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "synth-fin-sentiment",
+  "title": "Synthetic Financial Sentiment Analysis",
+  "name": "Financial ABSA",
+  "track": "language",
+  "headline": "AI שקורא כתבה כלכלית ומדרג כל היבט בנפרד",
+  "hook": "ניתוח סנטימנט רגיל נותן לכתבה כלכלית ציון אחד, אבל אנליסט רוצה לדעת מה בדיוק משתפר בחברה ומה מידרדר.",
+  "built": "הצוות יצר 7,000 כתבות כלכליות סינתטיות בעזרת מודל שפה, לכל אחת ציונים מוכנים בשישה היבטים, ובדק מודל שפה שקורא כתבה ונותן ציון לכל היבט.",
+  "story": [
+   "כתבה על דוח רבעוני יכולה לבשר על זינוק בהכנסות ובאותה נשימה על חוב שתופח. ציון סנטימנט אחד לכל הכתבה מפספס את זה. וקשה לבנות מערכת טובה יותר, כי מאגרים של כתבות כלכליות עם ציון לכל היבט נדירים, יקרים ומוגבלים משפטית.",
+   "הצוות יצר 7,000 כתבות סינתטיות מתוך מאגר משפטים שכתב מודל שפה, בחמישה סגנונות כתיבה, מדוח אנליסט ועד הודעה לעיתונות. לכל כתבה יש ציון בין מינוס 1 ל-1 בשישה היבטים: הכנסות, צמיחה, רווחיות, הנהלה, תחזית וסיכון. אחר כך מודל שפה שני קרא כתבות בלי לראות את הציונים ונתן להן ציון משלו.",
+   "התוצאה: על 30 כתבות מבחן, השגיאה הממוצעת של המודל הייתה קטנה בערך פי 2.8 מזו של ניחוש נייטרלי קבוע. הכי קל לו היה לדרג רווחיות ותחזית, שבהן הכתבה מציגה מספרים ומילות כיוון ברורות."
+  ],
+  "tags": [
+   "ניתוח טקסט",
+   "נתונים סינתטיים",
+   "תמיכה בהחלטות"
+  ],
+  "alt": "אנליסטית קוראת כתבה כלכלית במחשב, ולצידה שישה מדדים צבעוניים בירוק ובאדום",
+  "image_prompt": "A financial analyst at a desk in a bright office reading a news article about a company's quarterly results on a laptop, beside the screen six small round gauges in green and red showing separate scores, a printed earnings report, a coffee cup and a city skyline through the window",
+  "repo": [
+   "GitHub",
+   "https://github.com/aviroshkovan4/absa-financial-llm"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "Vanguard Partners posted revenue of $840.3 million, a [[18.0% decline]] that disappointed analysts... margins [[cratered]] as costs spiraled, pushing the company to an [[operating loss]] of $190.5 million.",
+   "label": "ציון המודל: הכנסות מינוס 0.55, רווחיות מינוס 0.85",
+   "tone": "bad",
+   "origin": "results/predictions/pred_test_claude_selfscored.csv (Vanguard Partners test article; gold revenue -0.512, profitability -0.956)",
+   "caption": "קטע מכתבה סינתטית מסט המבחן של הפרויקט. המודל קרא אותה בלי לראות את הציונים הנכונים ודירג הכנסות ורווחיות כשליליות, קרוב לציונים שנקבעו לכתבה (מינוס 0.51 ומינוס 0.96)."
+  },
+  "students": "אבי רושקובן",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "scamsense",
+  "title": "ScamSense",
+  "name": "ScamSense",
+  "track": "language",
+  "headline": "AI שמזהה עוקץ בצ'אט מסחר במשחק, לפני שהפריט נעלם",
+  "hook": "שחקנים סוחרים בפריטים וירטואליים ששווים כסף אמיתי, ונוכלים בונים אמון לאורך כמה הודעות לפני שהם מבקשים את הצעד המזיק.",
+  "built": "הצוות אימן מודל שפה לסווג צ'אטים של מסחר בין שחקנים כתקינים או כאחד מארבעה סוגי עוקץ, על אלפי צ'אטים סינתטיים שכתב מודל שפה, ובדק אותו גם על צ'אטים אמיתיים מדיווחים פומביים.",
+  "story": [
+   "במשחקים כמו CS2, Dota 2 ו-Roblox, סקין או כובע וירטואלי יכולים להיות שווים מאות דולרים, והעסקה נסגרת בצ'אט פרטי. שם פועלים נוכלים: מתווך מזויף שמחזיק בפריט, קבלה מזויפת, קישור לאתר מתחזה או התחזות לחבר או לצוות התמיכה. מסנן מילים רואה הודעה בודדת, והדיווח מגיע אחרי שהפריט כבר נעלם.",
+   "אין מאגר ציבורי של צ'אטים כאלה, ולכן הצוות יצר אותם: מודל שפה כתב 2,000 צ'אטים לפי מפרט שקובע מראש את סוג העוקץ ואת ההודעה שבה מגיעה הבקשה המזיקה, ומסננים ושופט אוטומטי השאירו 1,581. מודל DeBERTa קורא את הצ'אט הודעה אחרי הודעה ומחליט בכל שלב אם להזהיר.",
+   "הפרט המעניין: המודל צריך להזהיר בדיוק ברגע הנכון. על צ'אטים סינתטיים מתרחישים שלא ראה באימון, הוא התריע ברגע הבקשה המזיקה עצמה, ונתן אזעקת שווא רק ב-2% מהצ'אטים התקינים."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "זיהוי הטעיה",
+   "בטיחות ברשת"
+  ],
+  "alt": "נער משחק במחשב, ובחלון הצ'אט על המסך מופיעה אזהרה אדומה ליד הודעה חשודה",
+  "image_prompt": "A teenager with headphones at a gaming desk playing an online game on a large monitor, a trading chat window open beside a glowing virtual hat item, a red warning shield popping up next to one suspicious chat bubble, RGB keyboard, dim bedroom lit by the screen",
+  "repo": [
+   "GitHub",
+   "https://github.com/mikeleshtbrg/scamsense"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "i can do 150 keys right now but gotta go in 5, add <USER_2> and [[send the hat to them first]] so they can [[hold it]] while i put the keys in...",
+   "label": "עוקץ: מתווך מזויף",
+   "tone": "bad",
+   "origin": "README.md section 4 (configs/fewshots_v2.json, chat s42_00802, hook message 3)",
+   "caption": "הודעה מצ'אט סינתטי של הפרויקט במשחק Team Fortress 2. בהודעה הזו הנוכל מבקש מהשחקן לשלוח את הפריט קודם ל\"מתווך\", ולכן התווית שלה היא מתווך מזויף."
+  },
+  "students": "ורד שאולוב, מיקלה שטיינברג",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "voiceguard-biu",
+  "title": "VoiceGuard|LLMs & Agents - BIU DS 2026F",
+  "name": "VoiceGuard",
+  "track": "language",
+  "headline": "AI שמאזין לשיחה ומזהה את רגע העוקץ",
+  "hook": "נוכלי טלפון מתחזים לבנק או לנציג שירות, מזייפים את המספר המזוהה ומחליפים קווים כל הזמן, כך שחסימת מספרים לא עוצרת אותם.",
+  "built": "הצוות אימן מודל שפה קטן על שיחות הונאה סינתטיות, שסורק את תמלול השיחה בחלונות של עשרות מילים ומסמן את הקטע שבו מתחיל העוקץ, אף שבאימון ידע רק אם השיחה כולה הייתה הונאה.",
+  "story": [
+   "השיחה נשמעת תמימה: נציג מחברת ביטוח מדבר על פוליסה. ואז, באמצע, מגיעה בקשה לקוד אימות או לפרטי כרטיס. מבוגרים נפגעים מהונאות כאלה במיוחד, וזיהוי לפי מספר הטלפון לא עוזר כשהנוכל מתחזה למספר של הבנק.",
+   "הצוות בנה גלאי שרץ על המחשב המקומי, בלי ענן. מודל DeBERTa קטן קורא את תמלול השיחה בחלונות חופפים של כ-50 מילים ונותן לכל חלון ציון סיכון. האתגר: במאגר האימון יש תווית אחת לכל שיחה, הונאה או לא, והמודל לומד לבד איזה חלון אחראי לה.",
+   "בבדיקה על שיחות שבהן קטע הונאה הוסתר בתוך שיחה תמימה, המודל מצא את הקטע הנכון כמעט תמיד, והציון שלו זינק בתוך קטע ההונאה וירד מיד אחריו. ובשיחת ביטוח תמימה, גם כשהלקוח עצמו שאל אם זו הונאה, המודל לא התריע."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "זיהוי הטעיה",
+   "אבטחה"
+  ],
+  "alt": "אישה מבוגרת מדברת בטלפון בסלון, ועל מסך הטלפון מופיע מגן אזהרה",
+  "image_prompt": "An elderly woman sitting in an armchair in a cozy living room talking on a smartphone on speaker mode, a small glowing warning shield on the phone screen, soft sound waves flowing from the phone, a cup of tea and family photos on a side table, warm afternoon light",
+  "repo": [
+   "GitHub",
+   "https://github.com/NadavBarda/VoiceGuard"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "ltr",
+   "input": "...[[scam]] to get my [[personal information]]?",
+   "label": "שיחה תמימה: אין התרעה",
+   "tone": "good",
+   "origin": "docs/RESULTS_REPORT.md section 5 and docs/figures/05_live_streaming_pulse.png (benign insurance call #200, window #08, p = 0.003)",
+   "caption": "קטע משיחת ביטוח תמימה מתוך מבחני הפרויקט, שבו הלקוח שואל בעצמו אם זו הונאה. מסנן מילים היה מתריע, אבל המודל נתן לקטע ציון סיכון כמעט אפסי ולא הפעיל התרעה."
+  },
+  "students": "נדב ברדה, אבישי פרדימן, ליהיא טליוסף",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
+ },
+ {
+  "slug": "lostinsubtitles",
+  "title": "LostInSubtitles",
+  "name": "LostInSubtitles",
+  "track": "language",
+  "headline": "AI שתופס טעויות בכתוביות בעברית",
+  "hook": "ישראלים צופים ברוב התוכן באנגלית עם כתוביות בעברית, ומודל תרגום זול טועה במשמעות, בניבים ואפילו ממציא מילים שלא קיימות.",
+  "built": "הצוות בונה גלאי קטן שמקבל שורת כתובית באנגלית ואת התרגום שלה לעברית ממודל שפה זול, ומחליט אם התרגום תקין או שגוי.",
+  "story": [
+   "הדוגמה המפורסמת: בסדרה אחת, המשפט \"I had to chase Christian Slater down the street\" תורגם ל\"לרדוף אחרי מניח רעפים שהוא נוצרי\". המתרגם לא זיהה את שם השחקן ותרגם מילה במילה. היום כתוביות נבדקות ביד, וציון איכות אוטומטי נותן מספר אחד בלי לומר מה השתבש.",
+   "במקום לבנות מתרגם יקר לכל זוג שפות, הצוות בונה גלאי שמסמן את הטעויות של מתרגם זול כדי שאפשר יהיה לתקן אותן. הוא לקח שורות כתוביות מהמאגר הפתוח OpenSubtitles, תרגם אותן במודל שפה חינמי, והשווה כל תרגום לכתובית האנושית בעזרת מדד דמיון, שופט מבוסס מודל שפה ובדיקה ידנית.",
+   "כבר בפיילוט על 200 שורות התברר כמה הגלאי נחוץ: כמעט רבע מהתרגומים הזולים הכילו טעות אמיתית. והתגלה סוג טעות שמאפיין במיוחד את העברית: מילים שלא קיימות בשפה, בגלל נטייה שגויה."
+  ],
+  "tags": [
+   "מודלי שפה",
+   "עברית",
+   "בקרת איכות"
+  ],
+  "alt": "משפחה צופה בסדרה בטלוויזיה, וזכוכית מגדלת מסמנת באדום קטע בכתובית",
+  "image_prompt": "A family on a couch in a living room at night watching a TV series, the subtitle area at the bottom of the TV screen shown as abstract light bars with one segment highlighted in red under a small magnifying glass, a popcorn bowl, soft blue TV glow",
+  "repo": [
+   "GitHub",
+   "https://github.com/roeeam9/LostInSubtitles"
+  ],
+  "demo": {
+   "kind": "text",
+   "source": "project",
+   "dir": "rtl",
+   "input": "מקור: Do you want a laxative? · תרגום המודל הזול: האם אתה רוצה [[מרכך]]? · הכתובית האנושית: רוצה [[משלשל]]?",
+   "tone": "bad",
+   "origin": "data/samples/pilot_200_translated.csv (pair_id 44163)",
+   "caption": "שורה אמיתית מהפיילוט של הפרויקט: המודל הזול תרגם laxative (משלשל) כ\"מרכך\" ושינה את המשמעות. זה סוג הטעות שהגלאי לומד לסמן."
+  },
+  "students": "רועי אמסלם",
+  "course": [
+   "מודלי שפה גדולים וסוכנים",
+   "אוניברסיטת בר-אילן, סתיו 2026"
+  ]
  }
 ]

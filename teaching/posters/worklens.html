@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ה-AI קורא ביקורת עובד ומפרק אותה לשלושה ציונים</title>
+<meta name="description" content="ציון כוכבים אחד על מקום עבודה מסתיר שעובד יכול לאהוב את השכר ולשנוא את שעות העבודה.">
+<meta property="og:title" content="ה-AI קורא ביקורת עובד ומפרק אותה לשלושה ציונים">
+<meta property="og:description" content="ציון כוכבים אחד על מקום עבודה מסתיר שעובד יכול לאהוב את השכר ולשנוא את שעות העבודה.">
+<meta property="og:image" content="../../assets/posters/worklens.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #3b3fb6; --soft: #ecedfb; --deep: #26297a; --ink: #17202b; --muted: #4d5763; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center;
+    padding: 16px;
+    background: radial-gradient(120% 80% at 100% 0%, var(--soft), #f6f5f1 60%);
+    color: var(--ink);
+    font-family: "Assistant", "Segoe UI", Arial, sans-serif;
+  }
+  .poster {
+    width: 100%; max-width: 460px;
+    min-height: min(760px, calc(100dvh - 32px));
+    display: flex; flex-direction: column;
+    background: #fff; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 50px rgba(23, 32, 43, 0.14);
+  }
+  .poster__media { margin: 0; aspect-ratio: 16 / 10; background: var(--soft); flex: none; min-height: 0; overflow: hidden; }
+  .poster__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .poster__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .poster__body > * { margin: 0; }
+  .poster__credit { margin-top: auto !important; }
+  .poster__name {
+    align-self: flex-start; direction: ltr;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--soft); color: var(--deep);
+    font: 700 0.8rem/1 "Assistant", sans-serif; letter-spacing: 0.02em;
+  }
+  h1 {
+    margin: 0; font: 800 clamp(1.55rem, 6.6vw, 2rem)/1.15 "Heebo", "Assistant", sans-serif;
+    color: var(--ink);
+  }
+  .poster__hook { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--muted); }
+  .poster__built { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+  .poster__built strong { color: var(--deep); }
+  .poster__story { display: grid; gap: 8px; }
+  .poster__story p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .poster__story p:first-child { color: var(--muted); font-size: 1.04rem; }
+  .poster__demo { margin: 2px 0 0; display: grid; gap: 6px; }
+  .poster__demo .demo__frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e5e1; background: #f7f7f4; }
+  .poster__demo img { display: block; width: 100%; height: auto; }
+  .poster__demo .demo__src { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(23,32,43,0.78); color: #fff; font: 700 0.72rem/1 "Assistant", sans-serif; padding: 4px 8px; border-radius: 999px; }
+  .poster__demo .demo__text { padding: 34px 12px 12px; display: grid; gap: 8px; }
+  .poster__demo .demo__msg { margin: 0; background: #fff; border: 1px solid #e3e5e1; border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(23,32,43,0.06); }
+  .poster__demo mark { background: #fde68a; color: inherit; border-radius: 4px; padding: 0 2px; }
+  .poster__demo .demo__out { margin: 0; justify-self: start; font: 800 0.92rem/1.2 "Heebo", sans-serif; padding: 6px 12px; border-radius: 999px; }
+  .poster__demo .demo__out.good { background: #dcfce7; color: #14532d; }
+  .poster__demo .demo__out.bad { background: #fee2e2; color: #7f1d1d; }
+  .poster__demo figcaption { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
+  .poster__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .poster__tags li {
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--deep); font-weight: 700; font-size: 0.88rem;
+  }
+  .poster__credit { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); border-top: 1px solid #ececea; padding-top: 10px; }
+  .poster__credit b { color: var(--ink); font-weight: 700; }
+  .poster__cta {
+    display: block; text-align: center; text-decoration: none;
+    padding: 13px 16px; border-radius: 14px;
+    background: var(--accent); color: #fff;
+    font: 800 1.02rem/1.25 "Heebo", "Assistant", sans-serif;
+  }
+  .poster__cta:hover, .poster__cta:focus-visible { background: var(--deep); }
+  .poster__foot { text-align: center; font-size: 0.8rem; color: var(--muted); }
+  .poster__foot a { color: inherit; }
+  .poster__repo { color: var(--deep); font-weight: 700; }
+  .poster__close {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: #17202b; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .poster__close[hidden] { display: none; }
+  .poster__close:hover, .poster__close:focus-visible { background: #0f766e; color: #fff; }
+</style>
+</head>
+<body>
+  <a class="poster__close" href="./biu.html" aria-label="סגירה" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <script>
+  (function () {
+    if (window.top !== window) return;
+    var x = document.querySelector(".poster__close"); x.hidden = false;
+    x.addEventListener("click", function (e) {
+      if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") x.click(); });
+  })();
+  </script>
+  <article class="poster">
+    <figure class="poster__media"><img src="../../assets/posters/worklens.jpg" alt="אישה צעירה קוראת ביקורות על מקום עבודה במחשב נייד, ולידן שלושה מדדים נפרדים לשעות, לשכר ולהנהלה"></figure>
+    <div class="poster__body">
+      <span class="poster__name">WorkLens</span>
+      <h1>ה-AI קורא ביקורת עובד ומפרק אותה לשלושה ציונים</h1>
+      <div class="poster__story"><p>מחפשי עבודה קוראים ביקורות של עובדים כדי להבין איך באמת עובדים בחברה. אבל ביקורת אחת יכולה לשבח את השכר ולהתלונן על ההנהלה, וציון כללי אחד מטשטש את ההבדל.</p><p>הצוות לקח מאגר ענק של ביקורות מ-Glassdoor, ניקה אותו ונשאר עם יותר מ-650 אלף ביקורות מ-428 חברות. כל ביקורת מקבלת שלושה ציונים נפרדים: איזון בין עבודה לחיים, שכר והטבות, והנהלה בכירה. מעבר לנתונים האמיתיים, הצוות מוסיף שגיאות הקלדה מכוונות ומבקש ממודל שפה לכתוב ביקורות סינתטיות לפי ציונים שנקבעו מראש.</p><p>הפרט המעניין: בערך אחת מכל חמש ביקורות היא &quot;מעורבת&quot;, עם ציונים שונים בהיבטים השונים. לכן הצוות בודק את המודלים גם על ביקורות כאלה, גם על טקסט רועש וגם על חברות שהמודל לא ראה באימון.</p></div>
+      <figure class="poster__demo"><div class="demo__frame"><div class="demo__text"><p class="demo__msg" dir="ltr"><mark>Flexible hours</mark>, <mark>low salary</mark>, <mark>supportive management</mark>.</p><p class="demo__out good"><span aria-hidden="true">&#8592;</span> איזון: גבוה · שכר: נמוך · הנהלה: גבוה</p></div><span class="demo__src">מתוך הפרויקט</span></div><figcaption>הדוגמה של הצוות מהמצגת: ביקורת קצרה אחת מקבלת שלושה ציונים נפרדים, גבוה לאיזון בין עבודה לחיים, נמוך לשכר וגבוה להנהלה.</figcaption></figure>
+      <ul class="poster__tags"><li>ניתוח ביקורות</li><li>נתונים סינתטיים</li><li>קריירה</li></ul>
+      <p class="poster__credit">בנו את הפרויקט: <b>אמילי אלשטיין, דניאל כהן</b><br>מודלי שפה גדולים וסוכנים, אוניברסיטת בר-אילן, סתיו 2026<br>מרצה: <b>ד"ר אלכסנדר (סשה) אפארצין</b><br><a class="poster__repo" href="https://github.com/Emily-als/worklens-llm" target="_blank" rel="noopener">קוד הפרויקט ב-<bdi>GitHub</bdi></a></p>
+      <div class="poster__foot">Hands-On AI Science · <a href="../hands-on-ai-science-courses-student-projects-he.html">עוד פרויקטים של סטודנטים</a></div>
+    </div>
+  </article>
+</body>
+</html>

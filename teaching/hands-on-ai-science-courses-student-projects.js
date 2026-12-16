@@ -311,9 +311,9 @@
   // ---- "פוסטר" badge: opens the project's poster full screen ----
   const POSTER_SET = new Set(window.STUDENT_POSTERS || []);
   const POSTER_ALIAS = Object.assign({ RegulAItion: 'regul-ai-tion' }, window.STUDENT_POSTER_ALIAS || {});
-  const posterSlug = (t) => POSTER_ALIAS[t] || String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  function addPosterIcon(article, title, displayTitle) {
-    const slug = posterSlug(title);
+  const posterSlug = (t, c) => POSTER_ALIAS[t + '|' + c] || POSTER_ALIAS[t] || String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  function addPosterIcon(article, title, displayTitle, course) {
+    const slug = posterSlug(title, course);
     if (!POSTER_SET.has(slug)) return;
     const url = 'posters/' + slug + '.html';
     const btn = document.createElement('button');
@@ -331,7 +331,7 @@
 
   const cards = projects.map((project) => {
     const courseMeta = parseCourseMeta(project.c);
-    const heEntry = IS_HE ? HE_PROJECTS[project.t] : null;
+    const heEntry = IS_HE ? (HE_PROJECTS[project.t + '|' + project.c] || HE_PROJECTS[project.t]) : null;
     const displayTitle = (heEntry && heEntry[0]) || project.t;
     const article = document.createElement('article');
     article.className = 'content-card content-card--collection student-project-card';
@@ -360,7 +360,7 @@
       media.appendChild(img);
       article.appendChild(media);
     }
-    addPosterIcon(article, project.t, displayTitle);
+    addPosterIcon(article, project.t, displayTitle, project.c);
 
     const body = document.createElement('div');
     body.className = 'content-card__body';
