@@ -1,5 +1,50 @@
 window.RECENT_PUBLICATIONS = [
   {
+    id: "pub-2026-adversarial-fragility",
+    year: 2026,
+    date: "2026-12-01",
+    type: "Preprint",
+    title: "Per-Image Adversarial Fragility Is Shared Across Face Recognizers and Can Be Measured Without Gradients",
+    focus: "robust",
+    summary: "Some face images move far in a recognizer's embedding space under a tiny perturbation, while others barely move. This work shows that this per-image fragility is shared across face recognizers and measures it without gradients through noise stability, computed in nine forward passes. Noise stability measured on one recognizer predicts how hard an impersonation attack is on another, and keeping each person's most stable photo lowers impersonation success by 10 to 12 points.",
+    authors: [
+      { name: "A Apartsin", self: true },
+      { name: "Y Aperstein", self: false }
+    ],
+    venue: "arXiv preprint (arXiv:2612.01708)",
+    venueHref: "https://arxiv.org/abs/2612.01708"
+  },
+  {
+    id: "pub-2026-manufactured-matches",
+    year: 2026,
+    date: "2026-12-01",
+    type: "Preprint",
+    title: "Manufactured Matches: Reference-Guided Face Restoration Inflates False Alarms in Open-Set Low-Resolution Face Recognition",
+    focus: "robust",
+    summary: "Watchlist face recognition must accept enrolled people and reject everyone else from faces only a few pixels wide. This work shows that sharpening such a face with a generative restorer guided by the top candidate's photo makes strangers match that candidate at 5 to 20 times the intended false alarm rate. It contributes a risk score that needs no stranger labels and an operating rule: decide on the unrestored face and test any restoration front end on non-enrolled faces.",
+    authors: [
+      { name: "A Apartsin", self: true },
+      { name: "Y Aperstein", self: false }
+    ],
+    venue: "arXiv preprint (arXiv:2612.01644)",
+    venueHref: "https://arxiv.org/abs/2612.01644"
+  },
+  {
+    id: "pub-2026-few-anomaly-labels",
+    year: 2026,
+    date: "2026-12-01",
+    type: "Preprint",
+    title: "Few Anomaly Labels Are Better Spent on Training Than on Detector Selection",
+    focus: "robust",
+    summary: "When a few anomalies are confirmed, the usual practice is to use them to choose among unsupervised detectors. This work shows that training a classifier on the same labels is the better use: on 328 held-out tabular tasks under a pre-registered protocol, five labels used for training reach well above the best detector that selection could ever pick, with the pretrained TabPFN classifier gaining most. The advantage holds for anomaly types absent from the labels, with contaminated training data and on standard benchmarks.",
+    authors: [
+      { name: "A Apartsin", self: true },
+      { name: "Y Aperstein", self: false }
+    ],
+    venue: "arXiv preprint (arXiv:2612.01629)",
+    venueHref: "https://arxiv.org/abs/2612.01629"
+  },
+  {
     id: "pub-2026-irc-bench",
     year: 2026,
     date: "2026-07-01",
