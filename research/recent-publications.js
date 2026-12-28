@@ -10,8 +10,8 @@
   // Two sections: published journals, then all preprints with the submitted
   // ones first (they keep a status badge); the rest carry no badge.
   var sections = [
-    { label: "Published: 2025-2026", types: ["Journal"] },
-    { label: "Preprints and Reports: 2025-2026", types: ["Submitted", "Preprint"] }
+    { label: "Published: Since 2025", types: ["Journal"] },
+    { label: "Under Review and Reports: Since 2025", types: ["Submitted", "Preprint"] }
   ];
 
   var grouped = { Journal: [], Submitted: [], Preprint: [] };
