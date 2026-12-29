@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta name="description" content="Research talks and slide decks by Alexander (Sasha) Apartsin, including Frontier Task Research: problems with no agreed statement, dataset, baseline or KPI.">
+  <title>Talks | Alexander (Sasha) Apartsin</title>
+  <link rel="stylesheet" href="../shared/site-shell.css">
+  <link rel="stylesheet" href="../shared/unified-theme.css">
+  <style>
+    .pragmatic-ai {
+      font-weight: 800;
+      color: #1d4ed8;
+      letter-spacing: -0.01em;
+    }
+    .talk-list {
+      margin-top: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .talk-card {
+      padding: 20px 22px 22px;
+      border: 1px solid var(--site-border, rgba(24,32,42,0.1));
+      border-radius: 14px;
+      border-top: 3px solid #1d4ed8;
+      background: #fff;
+    }
+    .talk-card__meta {
+      display: block;
+      margin-bottom: 8px;
+      font: 700 0.68rem/1 "Manrope", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1d4ed8;
+    }
+    .talk-card h2 {
+      margin: 0 0 10px;
+      font: 800 1.05rem/1.35 "Manrope", sans-serif;
+      color: var(--site-text);
+    }
+    .talk-card h2 a {
+      color: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3em;
+    }
+    .talk-card h2 a::after {
+      content: "\2192";
+      font-size: 0.85em;
+      opacity: 0.55;
+      transition: opacity 160ms ease, transform 160ms ease;
+      display: inline-block;
+    }
+    .talk-card h2 a:hover::after { opacity: 1; transform: translateX(3px); }
+    .talk-card h2 a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .talk-card p {
+      margin: 0;
+      font: 400 0.9rem/1.75 "Source Serif 4", Georgia, serif;
+      color: var(--site-muted, #586271);
+    }
+    .talk-card p + p { margin-top: 10px; }
+    .talk-card__links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .talk-card__link {
+      padding: 6px 12px;
+      border: 1px solid var(--site-border, rgba(24,32,42,0.12));
+      border-radius: 999px;
+      font: 700 0.74rem/1.4 "Manrope", sans-serif;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    .talk-card__link:hover { background: rgba(29,78,216,0.06); }
+  </style>
+</head>
+<body class="apartsin-shell-active" data-site-section="research">
+  <div class="apartsin-shell">
+    <aside class="apartsin-shell__sidebar">
+      <a class="apartsin-shell__brand" href="../index.html">Alexander (Sasha) Apartsin</a>
+      <div class="apartsin-shell__divider"></div>
+      <nav class="apartsin-shell__nav">
+        <a href="../index.html">About</a>
+        <a href="../research/research-focus.html">Research</a>
+        <a href="../teaching/overview.html">Teaching</a>
+        <a href="../work/overview.html">Building</a>
+        <a href="../work/innovation-overview.html">Innovations</a>
+        <a href="../writing/overview.html">Writing</a>
+      </nav>
+    </aside>
+    <div class="apartsin-shell__content">
+      <main class="apartsin-shell__main">
+
+        <section class="apartsin-page-header apartsin-page-header--standard">
+          <h1 class="apartsin-sr-only">Talks</h1>
+          <div class="apartsin-page-header__top">
+            <nav class="apartsin-page-header__crumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="./research-focus.html">Research</a>
+              <span aria-hidden="true">/</span>
+              <strong>Talks</strong>
+            </nav>
+          </div>
+          <div style="display: flex; gap: clamp(16px, 3vw, 24px); align-items: flex-start; margin-top: clamp(16px, 2.4vw, 24px);">
+            <figure style="flex: 0 0 clamp(80px, 12vw, 120px); margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--site-border);">
+              <img src="../assets/heroes/research-interests.png" alt="" style="display: block; width: 100%; object-fit: cover;">
+            </figure>
+            <p class="apartsin-page-header__lede" style="margin: 0; flex: 1;">Slide decks from research talks and seminars. Each deck is a self-contained web page: open it and move through the slides with the arrows or the keyboard.</p>
+          </div>
+        </section>
+
+        <section class="talk-list" aria-label="Talks">
+          <article class="talk-card">
+            <span class="talk-card__meta">Research seminar &middot; 2026</span>
+            <h2><a href="../slides/frontier-task-research/index.html">Frontier Task Research</a></h2>
+            <p>A known task comes with an agreed problem statement, a dataset, a baseline and a KPI, so the work is to beat the score. A frontier task has none of these, and the work is to define what success means at all. This talk argues that recent advances, transformers, large language models, diffusion, affordable cloud GPUs and AI coding, have put a whole class of such problems within reach.</p>
+            <p>The argument runs through five worked examples from my own research: reading license plates seen almost edge-on, recognizing people and events from clues that never name them, understanding maritime distress calls that the receiver mishears, designing new energetic materials from the properties we want, and rewriting headlines to be more engaging without turning into clickbait. The talk closes with what the five have in common, and with how the same chain of decisions fits inside a one-semester student project.</p>
+            <div class="talk-card__links">
+              <a class="talk-card__link" href="../slides/frontier-task-research/index.html">Open the slides</a>
+              <a class="talk-card__link" href="./recent-publications.html">Related publications</a>
+              <a class="talk-card__link" href="../teaching/hands-on-ai-science-courses-student-projects.html">Student projects</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-quick-links">
+          <h2 class="section-quick-links__title">Quick Links</h2>
+          <nav class="section-quick-links__grid" aria-label="Quick links">
+            <a class="section-quick-link" href="./research-focus.html">
+              <span class="section-quick-link__badge" style="background: #1d4ed8;">R</span>
+              Research Focus
+            </a>
+            <a class="section-quick-link" href="./research-projects.html">
+              <span class="section-quick-link__badge" style="background: #2e7d5a;">R</span>
+              Research Projects
+            </a>
+            <a class="section-quick-link" href="./recent-publications.html">
+              <span class="section-quick-link__badge" style="background: #0e7490;">P</span>
+              Recent Publications
+            </a>
+            <a class="section-quick-link" href="../teaching/hands-on-ai-science-courses.html">
+              <span class="section-quick-link__badge" style="background: #9c5a2e;">H</span>
+              Hands-On AI Science
+            </a>
+          </nav>
+        </section>
+
+      </main>
+    </div>
+  </div>
+  <script defer src="../shared/unified-enhance.js"></script>
+  <script defer src="../shared/site-shell.js"></script>
+</body>
+</html>
